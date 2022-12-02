@@ -1,0 +1,21 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\clip (-1.2,-1.1) rectangle (6.7,4.1);
+
+\draw (0,0) coordinate (O)
+    to[isource=$\Is$,l=$\hphantom{v_s}$] ++(0,3)
+    to[short,-o] ++(3,0) coordinate (S)
+    to[short] ++(2,0) coordinate (A)
+    to[R=$\Ri$] (A|-O)
+    to[short,-o] (S|-O)
+    to[short] (O);
+
+\draw ($(S-|O)!0.5!(S)$) coordinate (R) to[R=$\Rsi$] (R|-O);
+
+\draw[dotted] ($(A)+(1.5,1)$) node[below left] {\small 电子系统} rectangle ($(A|-O)+(-1,-1)$);
+
+\end{tikzpicture}
+\end{document}

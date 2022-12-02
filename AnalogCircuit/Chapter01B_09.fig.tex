@@ -1,0 +1,42 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\path
+    (0,0) coordinate (O);
+
+\draw[->] (O) -- ++(11.5,0) coordinate (X) node[below] {$f/\si{Hz}$};
+\draw[->] (O) -- ++(0,5)  coordinate(Y) node[right] {$20\lg|\dot{A_v}|/\si{dB}$};
+
+\path (0,0) coordinate (Xtick);
+\foreach \x in {2,2\times 10^1,2\times 10^2,2\times 10^3,2\times 10^4,2\times 10^5}
+{
+    \draw (Xtick) -- ++(0,0.2);
+    \path (Xtick) node[below] {$\x$};
+    \path (Xtick) ++(2,0) coordinate (Xtick);
+}
+
+\path (0,0) coordinate (Ytick);
+\foreach \y in {0,20,...,60}
+{
+    \draw (Ytick) -- ++(0.2,0);
+    \path (Ytick) node[left] {$\y$};
+    \path (Ytick) ++(0,1) coordinate (Ytick);
+}
+
+\draw[dashed] (2,0) -- ++(0,4.5);
+\draw[dashed] (8,0) -- ++(0,4.5);
+
+\draw[dashed] (2,2.85)--(8,2.85);
+\draw[thick] (1,1.5) .. controls(2,3) .. (2.5,3) -- (7.5,3) .. controls(8,3) .. (9,1.5);
+
+\draw[latex-latex,ultra thin] (0,4)--node[above]{\small 低频区} (2,4);
+\draw[latex-latex,ultra thin] (2,4)--node[above]{\small 中频区} (8,4);
+\draw[latex-,ultra thin] (8,4)--node[above]{\small 高频区} (11,4);
+
+\draw[ultra thin,-latex] (3,3.5) node[right] {$3\si{dB}$} --(3,3);
+\draw[ultra thin,-latex] (3,2.35)--(3,2.85);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,47 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\path (0,0) coordinate (O) node[plain mono amp,name=A]{A};
+
+\draw 
+    (A.out) 
+    to[short,-o] ++(1,0) coordinate(P)
+    node[below] {$+$}
+    to[short,f=$\Io$] ++(1,0) coordinate (Rl1)
+    to[R=$\RL$] ++(0,-2.5) coordinate (Rl2)
+    to[short,-o] (Rl2-|P) coordinate (P')
+    node[above] {$-$}
+    to[short,-o] ++(-4,0) coordinate (Vi2)
+    node[above] {$-$}
+    to[short] ++(-2,0) coordinate (vs2)
+    to[vsource=$\Vs$] (vs2|-Rl1)
+    to[R=$\Rsi$,f=$\Ii$,-o] (Vi2|-Rl1) coordinate (Vi1)
+    node[below] {$+$}
+    to[short] (A.in);
+
+\path ($(Vi1)!0.5!(Vi2)$) node {$\Vi$};
+\path ($(P)!0.5!(P')$) node {$\Vo$};
+
+\draw (A.down)
+    to[short,-o] ++(0,-0.5)
+    node[right] {$V_{-}$}
+    to[short] ++(0,-2.3)
+    to[short,f_=$I_2$] ++(0,-0.8)
+    to[short] ++(5,0) coordinate(VS)
+    to[battery1=$V_2$] (VS|-Rl2) coordinate (VSg)
+    to[battery1=$V_1$] ++(0,4.5) coordinate (VS')
+    to[short] (VS'-|A.up)
+    to[short,-o,f_=$I_1$] ($(A.up)+(0,0.5)$)
+    node[right] {$V_{+}$}
+    to[short] (A.up);
+
+\draw (Rl2) to[short,*-*] (VSg);
+
+\draw (A.down) ++(-150:0.5) coordinate(gd)
+    to[short,-*] (gd|-Rl2)
+    node[ground]{};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{circuitikz}
+
+\draw (0,0) coordinate (O)
+    to[vsource=$\Vs$] ++(0,3)
+    to[R=$\Rsi$] ++(2,0)
+    to[short,f=$\Ii$] ++(0.5,0) coordinate (P1)
+    node[below] {$+$}
+    to[short,o-] ++(0.75,0) coordinate (P2)
+    to[R=$\Ri$]  (P2|-O) coordinate (P2')
+    to[short,-o] (P1|-O) coordinate (P1')
+    node[above] {$-$}
+    to[short] (O); 
+
+\path ($(P1)!0.5!(P1')$) node {$\Vi$};
+
+\draw (P2')
+    to[short,*-*] ++(2,0) coordinate (Q1)
+    to[cV,l_=$\Avo\Vi$] (Q1|-P2)
+    to[R=$\Ro$] ++(2,0)
+    coordinate(Q2)
+    node[below] {$+$}
+    to[short,o-,,f=$\Io$] ++(1.5,0)
+    coordinate(Q3)
+    to[R=$\RL$]  (Q3|-Q1)
+    to[short,-o] (Q2|-Q1)
+    coordinate(Q2')
+    node[above] {$-$}
+    to[short] (Q1)
+    node[ground]{};
+
+\path ($(Q2)!0.5!(Q2')$) node {$\Vo$};
+
+\draw[dotted] 
+    ($(P2)+(-0.45,+0.8)$) rectangle 
+    ($(Q2|-Q1)+(-0.25,-0.8)$);
+
+
+\end{circuitikz}
+\end{document}
