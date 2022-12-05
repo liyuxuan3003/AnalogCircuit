@@ -1,0 +1,14 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\path (0,0) node[op amp,name=A] {};
+
+\draw 
+    (A.-) -- ++(-0.5,0)  node[above] {N}
+    (A.+) -- ++(-0.5,0)  node[above] {P}
+    (A.out) -- ++(0.5,0) node[above] {O};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,49 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{circuitikz}
+
+\path 
+    (0,0) coordinate (O) 
+    node[op amp,name=A] {};
+
+\draw 
+    (A.+) to[short,-*,f<=$\iP$] ++(-0.7,0)
+    node[above] {$\vP$}
+    coordinate (P1)
+    to[R,l_={$\Rsi=100\si{k\ohm}$}] ++(-3.5,0)
+    coordinate (P2)
+    to[vsource=$\vvs$,invert] ++(0,-2)
+    coordinate (P3)
+    node[ground]{};
+
+\draw
+    (A.-) to[short,-*] (P1|-A.-)
+    node[left] {$\vN$}
+    coordinate (N1)
+    to[short] ++(0,1.5)
+    coordinate (N2)
+    to[short] ++(3.5,0)
+    coordinate (N3)
+    to[short] (N3|-A.out)
+    coordinate (N4)
+    to[short] (A.out);
+
+\draw
+    (N4) to[short,*-] ++(0.5,0)
+    coordinate(N5)
+    to[R={$\RL=1\si{k\ohm}$},v={$\vvo=\vvs$}] (N5|-P3)
+    node[ground]{}; 
+
+% \draw 
+%     (0,0) coordinate (O) 
+%     node[ground]{}
+%     to[vsource=$\vvs$] ++(0,5)
+%     coordinate (X1)
+%     to[R={$\Rsi=100\si{k\ohm}$}] ++(4,0)
+%     coordinate(X2)
+%     to[R={$\RL=1\si{k\ohm}$}] (X2|-O)
+%     node[ground]{};
+
+\end{circuitikz}
+\end{document}

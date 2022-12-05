@@ -6,9 +6,9 @@
 \clip(-1,-0.8) rectangle (12.5,3.9);
 
 \draw (0,0) coordinate (O)
-    to[isource=$\Is$] ++(0,3)
+    to[isource=$\iis$] ++(0,3)
     to[short] ++(1.5,0) coordinate(P0)
-    to[short,f=$\Ii$] ++(1.5,0) coordinate (P1)
+    to[short,f=$\iii$] ++(1.5,0) coordinate (P1)
     to[short,o-] ++(1.5,0) coordinate (P2)
     to[R=$\Ri$]  (P2|-O) coordinate (P2')
     to[short,-o] (P1|-O) coordinate (P1')
@@ -18,7 +18,7 @@
 
 \draw (P2')
     to[short,*-*] ++(2,0) coordinate (Q1)
-    to[cV,l_=$\Aro\Ii$] (Q1|-P2)
+    to[cV,l_=$\Aro\iii$] (Q1|-P2)
     to[R=$\Ro$] ++(3.5,0)
     coordinate(Q2)
     node[below] {$+$}
@@ -31,7 +31,7 @@
     to[short] (Q1)
     node[ground]{};
 
-\path ($(Q2)!0.5!(Q2')$) node {$\Vo$};
+\path ($(Q2)!0.5!(Q2')$) node {$\vvo$};
 
 \draw[dotted] 
     ($(P2)+(-1,+0.8)$) rectangle 

@@ -1,0 +1,192 @@
+\section{集成电路运算放大器}
+将制作在一小块硅片上的特定功能的电路称为\uwave{集成电路}（Integrated Circuit, IC），该硅片上包含了电路所需要的所有三极管、电阻、电容等元件以及它们的连线。集成电路具有很多优点，包括功能强、体积小、功耗低、可靠性高、性价比高等。集成运放是目前应用最为广泛的一种模拟集成电路。由于这里我们暂时还没有学习三极管电路，因此这里暂时不详细讨论集成运放的内部电路，而是将它看作一个黑匣子，关注它的端口特性，其内部电路留待后续讨论。
+
+集成运放的类型很多，它们的内部电路也不尽，但绝大多数都可以分为以下三个部分
+\begin{itemize}
+    \item 输入级，差分放大，抑制偏移并实现信号的有效放大。
+    \item 中间级，电压放大，提高电压增益。
+    \item 输出及，功率放大，提高带负载能力。
+\end{itemize}
+集成运放有两个输入，\uwave{同相输入端}（Positve, P）和\uwave{反向输入端}（Negative, N），以$+$和$-$进行标识。集成运放有一个输出端（Output, O）。这三者对地的电压分别用$\vP,\vN,\vvo$表示。
+
+运算放大器的电路符号如\xref{fig:运算放大器的电路符号}所示（符号$\triangleright$表示信号由左向右传输）
+\begin{Figure}[运算放大器的电路符号]
+    \includegraphics{build/Chapter02A_01.fig.pdf}
+\end{Figure}
+
+运算放大器如何工作呢？考虑以下公式
+\begin{BoxFormula}[运算放大器]
+    运算放大器的输出级电压$\vvo$和输入级电压$\vP,\vN$间的关系满足
+    \begin{Equation}
+        \vvo=\Avo(\vP-\vN)
+    \end{Equation}
+    其中$\Avo$称为运算放大器的\uwave{开环电压增益}，且$\Avo>0$。
+
+    由此可见，运算放大器电路的功能是放大两个输入电压信号$\vP,\vN$间的电压差值。
+\end{BoxFormula}
+
+集成运放常用的一种封装方式称为\uwave{双列直插封装}（Dual In-line Package, DIP），其外形特征是集成芯片的\uwave{引脚}（Pin）较长且均匀分布在芯片的两侧，当然也会有其他封装方式。通常来说一个集成运放芯片内部会封装$1,2$或$4$个独立的运算放大器，但它们会共用工作电源。
+
+\subsection{运算放大器的电路模型}
+由\xref{chap:模拟电子技术概论}我们知道，在未知放大电路具体内部结构的情况下，可以通过受控源建立端口等效模型来和研究放大电路的端口特性，如\xref{fig:运算放大器的电路模型}所示（事实上仍然是\xref{fig:电压放大电路}的电压放大电路的思路）
+\begin{Figure}[运算放大器的电路模型]
+    \includegraphics[scale=0.8]{build/Chapter02A_02.fig.pdf}
+\end{Figure}
+在\xref{fig:运算放大器的电路模型}中，带有阴影的三角形区域表示放大器的内部电路。
+
+由此可见，在运算放大器的模型中
+\begin{itemize}
+    \item 运算放大器的输入端口可以等效为输入电阻$\ri$，连接在P和N之间\footnote{实际上，这里P和N是两个独立的端口，只不过端口的另一端共同接地了。}。
+    \item 运算放大器的输出端口可以等效为输出电阻$\ro$和受控电压源$\Avo(\vP-\vN)$的串联，而如果输出端口\udotcn{开路}，那此时输出电压就是$\Avo(\vP-\vN)$，故$\Avo$被称为\udotcn{开环}电压增益。
+\end{itemize}
+集成运放同样需要电源供电，电源是运放工作的必备条件，为了简洁，此后的电路原理图中通常省略供电电源电路，只在必要时画出，但一定要注意它只是被隐含。除非有特殊说明，默认运放是如\xref{fig:运算放大器的电路模型}中那样，由对称双电源$V_1,V_2$进行供电（双电源和单电源供电的差异见\cite{W1}）。
+
+集成运放的性质都是比较理想的
+\begin{itemize}
+    \item 输入电阻$\ri$\hspace{0.5em}很大，近似开路，通常达到$10^6\si{\ohm}$或更高，使运放可以较完全的获取信号。
+    \item 输出电阻$\ro$很小，近似短路，通常达到$10^2\si{\ohm}$或更小，使运放由较强的带负载能力。
+    \item 开环电压增益$\Avo$的值较高，通常超过$10^5$，我们在本节最后会解释为什么较高的开环电压增益$\Avo$意味着理想（前面两点在\xref{subsec:运算放大器的电路模型}中解释过了），并且由于集成运放的输出电阻很小，几乎不会对负载电压造成分压，因此实际电压增益就近似是$\Avo$的常值。
+\end{itemize}
+最后解释一个问题，为什么\xref{fig:运算放大器的电路模型}中即便假想在输出端口上接上了负载，其整个输出部分，包括受控电压源、输出电阻、负载电阻连在一起似乎并不构成回路？如果没有回路电流又是怎么流动的？这其实是模拟电路绘制上的一些糟糕的习惯（但客观上简化了电路），主要有两条
+\begin{itemize}
+    \item 认为所有绘制了接地记号的节点，实际上是连接在一起的，即同一个节点。
+    \item 如果要表示某个地方有一个独立电压源，我们更倾向于在正极绘制一个悬挂的节点，而负极被认为接地，因此电路中任何一个绘有接地记号的未知都可以被认为是电源负极。
+\end{itemize}
+实际上，如果理解了电路基础上的节点电压法，这种表示方法还是容易接受的。
+
+基于第一条习惯，这里负载端其实是由接地是与受控电压源的负极连接在一起，构成回路的。
+
+\subsection{运算放大器的传输特性}
+如\xref{fig:运算放大器的传输特性}所示，输出电压$\vvo$受到正负工作电压的限制，即$V_{-}\leq \vvo\leq V_{+}$。当$\Avo(\vP-\vN)$超出电源电压后，输出电压$\abs{\vvo}$不再随输入电压差$\abs{\vP-\vN}$的增大而增大，只会保持在电源电压值上（$V_{-}$或$V_{+}$）。此时称运放进入了\uwave{饱和状态}，且$\Avo(\vP-\vN)$的线性关系不再成立。
+\begin{itemize}
+    \item 将中间的斜线部分称为\uwave{线性区}，运算放大器满足$\vvo=\Avo(\vP-\vN)$的传输特性，斜率就是电压增益$\Avo$，由此可见，输入压差$(\vP-\vN)$只有在一定范围内才能确保运放工作在线性区域，而且当供电电源电压一定时，电压增益$\Avo$越大，电压差的线性区就越窄。
+    \item 将两侧的水平线部分称为\uwave{饱和区}或\uwave{限幅区}，运算放大器此时的输出恒定为$V_{-}$或$V_{+}$。
+\end{itemize}
+
+实际上，这里$V_{-}\leq \vvo\leq V_{+}$指出的输出电压的变化范围在正负电源的电压之间，仍然是一种理想情况，实际上，由于运放内部三极管会消耗一部分电压，因此最终实际的输出电压范围会更小，可以记作$(V_{-}+\delt{V})\leq \vvo\leq (V_{+}-\delt{V})$，有时这上下限也记作$(-\Vom)$和$(+\Vom)$
+\begin{Equation}
+    (-\Vom)=(V_{-}+\delt{V})\qquad
+    (+\Vom)=(V_{+}-\delt{V})
+\end{Equation}
+这里的$\delt{V}$称为运放输出端的\uwave{饱和压降}（Saturation Voltage Drop），不过姑且可以忽略。
+
+\begin{Figure}[运算放大器的传输特性]
+    \includegraphics{build/Chapter02A_03.fig.pdf}
+\end{Figure}
+
+此外，集成运放除了输出电压是有限值外，其输出电流同样为有限制。例如通用型运放输出端最大电流的典型值约为$\pm 20\si{mA}$，这就意味着即便负载电阻很小，也并不会导致输出电流无限制增大，相反，由于输出电流限制，此时输出电压的范围将在$[V_{-},V_{+}]$的基础上进一步缩小。
+
+\subsection{差模信号和共模信号}
+本小节我们换一个角度来考察运放的输入信号，首先定义两个重要的概念。
+\begin{BoxDefinition}[差模信号]
+    定义\uwave{差模输入信号}（Differential-Mode Input Signal）两输入端信号的差值
+    \begin{Equation}
+        \vid=\vP-\vN
+    \end{Equation}
+    其中$\vid$的下标id依次表示“输入”（input）和“差”（differential）。
+\end{BoxDefinition}
+
+\begin{BoxDefinition}[共模信号]
+    定义\uwave{共模输入信号}（Common-Mode Input Signal）两输入端信号的算数平均值
+    \begin{Equation}
+        \vic=\frac{1}{2}\qty(\vP+\vN)
+    \end{Equation}
+    其中$\vic$的下标ic依次表示“输入”（input）和“共”（common）。
+\end{BoxDefinition}
+
+实际上，差模信号和共模信号的想法，就将输入电压分为两部分了
+\begin{itemize}
+    \item 差模信号表征了输入中电压极性相反的部分，P端上有$+\vid/2$，N端上有$-\vid/2$。
+    \item 共模信号表征了输入中电压极性相同的部分，P端和N端上均有$\vic$的电压。
+\end{itemize}
+\begin{BoxFormula}[输入电压的差模共模表示]
+    输入端的电压可以用差模信号和共模信号表示为
+    \begin{Equation}
+        \vP=\vic+\frac{\vid}{2}\qquad
+        \vP=\vic-\frac{\vid}{2}
+    \end{Equation}
+\end{BoxFormula}
+基于\xref{fml:输入电压的差模共模表示}，我们就可以用叠加原理分析放大电路的增益了。
+\begin{Figure}[输入电压的差模共模表示]
+    \begin{FigureSub}[差模部分]
+        \vspace{-0.2cm}
+        \includegraphics[scale=0.75]{build/Chapter02A_04.fig.pdf}
+    \end{FigureSub}
+    \hspace{0.5cm}
+    \begin{FigureSub}[共模部分]
+        \vspace{-0.2cm}
+        \includegraphics[scale=0.75]{build/Chapter02A_05.fig.pdf}
+    \end{FigureSub}
+\end{Figure}\vspace{0.3cm}
+\begin{BoxDefinition}[差模电压增益]
+    定义\uwave{差模电压增益}为仅考虑差模信号时，输出电压与差模电压之比
+    \begin{Equation}
+        \Avd=\frac{\vvo'}{\vid}=\frac{\vvo'}{\vP-\vN}
+    \end{Equation}
+\end{BoxDefinition}
+\begin{BoxDefinition}[共模电压增益]
+    定义\uwave{共模电压增益}为仅考虑共模信号时，输出电压与共模电压之比
+    \begin{Equation}
+        \Avc=\frac{\vvo''}{\vic}
+    \end{Equation}
+\end{BoxDefinition}
+这样总的电压增益$\Avo$就应当是差模增益和共模增益$\Avd,\Avc$的和
+\begin{Equation}
+    \Avo=\Avd+\Avc
+\end{Equation}
+这一小节所谓“差模、共模”的讨论可能会让我们极为困惑，因为很明显，依照\xref{fig:运算放大器的电路模型}，很明显放大器只会放大差模电压，那么这里为什么又要搞出什么共模电压？事实是，\empx{运算放大器的设计目标就是：放大差模信号，抑制共模信号}。换言之，共模信号的对输出的影响是一个客观存在但需要在工程上尽力消除的因素，因为，共模信号很容易受到环境的影响，试想两根传输信号的导线，假如环境温度因为某些因素变化，就会使得两根导线中的电信号发生相同程度的漂移，此时，共模信号发生变化，差模信号则不变。由此可以看出使用差模传输信息要比使用共模信号可靠的多，所以工程上我们只需要在运算放大器中尽量屏蔽对共模的放大即可。
+
+因此，先前理论建模时可以忽略共模信号，而这里更为深入的的讨论则需要补充共模信号的概念及其影响。总之，实际的运放中共模增益$\Avc$是很小的，理想状态下$\Avc=0$，此时
+\begin{Equation}
+    \Avo=\Avd
+\end{Equation}
+为了反映运算放大器“放大差模信号”和“抑制共模信号”的综合能力，定义以下概念。
+\begin{BoxDefinition}[共模抑制比]
+    定义\uwave{共模抑制比}（Common Mode Rejection Ratio, CMR）为差模和共模的增益之比
+    \begin{Equation}
+        \KCMR=\abs{\frac{\Avd}{\Avc}}
+    \end{Equation}
+\end{BoxDefinition}
+
+\subsection{理想运算放大器}
+将运算放大器的各项指标理想化，就得到了\uwave{理想运算放大器}或\uwave{理想运放}。
+\begin{Figure}[理想运放的电路模型]
+    \includegraphics[scale=0.8]{build/Chapter02A_06.fig.pdf}
+\end{Figure}
+注意对比\xref{fig:运算放大器的电路模型}和\xref{fig:理想运放的电路模型}的差异。
+
+理想运放具有一系列理想特性，我们将这些特性列举如下。
+\begin{enumerate}
+    \item 输入电阻是开路的，即输入电阻$\ri=\infty$
+    \item 输出电阻是短路的，即输出电阻$\ro=0$。
+    \item 开环电压增益$\Avo=\infty$，即其电压传输特性曲线的斜线部分将变为一条垂线。
+    \item 开环带宽$\BW=\infty$，即对于所有的频率信号都有完全相同的$\Avo$。
+    \item 共模抑制比$\KCMR=\infty$，共模电压增益为零。
+\end{enumerate}
+理想运放具有两个重要的外在性质，称为“虚短”和“虚断”，下面我们来推导这两个性质。
+\begin{BoxProperty}[虚断性质]
+    理想运放的\uwave{虚假断路}（Virtual Open）或\uwave{虚断}是指输入端的电流为零\footnote[2]{客观的说，这里用虚断似乎并不太准确，介于其确实是断路的，而不像虚短那样只是有短路的外在表现。}
+    \begin{Equation}
+        \iP=0\qquad \iN=0
+    \end{Equation}
+\end{BoxProperty}
+\begin{Proof}
+    这是显然的，介于理想运放的两个输入端间的输入电阻$\ro=\infty$。
+\end{Proof}
+
+\begin{BoxProperty}[虚短性质]
+    理想运放的\uwave{虚假短路}（Virtual Short）或\uwave{虚短}是指输入端的电压相同
+    \begin{Equation}
+        \vP=\vN
+    \end{Equation}
+\end{BoxProperty}
+\begin{Proof}
+    这需要一些说明，由于理想运放的电压增益为无穷大，但是
+    \begin{Equation}
+        \vvo=\Avo(\vP-\vN)
+    \end{Equation}
+    输出电压$\vvo$却应为有限制，这就要求$\vP-\vN=0$，即$\vP=\vN$。
+\end{Proof}
+虚短和虚断是理想运放对电路的控制（若有运放，相应支路的电流电压就有相应关系），某种意义上，虚短和虚断可以视为理想运放的VCR方程，因此一定要在电路分析中熟练掌握。
+
+当然我们会说，理想运放有什么用呢？介于其增益为无穷大，它实际上以及不能起到任何放大的作用，当$\vP>\vN$就总给出高电平（$V_{+}$），当$\vP<\vN$就总给出低电平（$V_{-}$），它在实质上变为了一个电压比较器。但是，在下一节我们就将看到，理想运放只要按照特定方式连接一些电阻，就可以构成通常的放大电路，且增益可以根据电阻的比例灵活调节。这其实是很有现实意义的，由于集成芯片的生产是大规模的，不可能生产各类具有不同增益的集成运放，而基于上述想法，厂商只需要统一生产尽可能理想的运放，用户则可以通过外接电阻灵活调节增益。

@@ -1,0 +1,33 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{circuitikz}
+
+\path (0,0) coordinate (O) node[op amp,noinv input up,name=A] {};
+
+\draw 
+    (A.+) to[short,-*] ++(-1,0) 
+    node[above] {$\vP$} 
+    coordinate(P1)
+    to[short,-o] ++(-1,0)
+    node[left] {$\vvi$}
+    coordinate(P2);
+
+\draw
+    (A.-) to[short,-*] (P1|-A.-)
+    coordinate(N1)
+    node[above] {$\vN$}
+    to[short,-] ++(0,-1.5)
+    coordinate(N2)
+    to[short] ++(5,0)
+    coordinate(N3)
+    to[short,-*] (N3|-A.out)
+    coordinate(N4)
+    to[short] (A.out);
+
+\draw
+    (N4) to[short,-o] ++(1,0) node[right] {$\vvo$};
+
+
+\end{circuitikz}
+\end{document}

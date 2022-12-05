@@ -1,0 +1,74 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw (0,0) coordinate (O) node[left] {$-$}
+    to[short,o-] ++(0.5,0)
+    node[ground] {};
+
+\path (O) ++(0,+2) 
+    coordinate(P)
+    node[above right] {P}
+    node[left] {$\vP$};
+
+\path (O) ++(0,-2)
+    coordinate(Q)
+    node[below right] {N}
+    node[left] {$\vN$};
+
+\draw (P)
+    to[short,o-] ++(2.5,0) coordinate (K1)
+    to[R=$\ri$] (K1|-Q) coordinate (K2)
+    to[short,-o] (Q);
+
+\draw ($(K2)+(1.5,0.5)$) coordinate(L1)
+    node[ground]{}
+    to[cvsource,l_=$\Avo(\vP-\vN)$] (L1|-O) coordinate(L2)
+    to[R=$\ro$,-o] ++(5,0) node[above] {O}
+    coordinate(Ox);
+
+\path ($(Ox)!0.1!(L2)$) coordinate (Tri1)
+    ++(150:8) coordinate (Tri2)
+    ($(Tri2)!2!(Tri2|-Ox)$) coordinate (Tri3);
+
+\draw[thick,fill=black,fill opacity=0.05] (Tri1)--(Tri2)--(Tri3)--cycle;
+
+\path 
+    ($(Tri1)!0.6!(Tri2)$) coordinate (V+)
+    ($(V+)!2!(Ox-|V+)$) coordinate (V-);
+
+\draw
+    (V+) to[short,-o] ++(0,+0.5)
+    node[right] {$V_{+}$}
+    to[short] ++(0,+0.5)
+    coordinate (V+');
+
+\draw
+    (V-) to[short,-o] ++(0,-0.5)
+    node[right] {$V_{-}$}
+    to[short] ++(0,-0.5)
+    coordinate (V-');
+
+\draw
+    (V-') 
+    to[short] ++(7,0) coordinate (M1)
+    to[battery1=$V_2$] (M1|-Ox)
+    coordinate(M2)
+    to[battery1=$V_1$] (M2|-V+')
+    coordinate(M3)
+    to[short] (V+');
+
+\draw
+    (M2) to[short,*-] ++(-0.5,0) coordinate (M4)
+    node[left]{$-$}
+    to[open,o-o] (Ox)
+    node[right]{$+$};
+
+\path ($(M4)!0.5!(Ox)$) node{$\vvo$};
+
+\draw
+    (M2) to[short] ++(1,0) node[ground]{};
+
+\end{tikzpicture}
+\end{document}

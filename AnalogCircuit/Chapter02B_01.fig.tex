@@ -1,0 +1,37 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{circuitikz}
+
+\path (0,0) coordinate (O) node[op amp,noinv input up,name=A] {};
+
+\draw 
+    (A.+) to[short,f<_=$\iP$,-*] ++(-1.75,0) 
+    node[above] {$\vP$} 
+    coordinate(P1)
+    to[short,-o,f<_=$\iii$,-o] ++(-3.5,0)
+    node[left] {$\vvi$}
+    coordinate(P2);
+
+\draw
+    (A.-) to[short,f<=$\iN$,-] (P1|-A.-)
+    coordinate(N1)
+    to[short,-*] ++(0,-1.5)
+    node[left] {$\vN$}
+    coordinate(N2)
+    to[R=$R_2$,f<=$i_{2}$] ++(5,0)
+    coordinate(N3)
+    to[short,-*] (N3|-A.out)
+    coordinate(N4)
+    to[short] (A.out);
+
+\draw
+    (N4) to[short,-o] ++(0.5,0) node[right] {$\vvo$};
+
+\draw 
+    (N2) to[R=$R_1$,i_=$i_{1}$] ++(0,-2)
+    node[ground]{};
+
+
+\end{circuitikz}
+\end{document}

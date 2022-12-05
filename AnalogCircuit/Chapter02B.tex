@@ -1,0 +1,153 @@
+\section{基本线性运放电路}
+本节我们来研究如何通过理想运放构成具有特定增益的放大电路，这主要有两种不同的实现方式，分别称为同相放大电路和反相放大电路，它们各有优点和缺点，两者都十分的重要。
+
+\subsection{同相放大电路}
+\uwave{同相放大电路}（Non-Inverting Amplifier）的结构如\xref{fig:同相放大电路}所示
+\begin{Figure}[同相放大电路]
+    \includegraphics[scale=0.85]{build/Chapter02B_01.fig.pdf}
+\end{Figure}
+同相放大电路的特征是
+\begin{itemize}
+    \item 正向输入端P直接与信号源相连。
+    \item 电阻$R_1$连接在反向输入端N和接地之间。
+    \item 电阻$R_2$连接在反相输入端N和输出端之间。
+\end{itemize}
+我们注意到，在同相放大电路中，输出电压经过$R_2$后又被送回到了反向输入端，我们将这种将输出信号再送回至输入端的过程称为\uwave{反馈}（Feedback），由于这种反馈可以显著的减少差模输入电压，即反馈对输入具有抑制作用，因此称为\uwave{负反馈}。由于反馈通路使电路形成闭合回路，所以这种电路也称为\uwave{闭环电路}（Closed Loop Circuit），相应的增益称为\uwave{闭环电压增益}。
+
+\begin{BoxProperty}[同相放大电路]
+    同相放大电路的闭环增益满足
+    \begin{Equation}
+        A_v=1+\frac{R_2}{R_1}
+    \end{Equation}
+    同相放大电路的输入电阻和输出电阻满足
+    \begin{Equation}
+        \Ri=\infty\qquad
+        \Ro=0
+    \end{Equation}
+\end{BoxProperty}
+\begin{Proof}
+    我们对\xref{fig:同相放大电路}注有$\vN$的节点应用KCl方程
+    \begin{Equation}
+        i_2=i_1+\iN
+    \end{Equation}
+    将$i_2,i_2$用相应的节点电压表示出来
+    \begin{Equation}
+        \frac{\vvo-\vN}{R_2}=\frac{\vN}{R_1}+\iN
+    \end{Equation}
+    根据\fancyref{ppt:虚短性质}，这里$\vN=\vP$，而正相输入端电压$\vP$在这里就是$\vvi$
+    \begin{Equation}
+        \frac{\vvo-\vvi}{R_2}=\frac{\vvi}{R_1}+\iN
+    \end{Equation}
+    根据\fancyref{ppt:虚断性质}，这里$\iN=0$
+    \begin{Equation}
+        \frac{\vvo-\vvi}{R_2}=\frac{\vvi}{R_1}
+    \end{Equation}
+    两端同乘$R_1R_2$
+    \begin{Equation}
+        R_1(\vvo-\vvi)=R_2\vvi
+    \end{Equation}
+    稍作整理
+    \begin{Equation}
+        R_1\vvo=(R_1+R_2)\vvi
+    \end{Equation}
+    考虑到电压增益$A_v=\vvo/\vvi$
+    \begin{Equation}
+        A_v=\frac{\vvo}{\vvi}=\frac{R_1+R_2}{R_1}=1+\frac{R_2}{R_1}
+    \end{Equation}
+    输入电阻$\Ri=\infty$是显然的，这里$\Ri$相当于运放的输入电阻$\ri=\infty$与$R_1$的串联。
+
+    输出电阻$\Ro=0$也是显然的，这里$\Ro$相当于运放的输出电阻$\ro=0$与$R_1+R_2$的并联。
+\end{Proof}
+同相放大电路的优点在于，其整体的输入输出电阻仍然是理想的，即$\Ri=\infty$和$\Ro=0$，但是它的一个缺陷时，同相放大电路工作时两个输入端的电压不为零，这就意味着其会有共模电压的存在，而如果所使用的集成运放在共模抑制上的性质没有那么理想，具有不为零的共模增益，那么就导致一定的误差，因此，\empx{同相放大电路对运算放大器的共模抑制能力要求较高}。
+
+同相放大电路的一个特例是，取$R_2=0$开路，取$R_1=\infty$短路，如\xref{fig:电压跟随器}所示
+\begin{Figure}[电压跟随器]
+    \includegraphics{build/Chapter02B_03.fig.pdf}
+\end{Figure}\nopagebreak
+
+此时就得到了增益为$A_v=1$的放大电路，即输出与输入电压相同，称为\uwave{电压跟随器}（Voltage Follower），或者\uwave{缓冲放大器}（Buffer Amplifier），或者\uwave{隔离放大器}（Isolation Amplifier）。\goodbreak
+
+我们可能会有这样的疑问，既然电压跟随器的输出电压与输入电压完全相同，那么我使用运算放大器的意义何在呢？其实不然，因为，\empx{输出电压未必等同于负载电压}。为了较深刻的的理解这一点，考虑下面的例子，高阻的信号源，如$\Rsi=100\si{k\ohm}$，低阻的负载，如$\RL=1\si{k\ohm}$。
+
+\begin{Figure}[电压跟随器的应用]
+    \hspace{-0.7cm}
+    \begin{FigureSub}[直接驱动负载]
+        \hspace{0.7cm}
+        \includegraphics[scale=0.8]{build/Chapter02B_09.fig.pdf}
+    \end{FigureSub}
+    \hspace{-1cm}
+    \begin{FigureSub}[通过电压跟随器驱动负载]
+        \hspace{1cm}
+        \includegraphics[scale=0.8]{build/Chapter02B_10.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+
+假如由高阻的信号源直接驱动低阻的负载，如\xref{fig:直接驱动负载}所示，则负载上的电压只有
+\begin{Equation}
+    \vvo=\frac{\Rsi}{\RL+\Rsi}\vvs\approx 0.01\vvs
+\end{Equation}
+这是由于信号源的高内阻造成的很高比例的分压所致的。而如果使用电压跟随器，运放的输入电阻$\ri=\infty$，因此$\iP=0$使得信号源的电压不会损耗在信号源的内阻上，因此所放大的电压就是信号源的电压。运放的输出电阻$\ri=0$，因此其输出的电压$\vvs$完全作用在负载上，此时
+\begin{Equation}
+    \vvo=\vvs
+\end{Equation}
+由此可见，电压跟随器在该过程中，通过它无穷大的输入电阻和无穷小的输出电阻，显著的提高了带负载能力。所们，常将电压跟随器看作阻抗变换器，在高阻信号源和低阻负载之间，起到“隔离”和“缓冲”的作用，这也是为何电压跟随器也可以称为“隔离器”和“缓冲器”。
+
+\subsection{反相放大电路}
+反相放大电路（Inverting Amplifier）的结构如\xref{fig:反相放大电路}所示，其特征是
+\begin{itemize}
+    \item 正向输入端P直接接地。
+    \item 电阻$R_1$连接在反向输入端N和信号源之间。
+    \item 电阻$R_2$连接在反向输入端N和输出端之间。
+\end{itemize}
+反相放大电路和正相放大电路的要素是，信号源是接在“反相端N”还是“正相端P”？
+
+反相放大电路的一个重要特征是，由于正向输入端P接地，而根据\fancyref{ppt:虚短性质}，此时反向输入端N的电位$\vN=\vP=0$，即N也是地电位，称为\uwave{虚地}（Virtual Ground）。
+
+我们也可以分析反相放大电路的闭环电压增益、输入电阻、输出电阻。
+\begin{Figure}[反相放大电路]
+    \includegraphics[scale=0.85]{build/Chapter02B_02.fig.pdf}
+\end{Figure}\vspace{0.1cm}
+\begin{BoxProperty}[反相放大电路]
+    反相放大电路的闭环增益满足
+    \begin{Equation}
+        A_v=-\frac{R_2}{R_1}
+    \end{Equation}
+    反相放大电路的输入电阻和输出电阻满足
+    \begin{Equation}
+        \Ri=R_1\qquad \Ro=0
+    \end{Equation}
+\end{BoxProperty}
+\begin{Proof}
+    我们对\xref{fig:反相放大电路}注有$\vP$的节点应用KCl方程
+    \begin{Equation}
+        i_1=i_2+\iN
+    \end{Equation}
+    将$i_1,i_2$用相应的节点电压表示出来
+    \begin{Equation}
+        \frac{\vvi-\vN}{R_1}=\frac{\vN-\vvo}{R_2}+\iN
+    \end{Equation}
+    根据反向放大电路的虚地性质，即$\vN=0$
+    \begin{Equation}
+        \frac{\vvi}{R_1}+\frac{\vvo}{R_2}=\iN
+    \end{Equation}
+    根据\fancyref{ppt:虚短性质}，即$\iN=0$
+    \begin{Equation}
+        \frac{\vvi}{R_1}+\frac{\vvo}{R_2}=0
+    \end{Equation}
+    稍作变换即得
+    \begin{Equation}
+        A_v=\frac{\vvo}{\vvi}=-\frac{R_2}{R_1}
+    \end{Equation}
+    输入电阻是有些不同的，我们说，输入电阻是从输入端口看进去的电阻，而这里，输入端口的两个端点分别是$v_i$和接地的P，但也可以认为两个端点是$v_i$和虚地的N，而这两者之间就只有电阻$R_1$了（运放的$\ri=\infty$被绕开了），故$\Ri=R_1$，而输入电阻则仍然是$\Ro=0$。
+\end{Proof}
+
+
+反相放大电路和同相放大电路中的“反相”和“同相”也可以这样理解
+\begin{itemize}
+    \item 反相放大电路的增益$A_v=-R_2/R_1$，恒为负值，故输出与输入反相。
+    \item 正相放大电路的增益$A_v=1+R_2/R_1$，恒为正值，故输出与输入同相。
+\end{itemize}
+
+反相放大电路是的缺陷是输入电阻$\Ri$并不是无穷大，而是有限值$\Ri=R_1$，且$R_1$的阻值也不能过大，因为过大的电阻会增加热噪声而引入干扰。不过，反向放大电路的一个关键的优势是它的虚地特性使得$\vP=\vN=0$，从而不存在共模信号，这样对共模抑制比的要求就低了。
+
+反相放大电路的特例是$R_1=R_2$时增益$A_v=-1$，构成\uwave{电压反相器}（Voltage Inverter），与先前一样，这里的电压反相器相较于简单的将端口正负极反接，它可以实现更强的带负载能力。

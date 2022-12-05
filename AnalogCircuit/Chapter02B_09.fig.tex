@@ -1,0 +1,17 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{circuitikz}
+
+\draw 
+    (0,0) coordinate (O) 
+    node[ground]{}
+    to[vsource=$\vvs$] ++(0,5)
+    coordinate (X1)
+    to[R={$\Rsi=100\si{k\ohm}$}] ++(4,0)
+    coordinate(X2)
+    to[R={$\RL=1\si{k\ohm}$},v={$\vvo=0.01\vvs$}] (X2|-O)
+    node[ground]{};
+
+\end{circuitikz}
+\end{document}

@@ -6,9 +6,9 @@
 \clip(-1,-0.8) rectangle (12.5,3.9);
 
 \draw (0,0) coordinate (O)
-    to[isource=$\Is$] ++(0,3)
+    to[isource=$\iis$] ++(0,3)
     to[short] ++(1.5,0) coordinate(P0)
-    to[short,f=$\Ii$] ++(1.5,0) coordinate (P1)
+    to[short,f=$\iii$] ++(1.5,0) coordinate (P1)
     to[short,o-] ++(1.5,0) coordinate (P2)
     to[R=$\Ri$]  (P2|-O) coordinate (P2')
     to[short,-o] (P1|-O) coordinate (P1')
@@ -18,12 +18,12 @@
 
 \draw (P2')
     to[short,*-*] ++(2,0) coordinate (Q1)
-    to[cI,l_=$\Ais\Ii$] (Q1|-P2)
+    to[cI,l_=$\Ais\iii$] (Q1|-P2)
     to[short] ++(2,0)
     coordinate (QR)
     to[short] ++(1.5,0)
     coordinate(Q2)
-    to[short,o-,f=$\Io$] ++(1.5,0)
+    to[short,o-,f=$\iio$] ++(1.5,0)
     coordinate(Q3)
     to[R=$\RL$]  (Q3|-Q1)
     to[short,-o] (Q2|-Q1)

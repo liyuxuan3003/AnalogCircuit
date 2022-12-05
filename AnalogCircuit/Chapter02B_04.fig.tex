@@ -1,0 +1,45 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{circuitikz}
+
+\path (0,0) coordinate (O) node[op amp,name=A] {};
+
+\draw 
+    (A.-) to[short,f<_=$\iN$,-*] ++(-1,0)
+    coordinate (N1)
+    node[above left] {$\vN$}
+    to[short,-*] ++(-1,0)
+    coordinate(N2);
+
+\draw
+    (N1) to[short] ++(0,2)
+    coordinate(N3)
+    to[R=$R_3$,f=$i_3$] ++(3.5,0)
+    coordinate(N4)
+    to[short,-*] (N4|-A.out)
+    coordinate(N5)
+    to[short] (A.out);
+
+\draw 
+    (N5) to[short,-o] ++(0.5,0) node[right] {$\vvo$};
+
+\draw 
+    (N2) to[R=$R_1$,-o,f<_=$i_1$] ++(-3,0)
+    node[left] {$v_{\text{i}1}$}
+    coordinate(N6);
+
+\draw 
+    (N2) to[short] (N2|-N3) coordinate(N7)
+    to[R=$R_2$,f<_=$i_2$,-o] (N7-|N6)
+    node[left] {$v_{\text{i}2}$}
+    coordinate(N8);
+
+\draw 
+    (A.+) to[short,-*] (N1|-A.+)
+    node[left] {$\vP$}
+    to[short] ++(0,-2)
+    node[ground]{};
+
+\end{circuitikz}
+\end{document}

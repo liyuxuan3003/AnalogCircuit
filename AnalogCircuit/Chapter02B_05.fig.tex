@@ -1,0 +1,53 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{circuitikz}
+
+\path (0,0) coordinate (O) node[op amp,noinv input up,name=A] {};
+
+\draw 
+    (A.+) to[short] ++(-1,0)
+    coordinate(P1)
+    node[left] {$\vP$}
+    to[short,-*] ++(0,+2)
+    coordinate(P2)
+    node[above] {P}
+    to[R,l_=$R_2$,f<_=$i_2$,-o] ++(-4,0)
+    node[above] {B}
+    node[left] {$v_{\text{i}2}$}
+    node[below] {$+$}
+    coordinate (P3);
+
+\draw 
+    (A.-) to[short] ++(-1,0)
+    coordinate(N1)
+    node[left] {$\vN$}
+    to[short,-*] ++(0,-2)
+    coordinate(N2)
+    node[below] {N}
+    to[R,l_=$R_1$,f<_=$i_1$,-o] ++(-4,0)
+    node[below] {A}
+    node[left] {$v_{\text{i}1}$}
+    node[above] {$-$}
+    coordinate(N3);
+
+\path ($(P3)!0.5!(N3)$) ++(0.25,0) node {$v_{\text{i}2}-v_{\text{i}1}$};
+
+\draw
+    (P2) to[R=$R_4$,f=$i_4$] ++(3.5,0)
+    coordinate (P4)
+    node[above] {D}
+    node[ground] {};
+
+\draw
+    (N2) to[R=$R_3$,f=$i_3$] ++(3.5,0)
+    coordinate (N4)
+    node[below] {C}
+    to[short,-*] (N4|-A.out)
+    coordinate (N5)
+    to[short] (A.out);
+
+\draw (N5) to[short,-o] ++(0.5,0) node[right] {$\vvo$};
+
+\end{circuitikz}
+\end{document}

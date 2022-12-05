@@ -1,0 +1,53 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\tikzset{axi/.style={gray,thin}}
+\tikzset{aux/.style={gray,ultra thin,dashed}}
+\tikzset{plt/.style={thick}}
+    
+\path (0,0) coordinate(O)
+    node[below right,gray] {$O$};
+
+\draw[->,axi]
+    (-3.5,0) coordinate (X1) -- 
+    (+3.5,0) coordinate (X2) 
+    node[below left] {$(\vP-\vN)/\si{mV}$};
+
+\draw[->,axi]
+    (0,-4.5) coordinate (Y1) --
+    (0,+4.5) coordinate (Y2)
+    node[right] {$\vvo/\si{V}$};
+
+\draw[plt]
+    (-3.0,-3) coordinate (P1)
+    node[below right] {\small 负饱和}
+    -- 
+    (-1,-3) coordinate (P2) 
+    --
+    (+1,+3) coordinate (P3) 
+    -- 
+    (+3.0,+3) coordinate (P4)
+    node[above left]  {\small 正饱和}
+    (O) node[point]{};
+
+\draw[<-] 
+    ($(P2)!0.2!(P3)$) ++(0.2,0) -- ++(1,0) coordinate (Arr) node[right] {\small 线性区};
+
+\path (Arr)
+    ++(1.2,0)
+    node[above=0.2cm] {\small $\vvo=\Avo(\vP-\vN)$};
+
+
+
+\draw[aux] (P2) -- (P2|-X1);
+\draw[aux] (P2) -- (P2-|Y1) node[right] {\small $(-\Vom)=V_{-}+\delt{V}$};
+\path (P2) node[point] {};
+
+\draw[aux] (P3) -- (P3|-X1);
+\draw[aux] (P3) -- (P3-|Y1) node[left]  {\small $(+\Vom)=V_{+}-\delt{V}$};
+\path (P3) node[point] {};
+
+\end{tikzpicture}
+\end{document}
