@@ -1,0 +1,205 @@
+\section{进阶线性运放电路}
+本节我们将在同相放大电路和反相放大电路的基础上，研究一些更为复杂的运放电路，这包括求和电路、求差电路、积分电路、微分电路。如它们的名字所指示的那样，这些电路的功能都是实现对模拟信号的运算。我们可能会很困惑，积分和微分这样复杂的运算，怎么可能用硬件电路来表达呢？但其实，我们要做的并不是让我们设计的电路学会各类复杂的积分和微分公式，因为，它所面对的并不是$\sin t$之类的表达式，它面对的就是一个随时间变化的信号，它只需要输出相应信号对应的积分信号或微分信号即可。因此我们应该利用某些元器件遵循的物理规律中所蕴含的积分关系或微分关系来实现这一点，而不是试图教会电路计算微积分。\footnote{想来也很有趣，电容上了电就会自己做积分和微分，而我，每天消耗这么多宝贵的能量，就连个最简单的分部积分法都得想半天。}
+
+\subsection{求和电路}
+求和电路是基于先前\xref{fig:反相放大电路}的反相放大电路改造而来的，如\xref{fig:求和电路}所示。
+\begin{Figure}[求和电路]
+    \includegraphics[scale=0.85]{build/Chapter02B_04.fig.pdf}
+\end{Figure}
+其中$v_{\text{i}2}$和$v_{\text{i}1}$就是参与求和的两个输入端，下面我们看它是如何工作的。
+
+\begin{BoxProperty}[求和电路]
+    \uwave{求和电路}（Summing Circuit）中，输出和输入的关系是
+    \begin{Equation}
+        \vvo=-\qty(\frac{R_3}{R_1}v_{\text{i}1}+\frac{R_3}{R_2}v_{\text{i}2})
+    \end{Equation}
+    如果满足$R_1=R_2=R_3$，那么关系简化为
+    \begin{Equation}
+        \vvo=-\qty(v_{\text{i}1}+v_{\text{i}2})
+    \end{Equation}
+    这里的负号是反相输入引起的，只要再接一级反相电路就可以消去符号，实现加法。
+\end{BoxProperty}
+\begin{Proof}
+    求和电路，实际上就是将反相放大电路向反相端的输入，由一路拆分为两路。
+
+    我们对$\vN$节点使用KCL，并注意到理想运放的虚断性质给出的$\iN=0$
+    \begin{Equation}
+        i_1+i_2+i_3
+    \end{Equation}
+    我们将电流用节点电压表示出来
+    \begin{Equation}
+        \frac{v_{\text{i}1}-\vN}{R_1}+
+        \frac{v_{\text{i}2}-\vN}{R_2}=
+        \frac{\vN-v_{\text{i}3}}{R_3}
+    \end{Equation}
+    我们再运用反向放大电路的虚地特性$\vN=0$
+    \begin{Equation}
+        \frac{v_{\text{i}1}}{R_1}+
+        \frac{v_{\text{i}2}}{R_2}=
+        -\frac{v_{\text{i}3}}{R_3}
+    \end{Equation}
+    两边同乘$R_3$，稍做一些整理
+    \begin{Equation}*
+        \vvo=-\qty(\frac{R_3}{R_1}v_{\text{i}1}+\frac{R_3}{R_2}v_{\text{i}2})\qedhere
+    \end{Equation}
+\end{Proof}
+求和电路中，如果没有$R_1=R_2=R_3$的条件，它的作用效果是将两路输入电压$v_1,v_2$分别按照$R_3/R_1$和$R_3/R_2$的比例放大并叠加（当然输出还是反相的），即它可以按比例混合输入。
+
+求和电路在这里是通过反相放大电路实现的，但其实通过同相放大电路也可以达成该效果。
+
+\subsection{求差电路}
+求差电路相对要复杂一些，它不像求和电路两个输入均接在反向输入端上（事实上求和电路和反向放大电路没有本质区别），它同时用到了同相输入和反相输入，而且也不能简单的视为前面放大电路的某种延伸，而是一种新的结构，不过这都不妨碍我们基于KCL的分析。\goodbreak
+
+求差电路的电路图如\xref{fig:求差电路}所示，下面我们来对其进行分析。
+\begin{Figure}[求差电路]
+    \includegraphics[scale=0.85]{build/Chapter02B_05.fig.pdf}
+\end{Figure}\vspace{0.1cm}
+\begin{BoxProperty}[求差电路]
+    \uwave{求差电路}（Subtractor Circuit）\footnote[2]{该翻译存疑，搜索Subtractor Circuit得到的网页大部分是数字电路中的减法器。}中，输出和输入的关系是
+    \begin{Equation}&[c1]
+        \vvo=\qty(\frac{R_3}{R_1}+1)\qty(\frac{R_4}{R_2}+1)\frac{R_4}{R_2}v_{\text{i}2}-\frac{R_4}{R_1}v_{\text{i}1}
+    \end{Equation}
+    如果满足$R_3/R_1=R_4/R_2$，那么关系简化为
+    \begin{Equation}&[c2]
+        \vvo=\frac{R_3}{R_1}\qty(v_{\text{i}2}-v_{\text{i}1})
+    \end{Equation}
+    如果进一步满足$R_1=R_2=R_3=R_4$，那么就可以实现标准的减法
+    \begin{Equation}&[c3]
+        \vvo=(v_{\text{i}2}-v_{\text{i}1})
+    \end{Equation}
+\end{BoxProperty}
+\begin{Proof}
+    我们对$\vN$和$\vP$节点使用KCL，并注意到理想运放的虚断性质给出的$\iN=\iP=0$
+    \begin{Equation}&[1]
+        i_1=i_3\qquad
+        i_2=i_4
+    \end{Equation}
+    我们将电流用节点电压表示出来
+    \begin{Equation}&[2]
+        \frac{v_{\text{i}1}-\vN}{R_1}=
+        \frac{\vN-\vvo}{R_3}
+        \qquad
+        \frac{v_{\text{i}2}-\vP}{R_2}=
+        \frac{\vP}{R_4}
+    \end{Equation}
+    在\xrefpeq{2}的左式中将$\vvo$解出来
+    \begin{Equation}&[3]
+        \vvo=\qty(\frac{R_3}{R_1}+1)\vN-\frac{R_3}{R_1}v_{\text{i}1}
+    \end{Equation}
+    而利用虚短性质给出的$\vN=\vP$代换
+    \begin{Equation}&[4]
+        \vvo=\qty(\frac{R_3}{R_1}+1)\vP-\frac{R_3}{R_1}v_{\text{i}1}
+    \end{Equation}
+    而$\vP$是可以由\xrefpeq{2}解出的
+    \begin{Equation}&[5]
+        \frac{R_4}{R_2}v_{\text{i}2}=\qty(\frac{R_4}{R_2}+1)\vP
+    \end{Equation}
+    将\xrefpeq{5}代入\xrefpeq{4}中得到
+    \begin{Equation}&[6]
+        \vvo=\qty(\frac{R_3}{R_1}+1)\qty(\frac{R_4}{R_2}+1)^{-1}\frac{R_4}{R_2}v_{\text{i}2}-\frac{R_3}{R_1}v_{\text{i}1}
+    \end{Equation}
+    这就证明了\xrefpeq{c1}，假若满足$R_3/R_1=R_4/R_2$，\xrefpeq{6}中的两项括号就相互抵消了
+    \begin{Equation}&[7]
+        \vvo=\frac{R_3}{R_1}v_{\text{i}2}-\frac{R_3}{R_1}v_{\text{i}1}=\frac{R_3}{R_1}\qty(v_{\text{i}2}-v_{\text{i}1})
+    \end{Equation}
+    特别的，如果在此基础上还有$R_1=R_3$（即四个电阻均相等），就可以得到
+    \begin{Equation}
+        \vvo=(v_{\text{i}2}-v_{\text{i}1})
+    \end{Equation}
+    这样\xrefpeq{c2}和\xrefpeq{c3}也就都被证明了。
+\end{Proof}
+求差电路也称为\uwave{差分放大电路}，这是因为在$R_3/R_1=R_4/R_2$时，若愿意将$v_{\text{i}2},v_{\text{i}1}$视为一对差分信号，那么电路的效果就是将差模电压$\vid=(v_{\text{i}2}-v_{\text{i}1})$放大至$R_3/R_1(v_{\text{i}2}-v_{\text{i}1})$，即
+\begin{Equation}
+    \Avd=\frac{R_3}{R_1}
+\end{Equation}
+除了\uwave{差模电压增益} $\Avd$，我们还可以讨论\uwave{差模输入电阻}和输出电阻,很明显
+\begin{Equation}
+    R_\text{id}=R_1+R_2\qquad
+    \Ro=0
+\end{Equation}
+由此，我们就可以基于理想的运算放大器，通过调节电阻的配比，构建出具有特定增益的双端放大电路，这相较同相放大电路和反相放大电路是一个进步，它们构建的都是单端放大电路。
+
+\subsection{积分电路}
+积分电路可以将输入模拟信号的积分作为输出信号，其电路图如\xref{fig:积分电路}所示。
+\begin{Figure}[积分电路]
+    \includegraphics[scale=0.85]{build/Chapter02B_06.fig.pdf}
+\end{Figure}
+积分电路的特征是，P端接地，N端与信号间接电阻，N端与输出端间接电容。\goodbreak
+
+\begin{BoxProperty}[积分电路]
+    \uwave{积分电路}（Integrating Circuit）中\footnote[2]{该设计的积分电路也称为\uwave{米勒积分器}（Miller Integrator）}，输出电压与输入电压间的关系满足
+    \begin{Equation}&[]
+        \vvo=-\frac{1}{RC}\Int[0][t]\vvi\dd{t}
+    \end{Equation}
+    这里假定电容的初始电压$v_C(t)|_{t=0}=0$，即电容初始时无储能。
+\end{BoxProperty}
+
+\begin{Proof}
+    根据虚断性质有$\iN=0$，因此在节点$\vN$处应用KCL并连用$R$上的VCR可得
+    \begin{Equation}&[1]
+        i_2=i_1=\frac{\vvi-\vN}{R}
+    \end{Equation}
+    根据虚地性质又可知$\vN=0$，故
+    \begin{Equation}&[2]
+        i_2=\frac{\vvi}{R}
+    \end{Equation}
+    这就表明电容将以$i_2=\vvi/R$的与输入电压成正比的电流进行充电。
+
+    而另外一方面，电容的电压$v_C$又可以表示为
+    \begin{Equation}&[3]
+        v_C=\vN-\vvo=-\vvo
+    \end{Equation}
+    而电容的VCR关系指出，\empx{其两端的电压是（与信号源电压成正比的）电流的积分成正比}
+    \begin{Equation}&[4]
+        \vvo=-v_C=-\frac{1}{C}\Int[0][t]i_2\dd{t}
+    \end{Equation}
+    在\xrefpeq{4}中代入\xrefpeq{2}
+    \begin{Equation}
+        \vvo=-\frac{1}{C}\Int[0][t]i_2\dd{t}=-\frac{1}{C}\Int[0][t]\frac{\vvi}{R}\dd{t}
+    \end{Equation}
+    这里$R$是无关时间的常数，将其提出积分外
+    \begin{Equation}
+        \vvo=-\frac{1}{RC}\Int[0][t]\vvi\dd{t}
+    \end{Equation}
+    这样，我们就证明了积分电路的特性，即\xrefpeq{}。
+\end{Proof}
+
+积分电路的输出$\vvo$会受到理想运放上的供电电压$V_{-}$至$V_{+}$的范围限制，如果持续单方向的积分，就有可能使得输出触及限制，从而进入饱和状态，不再积分，不过由于积分电路涉及的通常应该都是周期信号，所以一般不会有这个问题。但是，在实际的积分电路中，由于运放并非理想，即便输入为零，运放输入端的直流误差也会始终对电容进行同一方向的重点，尽管这种电流很小，但是只要时间足够长，就会导致积分电路进入饱和状态从而失效。为此，通常在电容$C$两端并联一个阻值很大的电阻，构成直流负反馈，防止运算放大器进入饱和状态。
+
+\subsection{微分电路}
+微分电路可以将输入模拟信号的积分作为输出信号，其电路图如\xref{fig:微分电路}所示。
+\begin{Figure}[微分电路]
+    \includegraphics[scale=0.85]{build/Chapter02B_07.fig.pdf}
+\end{Figure}
+微分电路的特征是，P端接地，N端与信号间接电容，N端与输出端间接电阻。
+
+容易看出，微分电路的实质，就是将积分电路中的电阻和电容相互调换了一下位置。
+
+\begin{BoxProperty}[微分电路]
+    微分电路（Differential Circuit）中，输出电压与输入电压间的关系满足
+    \begin{Equation}&[]
+        \vvo=-RC\dv{\vvi}{t}
+    \end{Equation}
+\end{BoxProperty}
+
+\begin{Proof}
+    根据虚断性质有$\iN=0$，因此在节点$\vN$处应用KCL并连用$C$上的VCR可得
+    \begin{Equation}
+        i_2=i_1=C\dv{(\vvi-\vN)}{t}
+    \end{Equation}
+    根据虚地性质又可知$\vN=0$，故
+    \begin{Equation}
+        i_2=C\dv{\vvi}{t}
+    \end{Equation}
+    这就表明电阻上的电流$i_2=C\dv*{\vvi}{t}$始终与输入电压的微分成正比。
+
+    而另外一方面，电阻的电压$v_R$又可以表示为
+    \begin{Equation}
+        v_R=\vN-\vvo=-\vvo
+    \end{Equation}
+    而电阻的VCR关系指出，\empx{其两端的电压与（与信号源电压的微分成正比）的电流成正比}
+    \begin{Equation}
+        \vvo=-v_R=-Ri_2=-RC\dv{\vvi}{t}
+    \end{Equation}
+    这样，我们就证明了微分电路的特性，即\xrefpeq{}。
+\end{Proof}

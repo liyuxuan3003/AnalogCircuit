@@ -6,7 +6,7 @@
 \path (0,0) coordinate (O) node[op amp,noinv input up,name=A] {};
 
 \draw 
-    (A.+) to[short] ++(-1,0)
+    (A.+) to[short,f<_=$\iP$] ++(-1,0)
     coordinate(P1)
     node[left] {$\vP$}
     to[short,-*] ++(0,+2)
@@ -19,7 +19,7 @@
     coordinate (P3);
 
 \draw 
-    (A.-) to[short] ++(-1,0)
+    (A.-) to[short,f<=$\iN$] ++(-1,0)
     coordinate(N1)
     node[left] {$\vN$}
     to[short,-*] ++(0,-2)
