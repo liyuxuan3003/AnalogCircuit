@@ -1,0 +1,44 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw
+    (0,0) coordinate (O) 
+    node[ground] {}
+    to[R,l_=$4.7\si{k\ohm}$,o-] ++(0,4)
+    coordinate (P2)
+    to[short,-*] ++(0,2) 
+    coordinate (P1)
+    to[short,-o] ++(2,0)
+    coordinate (Y)
+    node[below] {$\vvo$}
+    node[right] {Y};
+
+\draw
+    (P2) to[Do=$\text{D}_2$,-o,invert] ++(-4,0)
+    node[below right] {$v_{\text{i2}}$}
+    node[left]  {B} coordinate (B);
+
+\draw
+    (P1) to[Do=$\text{D}_1$,-o,invert] ++(-4,0)
+    node[below right] {$v_{\text{i1}}$}
+    node[left]  {A} coordinate (A);
+
+\path
+    (P1) ++(0,2) node[or port,name=a,fill=blue!20!white] {};
+
+\draw
+    (a.in 1) to[short,-o] (a.in 1-|A) node[left] {A};
+
+\draw
+    (a.in 2) to[short,-o] (a.in 2-|B) node[left] {B};
+
+\draw
+    (a.out) to[short,-o] (a.out-|Y) node [right] {Y};
+
+\draw[thin,dashed,fill=blue,fill opacity=0.05] ($(A)+(1.2,0.7)$) rectangle ($(O)+(1.5,-0.8)$);
+
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,71 @@
+\documentclass{xStandalone}
+
+\NewDocumentCommand{\drawIon}{r()}
+{
+    \draw[fill=gray,thick] 
+    (#1) circle (0.5)
+    coordinate (TEMP)
+    ($(TEMP)+(-0.15,0)$) node[white]{\large $+$}
+    ($(TEMP)+(+0.15,0)$) node[white]{\large $4$};
+}
+
+\NewDocumentCommand{\drawElec}{r()}
+{
+    \draw[fill=black,very thin] (#1) circle(0.05);
+}
+
+\NewDocumentCommand{\drawHole}{r()}
+{
+    \draw[fill=white,very thin] (#1) circle(0.05)
+}
+
+\begin{document}
+\begin{tikzpicture}
+
+\tikzset{bound/.style={gray,very thin}}
+
+\def\k{2.5}
+
+\clip (-1.5*\k,-1.5*\k) rectangle (1.5*\k,1.5*\k);
+
+\foreach \x in{-2,-1,...,2}
+{
+    \foreach \y in{-2,-1,...,2}
+    {
+        \path (\k*\x,\k*\y)
+            coordinate (O)
+            ++(-\k,0) coordinate (P);
+        \drawElec($(P)!0.37!(O)$);
+        \drawElec($(P)!0.63!(O)$);
+        \draw[bound] (P) to[out=30,in=150] (O);
+        \draw[bound] (P) to[out=-30,in=-150] (O);
+
+        \path (\k*\x,\k*\y)
+            coordinate (O)
+            ++(0,-\k) coordinate (P);
+        \drawElec($(P)!0.37!(O)$);
+        \drawElec($(P)!0.63!(O)$);
+        \draw[bound] (P) to[out=120,in=240] (O);
+        \draw[bound] (P) to[out=60,in=-60] (O);
+    }
+}
+
+\foreach \x in {-2,-1,...,2}
+{
+    \foreach \y in{-2,-1,...,2}
+    {
+        \drawIon(\k*\x,\k*\y);
+    }
+}
+
+\draw[very thin,<-] (0,0) ++(0.5,-0.5) -- ++(0.4,-0.4) -- ++(-0.1,0.1) node[below right] {\footnotesize 正离子芯};
+
+\draw[very thin,<-] (0.5*\k,0.5) -- ++(0,1) coordinate (X) node[above] {\footnotesize 共价键};
+
+\path (X) ++(-\k,0) coordinate(X') node[above] {\footnotesize 成键电子};
+
+\draw[very thin,->] ($(X')+(+0.2,0)$) -- ++(-85:1.3);
+\draw[very thin,->] ($(X')+(-0.2,0)$) -- ++(-95:1.3);
+
+\end{tikzpicture}
+\end{document}

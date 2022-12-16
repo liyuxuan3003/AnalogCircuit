@@ -1,0 +1,27 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw 
+    (0,0) coordinate (O)
+    node[right] {$-$}
+    to[short,o-] ++(-2,0) coordinate (A1)
+    to[short] ++(-4,0) coordinate (A2)
+    to[vsource=$\vvs$] 
+    ++(0,4) coordinate (A3)
+    to[C,l_=$C$]
+    (A3-|A1)
+    to[short,-o]
+    (A3-|O) coordinate (A4)
+    node[right] {$+$};
+
+\draw
+    (A1) to[Do=D,*-*,invert] (A1|-A3);
+    
+\path ($(O)!0.5!(A4)$) node{$\vvo$};
+
+
+
+\end{tikzpicture}
+\end{document}

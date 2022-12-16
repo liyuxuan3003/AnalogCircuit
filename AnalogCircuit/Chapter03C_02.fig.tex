@@ -1,0 +1,15 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw
+    (0,0) coordinate (O)
+    node[above] {Anode}
+    node[below] {\small 阳极}
+    to[Do=D,o-o,v={\ }] ++(5,0)
+    node[above] {Cathode}
+    node[below] {\small 阴极};
+
+\end{tikzpicture}
+\end{document}

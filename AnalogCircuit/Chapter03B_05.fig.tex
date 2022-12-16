@@ -1,0 +1,26 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+    
+\tikzset{axi/.style={gray,ultra thin,->}}
+
+\draw[axi] (-4,0) coordinate (X1) --(4,0) coordinate (X2) node[below] {$v_\text{D}$};
+\draw[axi] (0,-1)--(0,3) node[right] {$i_\text{D}$};
+
+\path (0,0) coordinate (O);
+
+\begin{scope}
+    \clip (-4,-1) rectangle (4,2.8);
+    \draw[thick] plot[domain=-3.8:2,smooth,samples=100] (\x,{0.07*(exp(4*\x)-1)});
+\end{scope}
+
+\draw ($(X1)!0.5!(O)$) ++ (0,1.5) node{\small 反向偏置特性};
+\draw ($(X2)!0.45!(O)$) ++ (0,1.5) node{\small 正向偏置特性};
+
+\draw[latex-,ultra thin] ($(X1)!0.1!(O)$) -- ++(0,0.5);
+\draw[latex-,ultra thin] ($(X1)!0.1!(O)$) ++(0,-0.07) -- ++(0,-0.5) node[right] {$i_\text{D}=-I_\text{S}$};
+ 
+
+\end{tikzpicture}
+\end{document}

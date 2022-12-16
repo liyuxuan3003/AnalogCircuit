@@ -1,0 +1,72 @@
+\documentclass{xStandalone}
+
+\NewDocumentCommand{\drawIon}{r()}
+{
+    \draw[fill=gray,thick] 
+    (#1) circle (0.5)
+    coordinate (TEMP)
+    ($(TEMP)+(-0.15,0)$) node[white]{\large $+$}
+    ($(TEMP)+(+0.15,0)$) node[white]{\large $4$};
+}
+
+\NewDocumentCommand{\drawElec}{r()}
+{
+    \draw[fill=black,very thin] (#1) circle(0.05);
+}
+
+\NewDocumentCommand{\drawHole}{r()}
+{
+    \draw[fill=white,very thin] (#1) circle(0.05)
+}
+
+\begin{document}
+\begin{tikzpicture}
+
+\tikzset{bound/.style={gray,very thin}}
+
+\def\k{2.5}
+
+\clip (-1.5*\k,-1.5*\k) rectangle (1.5*\k,1.5*\k);
+
+\foreach \x in{-2,-1,...,2}
+{
+    \foreach \y in{-2,-1,...,2}
+    {
+        \path (\k*\x,\k*\y)
+            coordinate (O)
+            ++(-\k,0) coordinate (P);
+        \drawElec($(P)!0.37!(O)$);
+        \drawElec($(P)!0.63!(O)$);
+        \draw[bound] (P) to[out=30,in=150] (O);
+        \draw[bound] (P) to[out=-30,in=-150] (O);
+
+        \path (\k*\x,\k*\y)
+            coordinate (O)
+            ++(0,-\k) coordinate (P);
+        \drawElec($(P)!0.37!(O)$);
+        \drawElec($(P)!0.63!(O)$);
+        \draw[bound] (P) to[out=120,in=240] (O);
+        \draw[bound] (P) to[out=60,in=-60] (O);
+    }
+}
+
+\foreach \x in {-2,-1,...,2}
+{
+    \foreach \y in{-2,-1,...,2}
+    {
+        \drawIon(\k*\x,\k*\y);
+    }
+}
+
+\path ($(0,0)!0.63!(\k*1,0)$) coordinate(H);
+\path (H) ++(-0.5,1.5) coordinate (E);
+
+\draw[-latex,ultra thin,red] ($(H)+(0,0.07)$) .. controls ($(H)+(0.1,1)$) .. node[above right,pos=0.65] {\scriptsize 受热激发} ($(E)+(+0.05,-0.05)$);
+\drawHole(H);
+\drawElec(E);
+
+\draw[very thin,<-] ($(H)+(0,-0.13)$) -- ++(0,-1) node[below] {\footnotesize 空穴};
+\draw[very thin,<-] ($(E)+(0.03,0.12)$) -- ++(80:1.5) node[above] {\footnotesize 自由电子};
+
+\end{tikzpicture}
+\end{document}

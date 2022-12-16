@@ -1,0 +1,43 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\path
+    (0,0) coordinate (A)
+    ++(0,-5) coordinate (B)
+    ($(A)!0.5!(B)$) ++(-2.5,0) coordinate (C)
+    ($(A)!0.5!(B)$) ++(+2.5,0) coordinate (D);
+
+\draw
+    (A) 
+    to[Do] (D)
+    to[R,l_=$R$] (C)
+    to[Do] (B);
+
+\draw
+    (B)
+    to[Do] (D)
+    to[open] (C)
+    to[Do] (A);
+
+\path ($(A)!0.5!(D)$) node[above=0.4cm] {$\text{D}_1$};
+\path ($(C)!0.5!(B)$) node[above=0.4cm] {$\text{D}_3$};
+\path ($(A)!0.5!(C)$) node[above=0.4cm] {$\text{D}_2$};
+\path ($(D)!0.5!(B)$) node[above=0.4cm] {$\text{D}_4$};
+
+\draw
+    (B)
+    to[short] ++(-4,0) coordinate (P1)
+    to[vsource=$\vvs$] (P1|-A)
+    to[short] (A);
+
+\draw (C) to[short,-o] ++(0,-4) coordinate (C')
+    node[below] {$-$};
+\draw (D) to[short,-o] (C'-|D) coordinate (D')
+    node[below] {$+$};
+
+\path ($(C')!0.5!(D')$) node{$\vvo$};
+
+\end{tikzpicture}
+\end{document}

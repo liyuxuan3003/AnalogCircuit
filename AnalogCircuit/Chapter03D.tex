@@ -1,0 +1,162 @@
+\section{二极管电路}
+就像在RC电路和RL电路中我们所做的那样，如果我们想要认识某种新的电路元件的电路特性，我们往往会将其与电阻和直流电压源相互串联。现在我们将二极管、电阻、电压源串联在一起，如\xref{fig:二极管电路}所示。但二极管并不是电容或电感这样的动态元件，它只不过是一个特殊的非线性电阻，具有稍微更复杂些的VCR关系罢了，因此二极管电路并没有太多新的东西。\goodbreak
+
+我们知道，串联内阻$R$的电压源$\VDD$的端口特性为
+\setpeq{二极管电路的分析}
+\begin{Equation}&[1]
+    \vD=\VDD-\iD R
+\end{Equation}
+\xrefpeq{1}也可以表示为
+\begin{Equation}&[2]
+    \iD=-\frac{1}{R}\vD+\frac{1}{R}\VDD
+\end{Equation}
+而根据\fancyref{fml:二极管的VCR关系}指出
+\begin{Equation}&[3]
+    \iD=\IS\qty(\e^{\vD/nV_T}-1)
+\end{Equation}
+这样理论上，只要联立\xrefpeq{2}和\xrefpeq{3}，二极管上的电流和电压$\iD,\vD$就都确定了。
+
+\begin{Figure}[二极管电路]
+    \includegraphics{build/Chapter03C_03.fig.pdf}
+\end{Figure}
+
+但实际情况是，非线性方程的求解并不容易，工程上这并不实用。工程上更愿意使用二极管的简化模型，尤其是理想模型。下面我们会罗列一系列二极管电路并用理想模型分析其功能。
+
+\subsection{整流电路}
+\uwave{整流电路}（Rectifier Circuits）是指将双极性的电压信号转换为单极性的电压信号的电路，而这个处理过程就称为\uwave{整流}（Rectification）。取决于整流的效果，我们可以将其分为两种类型
+\begin{itemize}
+    \item \uwave{半波整流}（Half-Wave Rectification）的效果是将信号的负值部分抹零。
+    \item \uwave{全波整流}（Full-Wave Rectification）的效果是将信号的负值翻为正，即取绝对值。
+\end{itemize}
+\begin{Figure}[整流电路的波形图]
+    \begin{FigureSub}[半波整流]
+        \hspace{-0.1cm}
+        \includegraphics[scale=0.8]{build/Chapter03D_13.fig.pdf}
+    \end{FigureSub}
+    \hspace{0.1cm}
+    \begin{FigureSub}[半波整流]
+        \hspace{-0.1cm}
+        \includegraphics[scale=0.8]{build/Chapter03D_14.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+半波整流的电路实现是相对容易的，如\xref{fig:半波整流电路}所示，我们仅需要一个二极管和一个电阻，当信号处于正极性时，二极管导通，此时电阻$R$上的压降就是电源电压，此时输出信号与输入信号完全一致。相反，当信号处于负极性时，二极管截至，此时$R$上无电流，从而输出电压就是零，符合半波整流的整流效果。这里适用的是二极管的理想模型，未考虑其正向压降问题。
+
+半波整流在一定意义上，是二极管单向阀特性的最佳体现，其直接“阻断”了反向电压。
+\begin{Figure}[半波整流电路]
+    \includegraphics[scale=0.9]{build/Chapter03D_01.fig.pdf}
+\end{Figure}\vspace{0.5cm}
+全波整流的电路则要复杂一些，如\xref{fig:全波整流电路}所示，我们需要四个二极管和一个电阻。
+\begin{Figure}[全波整流电路]
+    \begin{FigureSub}[全波整流的桥式电路]
+        \includegraphics[scale=0.9]{build/Chapter03D_02.fig.pdf}
+    \end{FigureSub}\\ \vspace{0.5cm}
+    \begin{FigureSub}[正极性工作状态]
+        \includegraphics[scale=0.7]{build/Chapter03D_03.fig.pdf}
+    \end{FigureSub}\hspace{1cm}
+    \begin{FigureSub}[负极性工作状态]
+        \includegraphics[scale=0.7]{build/Chapter03D_04.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+全波整流需要使用一个由二极管构成的电桥结构，故全波整流也称为\uwave{桥式整流}。
+
+如\xref{fig:正极性工作状态}和\xref{fig:负极性工作状态}所示
+\begin{itemize}
+    \item 当信号处于正极性状态时，$\text{D}_1,\text{D}_3$导通，电流由$R$的右端流向左端。
+    \item 当信号处于负极性状态时，$\text{D}_2,\text{D}_4$导通，电流由$R$的右端流向左端。
+\end{itemize}
+全波整流的奥秘就在于，通过二极管电桥，使得电流必须流经电阻，并且在两条经过电阻的路径$\text{D}_1,\text{R},\text{D}_3$和$\text{D}_2,\text{R},\text{D}_4$中始终只有一条是导通的，确保了电流通过电阻的方向恒定。这样当信号在负极性时在电阻上产生的电压方向就与正极性时完全相同了，从而达成全波整流。
+
+\subsection{限幅电路}
+限幅电路（Amplitude Limiting Circuit）是指限定电压信号幅度的电路，如\xref{fig:限幅电路的波形图}所示。
+\begin{Figure}[限幅电路的波形图]
+    \hspace{-0.1cm}
+    \includegraphics[scale=0.8]{build/Chapter03D_15.fig.pdf}
+\end{Figure}
+限幅电路如\xref{fig:单边限幅电路}，其相当于将半波整流电路中的二极管和电阻调换了位置，并在二极管后添加了一个反向的直流电源$\VREF$，$\VREF$的取值将直接决定限幅的位置。限幅原理如下
+\begin{itemize}
+    \item 当$\vvs\leq \VREF$时，此时二极管断开，此时输出接在了输入信号$\vvs$上。
+    \item 当$\vvs>\VREF$时，此时二极管导通，此时输出接在了$\VREF$上，是无关$\vvs$的定值。
+\end{itemize}
+
+\begin{Figure}[限幅电路]
+    \begin{FigureSub}[单边限幅电路]
+        \includegraphics[scale=0.9]{build/Chapter03D_05.fig.pdf}
+    \end{FigureSub}
+    \hspace{0.5cm}
+    \begin{FigureSub}[双边限幅电路]
+        \includegraphics[scale=0.9]{build/Chapter03D_06.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+
+这里的限幅只限制了正极性时的信号幅度，姑且可以称为\uwave{单边限幅}，如果想实现\uwave{双边限幅}也没什么困难的，只要再添加一个方向相反的二极管支路即可，就像\xref{fig:双边限幅电路}所做的那样。
+
+\subsection{钳位电路}
+钳位电路（Clamper Circuit）是指将电压信号的顶部或底部钳在了某一直流电平上，或者通俗的说，就是将电压信号进行上下平移，如在\xref{fig:钳位电路的波形图}中，就是输入波形的顶部被钳在了$0\si{V}$上。
+\begin{Figure}[钳位电路的波形图]
+    \hspace{-0.1cm}
+    \includegraphics[scale=0.8]{build/Chapter03D_16.fig.pdf}
+\end{Figure}
+钳位电路需要使用一个电容来实现，如\xref{fig:钳位电路}所示。在最初的$1/4$上升周期内，电源将向电容充电，电容左端的电压与电源正极$\vvs$保持一致，电容右端通过导通的二极管与电源负极相连构成回路，由于该过程中二极管导通，故$\vvo$恒为零，直至电源电压的波形达到最大值$V_\text{m}$。
+
+而随后，电源电压开始减小，电容本应开始逆向对电源输电，但是二极管的单向阀特性阻止了该过程。然而，电源电压减小是客观事实，如果电容左极板上的电压无法减小，那么电源负极相连的节点上的电压就开始增大。此时二极管是截至状态，其阳极的电压为零，其阴极的电压由$0$逐渐增大至$V_\text{m}$以及$2V_\text{m}$，故$\vvo$由$0\to V_\text{m}\to 2V_\text{m}$。而后续过程中虽然电源电压又开始增大，但由于二极管的阴极电压始终高于阳极，它将保持开路，电源的波动完全落在了负极。
+
+\begin{Figure}[钳位电路]
+    \includegraphics[scale=0.9]{build/Chapter03D_07.fig.pdf}
+\end{Figure}
+
+钳位的直流电平是可以调节的，这只需要在二极管后增加一个反向直流电压源即可。
+
+
+\subsection{开关电路}
+二极管在某种意义上具有开关特性，因此其除了可以对模拟信号进行整流、限幅、钳位等变换，也可以通过一定方式实现对数字信号的逻辑运算，称为\uwave{开关电路}（Switching Circuits）。
+
+二极管电路可以实现与门和或门的功能，以下默认，低电平$0\si{V}$，高电平$5\si{V}$。\goodbreak
+
+在或门的实现中，如\xref{fig:或门的二极管电路}所示，这里连接输入的两个二极管是并联的，因此，\empx{只要两个输入中有一个是高电平}，那么就至少有一条支路导通，使得输出端Y也处于高电平$5\si{V}$。
+
+在与门的实现中，如\xref{fig:与门的二极管电路}所示，注意到其相较或门有两点不同，首先是两个二极管的方向颠倒了，其次是电阻不再接地，而是与电源$\VCC=5\si{V}$的正极相连（即高电平电压）。这样如果两个输入端为低电平，那么二极管就是导通的，电源、电阻、二极管将构成回路，但问题是现在输出端Y连接的是电阻的负极，如果电阻上有电流，那么$\VCC=5\si{V}$的压降将全部消耗在电阻上，输出就是低电平$0\si{V}$。因此，\empx{只有两个输入同时为高电平}，使得两个二极管同时处于在截至状态（二极管两端均为$5\si{V}$），使电路开路，不构成回路，输出才可能是高电平$5\si{V}$。
+
+\begin{Figure}[开关电路]
+    \begin{FigureSub}[与门的二极管电路]
+        \includegraphics[scale=0.9]{build/Chapter03D_08.fig.pdf}
+    \end{FigureSub}
+    \hspace{0.8cm}
+    \begin{FigureSub}[或门的二极管电路]
+        \includegraphics[scale=0.9]{build/Chapter03D_09.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+
+不过实际的数字电路中，逻辑门并不会通过二极管实现，而是会通过更简便的三极管实现。
+
+% \subsection{二极管的小信号分析法}
+% 在电路基础中，我们曾经学习过小信号分析法。即如果我们的交流信号是一个叠加在较大的直流电平上的小信号，那么我们可以应用\uwave{小信号分析法}，即将信号拆分为直流和交流两部分
+% \begin{enumerate}
+%     \item 首先在直流下求出非线性元件的静态工作点，计算该处的动态电阻。
+%     \item 随后在交流下，将元件用相应动态电阻替代进行分析（小信号模型）。
+% \end{enumerate}
+% 最后将直流的结果和交流的结果叠加，即得到完整的响应。接下来考虑一个具体的例子。
+
+% \begin{BoxExample}[二极管的小信号分析法]
+%     如\xref{fig:二极管的小信号分析法}所示，设电阻$R=5\si{k\ohm}$，直流电平$\VDD=5\si{V}$，交流信号$\vvs=0.1\sin\omega t\si{V}$。
+%     \begin{Figure}[二极管的小信号分析法]
+%         \hspace{-0.85cm}
+%         \includegraphics[scale=0.9]{build/Chapter03D_10.fig.pdf}
+%     \end{Figure}
+%     这里二极管设为硅管，正向导通压降$\VD=0.7\si{V}$。现求输出电压$\vvo$的表达式。
+% \end{BoxExample}
+
+% \begin{Solution}
+%     运用叠加原理，将\xref{fig:二极管的小信号分析法}拆分为直流和交流两部分，如\xref{fig:直流部分}和\xref{fig:交流部分}所示。
+%     \begin{Figure}[二极管电路的叠加原理分析]
+%         \begin{FigureSub}[直流部分]
+%             \hspace{-0.85cm}
+%             \includegraphics[scale=0.8]{build/Chapter03D_11.fig.pdf}
+%         \end{FigureSub}
+%         \hspace{1cm}
+%         \begin{FigureSub}[交流部分]
+%             \hspace{-0.85cm}
+%             \includegraphics[scale=0.8]{build/Chapter03D_12.fig.pdf}
+%         \end{FigureSub}
+%     \end{Figure}
+%     在直流部分中，使用二极管的恒压降模型，
+% \end{Solution}

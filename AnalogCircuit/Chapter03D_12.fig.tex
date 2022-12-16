@@ -1,0 +1,22 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw
+    (0,0) coordinate (O)
+    node[above] {$-$}
+    to[short,o-] ++(-2,0) coordinate (P1)
+    to[short] ++(-4,0) coordinate (P2)
+    to[vsource=$\vvs$] ++(0,4) coordinate(P4)
+    to[R=$r_\text{d}$,v=$v_\text{d}$,f=$i_\text{d}$,invert] (P4-|P1) coordinate (P5)
+    to[short,-o] (P4-|O) coordinate (P6)
+    node[below] {$+$};
+
+\path ($(O)!0.5!(P6)$) node {$v_\text{o}$};
+
+\draw
+    (P1) to[R=$R$] (P5);
+
+\end{tikzpicture}
+\end{document}

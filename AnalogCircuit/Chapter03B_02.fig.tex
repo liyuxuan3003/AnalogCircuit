@@ -1,0 +1,116 @@
+\documentclass{xStandalone}
+
+\NewDocumentCommand{\drawElec}{r()}
+{
+    \draw[fill=black,very thin] (#1) circle(0.05);
+}
+
+\NewDocumentCommand{\drawHole}{r()}
+{
+    \draw[fill=white,very thin] (#1) circle(0.05)
+}
+
+\begin{document}
+\begin{tikzpicture}
+    
+\tikzset{frame/.style={very thick}}
+\tikzset{arr/.style={ultra thin,gray,-latex}}
+\tikzset{aux/.style={ultra thin}}
+
+\draw[frame] (-6.2,-2.5) coordinate (P) rectangle (6.2,2.5) coordinate(N);
+\path (0,0) coordinate(O);
+\draw[gray,thin] (O|-P) ++ (-2.1,0) coordinate (Pl) -- (Pl|-N);
+\draw[gray,thin] (O|-P) ++ (+2.1,0) coordinate (Nl) -- (Nl|-N);
+\fill[red,opacity=0.1] (P) rectangle (Pl|-N);
+\fill[blue,opacity=0.1](N) rectangle (Nl|-P);
+\fill[black,opacity=0.1] (Pl|-N) rectangle (Nl|-P);
+\draw[gray,dashed,thin] (O|-P)--(O|-N);
+
+\foreach \y in {-2,-1,...,2}
+{
+    \foreach \x in {-6,-5,...,-1}
+    {
+        \path (\x+0.5,\y*0.95+0.2) coordinate (Q);
+        \draw (Q) circle[radius=0.2] node {$-$};
+        \ifthenelse{\x = -3}
+        {
+            \draw[ultra thin,-latex] ($(Q)+(-0.3,-0.3)$) -- ++ (-0.3,0);
+            \draw[gray,ultra thin,-latex] ($(Q)+(-0.3,-0.3)$) -- ++ (+0.3,0);
+        }{}
+        \ifthenelse{\x > -3}
+        {}{\drawHole($(Q)+(-0.3,-0.3)$);}
+
+    }
+    \foreach \x in {+6,+5,...,+1}
+    {
+        \path (\x-0.5,\y*0.95+0.2) coordinate (Q);
+        \draw (Q) circle[radius=0.2] node {$+$};
+        \ifthenelse{\x = +3}
+        {
+            \draw[ultra thin,-latex] ($(Q)+(+0.3,-0.3)$) -- ++ (+0.3,0);
+            \draw[gray,ultra thin,-latex] ($(Q)+(+0.3,-0.3)$) -- ++ (-0.3,0);
+        }{}
+        \ifthenelse{\x < +3}
+        {}{\drawElec($(Q)+(+0.3,-0.3)$);}
+    }
+}
+
+\draw[-latex,ultra thin] (-3,-1.4) -- ++(3.5,0); 
+\drawElec(-3,-1.4); 
+\draw[-latex,ultra thin] (-4,+0.55) -- ++(5.3,0); 
+\drawElec(-4,+0.55);
+
+\draw[-latex,ultra thin] (+3,+1.45) -- ++(-4.5,0);
+\drawHole(+3,+1.45); 
+\draw[-latex,ultra thin] (+5.2,-0.3) -- ++(-6.1,0);
+\drawHole(+5.2,-0.3);
+
+\draw (N) coordinate(x0) 
+    ++(0,0.35) coordinate (x1)
+    ++(0,0.35) coordinate (x2);
+
+\foreach \p in{P,Pl,Nl,N}
+{
+    \draw[aux] (\p|-x0)--(\p|-x2); 
+    \draw[aux] (\p|-x0)--(\p|-x2); 
+}
+
+\draw[aux,<->] (P|-x1)--node[above] {P型区} (Pl|-x1);
+\draw[aux,<->] (N|-x1)--node[above] {N型区} (Nl|-x1);
+\draw[aux,<->] (Nl|-x1) --node[above] {PN结} (Pl|-x1);
+
+\foreach \p in{Pl,Nl}
+{
+    \draw[aux] (\p|-P) coordinate (\p1) -- ++(0,-4.5) coordinate (\p2);
+}
+
+\draw[aux,-latex] 
+    ($(Nl1)+(-0.3,-0.2)$)
+    -- node[below] {$E_0$}
+    ($(Pl1)+(+0.3,-0.2)$);
+
+\draw[aux,<->,gray] 
+    ($(Pl1)!0.22!(Pl2)$) 
+    -- node[below] {\footnotesize $0.50\si{um}\sim 0.75\si{mm}$} 
+    ($(Nl1)!0.22!(Nl2)$);
+
+\path ($(Pl2)!0.5!(Nl2)$) ++(0,0.5) node[point,label=below:$O$,name=O'] {};
+
+\draw[->,gray] (O') -- ++(0,2) node[right] {\small 电位};
+\draw[->,gray] (O'-|P) coordinate (X1) --(O')-- (O'-|N) coordinate (X2);
+
+\draw[gray,very thin] 
+    ($(O')+(0,0.75)$) coordinate (O'1) --++(0.15,0)
+    ($(O')+(0,1.50)$) coordinate (O'2) node[left,black] {$V_0$} --++(0.15,0);
+
+\path ($(X2)-(0.5,0)$) coordinate (X2');
+
+\draw[thick] 
+    ($(X1)+(0.5,0)$) -- 
+    ($(X1-|Pl1)$) -- 
+    ($(Nl1|-O'2)$)--
+    ($(X2'|-O'2)$) coordinate (X2u);
+
+\draw[aux,<->] ($(X2u)+(-2,0)$) coordinate (TEMP) -- node[right] {\small 势垒电压} (TEMP|-X2); 
+\end{tikzpicture}
+\end{document}

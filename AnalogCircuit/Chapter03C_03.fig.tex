@@ -1,0 +1,14 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw
+    (0,0) coordinate (O)
+    to[battery1=$\VDD$] ++(0,3.5) coordinate (A1)
+    to[R=$R$,f=$\iD$] ++(5,0)  coordinate (A2)
+    to[Do=D,v=$\vD$]  (A2|-O)
+    to[short] (O);
+
+\end{tikzpicture}
+\end{document}

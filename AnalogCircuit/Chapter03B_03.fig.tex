@@ -1,0 +1,53 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw[very thick] (-3,-1) coordinate (P) rectangle (3,1) coordinate (N);
+
+\path
+    (0,0) coordinate (O)
+    (-0.5,0) coordinate (Pl)
+    (+0.5,0) coordinate (Nl);
+
+\fill[red,fill opacity=0.1]  (P) rectangle (Pl|-N);
+\fill[blue,fill opacity=0.1] (N) rectangle (Nl|-P);
+\fill[black,fill opacity=0.1] (Pl|-N) rectangle (Nl|-P);
+
+\draw[thin] (Pl|-N) -- (Pl|-P);
+\draw[thin] (Nl|-N) -- (Nl|-P);
+\draw[ultra thin,gray,dashed] (O|-N) -- (O|-P);
+
+\path
+    ($(P|-O)!0.5!(Pl)$) node {\small P型区}
+    ($(N|-O)!0.5!(Nl)$) node {\small N型区};
+
+\draw[->] (Pl) -- ++(+0.35,0);
+\draw[->] (Nl) -- ++(-0.35,0);
+
+\draw
+    (O-|N) node[below right] {$-$}
+    to[short] ++(0.5,0) coordinate (A1)
+    to[short] ++(0,2.5)   coordinate (A2)
+    to[vsource,l=$V_\text{F}$,f=$I_\text{F}$] ($(A2)!2!(O|-A2)$) coordinate (A3)
+    to[short] (A3|-A1)
+    to(O-|P) node[below left] {$+$};
+
+\path 
+    ($(O)+(0,-1.6)$) coordinate (x1)
+    ($(O)+(0,-3)$) coordinate (x2);
+
+\draw[-latex,gray] 
+    ($(Nl|-x1)+(+0.5,0)$) -- 
+    node[above] {$E_0$} 
+    node[below] {\footnotesize 内电场}
+    ($(Pl|-x1)+(-0.5,0)$);
+
+\draw[-latex] 
+    ($(P|-x2)$) --
+    node[above] {$E_\text{F}$}
+    node[below] {\footnotesize 外加正向电场}
+    ($(N|-x2)$);
+
+\end{tikzpicture}
+\end{document}

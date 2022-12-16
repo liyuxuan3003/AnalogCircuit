@@ -1,0 +1,22 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw[fill=gray,thick] 
+    (0,0) circle (0.75)
+    coordinate(O)
+    ($(O)+(-0.15,0)$) node[white]{\large $+$}
+    ($(O)+(+0.15,0)$) node[white]{\large $4$};
+
+\draw[thin,gray]
+    (O) circle(2);
+
+\foreach \x in {-2,2}
+{
+    \draw[fill=black,very thin] (\x,0) circle(0.04);
+    \draw[fill=black,very thin] (0,\x) circle(0.04);
+}
+
+\end{tikzpicture}
+\end{document}

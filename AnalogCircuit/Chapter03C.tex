@@ -1,0 +1,98 @@
+\section{二极管及其性质}
+实际上，所谓的\uwave{二极管}（Diode）就是\xref{sec:PN结的形成及特性}中的PN结对应的物化器件。因此二极管的特性都可以从PN结的特性中得到，不过二极管作为一个器件，尚还有些工程特性有待介绍。
+\begin{Figure}[二极管的电路符号]
+    \includegraphics[scale=1.0]{build/Chapter03C_02.fig.pdf}
+\end{Figure}
+
+
+\subsection{二极管的实际结构}
+半导体二极管按照其结构不同，大致可以分为面接触型和点接触型
+\begin{itemize}
+    \item \uwave{面接触型}（Surface Contact Diode）的PN结面积较大，可以承受较大的电流，通常适用于整流。其缺点是极间电容较大，不宜用于高频电路中，即最高工作频率较为有限。
+    \item \uwave{点接触型}（Point Contact Diode）的PN结面积较小，因而极间电容很小，因此通常适用于高频电路。其缺点则是，不能承受较大的电流，同时也不能承受较高的反向电压。
+\end{itemize}
+这两者都是分立器件中的二极管构造，而集成电路中的二极管的结构则如\xref{fig:集成电路中的平面二极管}所示。
+\begin{Figure}[集成电路中的平面二极管]
+    \includegraphics[scale=1.0]{build/Chapter03C_01.fig.pdf}
+\end{Figure}
+
+\subsection{二极管的特性曲线}
+二极管在正向偏置和反向偏置（不包含反向击穿）同样适用以下公式。
+\begin{BoxFormula}[二极管的VCR关系]
+    二极管两端的$\iD,\vD$满足以下关系
+    \begin{Equation}
+        \iD=\IS\qty(\e^{\vD/nV_T}-1)\qquad
+        V_T=\frac{kT}{e}
+    \end{Equation}
+    其中，$\IS$为反向饱和电流，$V_T$为温度的电压当量，$n$为发射系数。
+\end{BoxFormula}
+但实际情况是，由于不同类型的二极管的参数差异较大，加之还有反向击穿的部分，我们不能指望仅通过\xref{fml:二极管的VCR关系}把握二极管的特性。为了增进理解，\xref{fig:二极管的特性曲线}中绘制了硅二极管2CP10和锗二极管2AP15的特性曲线，其中红蓝绿分别表示了“正向偏置、反向偏置、反向击穿”。
+
+\begin{Figure}[二极管的特性曲线]
+    \begin{FigureSub}[硅二极管2CP10]
+        \hspace{-0.5cm}
+        \includegraphics[scale=0.7]{build/Chapter03B_06.fig.pdf}
+    \end{FigureSub}\\[2mm]
+    \begin{FigureSub}[锗二极管2AP15]
+        \hspace{-0.5cm}
+        \includegraphics[scale=0.7]{build/Chapter03B_07.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+
+在观察\xref{fig:二极管的特性曲线}时，特别需要注意以下两点
+\begin{enumerate}
+    \item 在横坐标的电压上，右端一格是$0.2\si{V}$，左端一格是$15\si{V}$。
+    \item 在纵坐标的电流上，上半部分的单位是\si{mA}，下半部分的单位是\si{uA}，相差一千倍。
+\end{enumerate}
+通过\xref{fig:硅二极管2CP10}和\xref{fig:锗二极管2AP15}的对比，我们可以对比两种材质的二极管的差异。
+
+\paragraph{二极管的正向偏置特性}
+正向偏置的特性曲线虽然理论上是一个指数增长过程，但定性分析时仍可以划出两个节点
+\begin{itemize}
+    \item 首先是当正向电压超过一定值，电流才开始逐渐增大，就好像是有一个门坎，只有电压越过这个门坎后才逐渐有电流漏过去。该电压值称为\uwave{门坎电压}（Threshold Voltage），常记作$\Vth$。有时门坎电压也被称作\uwave{死区电压}（Dead Zone Voltage），因为我们将二极管在正向导通前，那段尚没有电流通过的工作区间称为二极管的\uwave{死区}（Dead Zone）。
+    \item 其次是当正向电压进一步超过某一定值，由于PN结电场明显减弱，电流急剧增大，此时我们认为二极管完全导通了。该电压值称为\uwave{正向导通压降}（Forward Conduction Voltage Drop），记作$\VD$，或简称\uwave{导通电压}。在越过导通电压后，二极管的电阻值将趋于零。
+\end{itemize}
+硅管的$\Vth=0.5\si{V},\VD=0.7\si{V}$，锗管的$\Vth=0.1\si{V},\VD=0.2\si{V}$，即锗管的导通比硅管容易些。
+
+\paragraph{二极管的反向偏置特性}
+反向偏置特性是简单的，即表现为一个恒定且几乎不随电压变化的微弱电流$\IS$，称为\uwave{反向饱和电流}（Reverse Saturation Current）或\uwave{反向电流}，在比较简单的分析中$\IS$可以近似为零。
+
+硅管的反向电流$\IS$要比锗管小的多，硅管的\xref{fig:硅二极管2CP10}中，即便坐标轴将下半部分放大了一千倍，曲线在原点处仍然连续，可见反向电流之小，锗管的反向电流则大约在数微安的量级。
+
+\paragraph{二极管的反向击穿特性}
+反向击穿是指当反向电压越过$\VBR$的\uwave{反向击穿电压}（Reverse Breakdown Voltage），反向电流急剧增大的现象。这里的例子中，硅管的$\VBR$比锗管稍微大些，但这未必具有普遍性。
+
+\subsection{二极管的简化模型}
+尽管\fancyref{fml:二极管的VCR关系}在理论上已经准确描述了二极管的特性，但是这种的非线性关系在工程应用中往往显得过分复杂了，因此，我们有必要建立二极管的简化线性模型。
+
+在最简单的二极管模型中，施加正向电压就完全导通短路，施加反向电压就开路，称为二极管的\uwave{理想模型}，如\xref{fig:理想模型}所示。\empx{理想模型将二极管视为一个单向阀，只允许电流单方向的通过}，这种想法虽然简单，但是最深刻的体现了二极管的单向阀特性，也是工程上最常用的。
+
+稍微复杂一些的模型中，考虑到二极管实际上并不是一有正向电压就导通，我们将二极管导通的电压由$0$改至导通电压$\VD$，就可以得到更为准确的\uwave{恒压降模型}，如\xref{fig:恒压降模型}所示。恒压降模型可以视为在二极管的理想模型的基础上，叠加一个反向的直流电源$\VD$，相当于给单向阀的开启添加了一定的阻力。即，恒压降模型下的二极管在正向导通时两端将有$\VD$的压降。
+
+这里再次强调，硅管正向压降$\VD=0.7\si{V}$，锗管正向压降$\VD=0.2\si{V}$，这是极为常用的。
+
+这里还有一种更为复杂的模型，称为\uwave{折线模型}，它试图将原先的垂线改为一条斜线，以尽可能和指数曲线贴合，斜线自门坎电压$\Vth$起始，在导通电压$\VD$时通过曲线。这种想法相当于是在二极管的理想模型的基础上，先加上一个$\Vth$的反向直流电源，再加上一个电阻$r_\text{D}$，且
+\begin{Equation}
+    r_\text{D}=\frac{\VD-\Vth}{1\si{mA}}
+\end{Equation}
+这里$1\si{mA}$是怎么来的呢？实际上，导通电压$\VD$就是被规定为使得正向电流达到$1\si{mA}$的电压，而另外一方面，门坎电压$\Vth$时电流刚开始增长，可以近似为零。故两者电流差即为$1\si{mA}$。
+
+\begin{Figure}[二极管的简化模型]
+    \begin{FigureSub}[理想模型]
+        \includegraphics[scale=0.9]{build/Chapter03C_04.fig.pdf}
+    \end{FigureSub}\hspace{0.2cm}
+    \begin{FigureSub}[恒压降模型]
+        \includegraphics[scale=0.9]{build/Chapter03C_05.fig.pdf}
+    \end{FigureSub}\hspace{0.2cm}
+    \begin{FigureSub}[折线模型]
+        \includegraphics[scale=0.9]{build/Chapter03C_06.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+
+由此很容易求出硅管和锗管的电阻$\rD$分别为
+\begin{Equation}
+    \rD=\frac{(0.7\si{V}-0.5\si{V})}{1\si{mA}}=200\si{\ohm}
+    \qquad
+    \rD=\frac{(0.2\si{V}-0.1\si{V})}{1\si{mA}}=100\si{\ohm}
+\end{Equation}
+但是，这三种模型实际上并没有优劣之分，在实际计算中需要灵活选取。通常来说，如果二极管的工作电压远高于正向压降$\VD$，那么就可以使用理想模型，否则需要使用恒压降模型，而最精致的折现模型因为其“又不太简单、又不太精确”的问题，实践中反而是不太常用的。

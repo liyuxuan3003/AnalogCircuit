@@ -1,0 +1,48 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw[thick]
+    (-4,0) coordinate (A1) -- 
+    (+4,0) coordinate (A2);
+
+\draw[thick]
+    ($(A1)+(0,-3)$) coordinate (B1)--
+    (B1-|A2) coordinate (B2);
+
+\draw[fill=blue!10!white]
+    ($(A1)!0.20!(A2)$)
+    rectangle node[below=0.17cm] {N} 
+    ($($(A1)!0.80!(A2)$)+(0,-1.50)$);
+
+\draw[fill=red!10!white]
+    ($(A1)!0.3!(A2)$)
+    rectangle node{P} 
+    ($($(A1)!0.7!(A2)$)+(0,-0.75)$);
+
+\fill[black]
+    ($(A1)!0.46!(A2)$)
+    rectangle
+    ($($(A1)!0.54!(A2)$)+(0,0.1)$);
+
+\fill[black]
+    ($(A1)!0.71!(A2)$)
+    rectangle
+    ($($(A1)!0.79!(A2)$)+(0,0.1)$);
+
+\draw
+    ($(A1)!0.5!(A2)$) to[short,-o] ++(0,1.2) 
+    node[above] {\small 阳极引线}
+    node[below right] {$+$};
+
+\draw
+    ($(A1)!0.75!(A2)$) to[short,-o] ++(0,1.2) 
+    node[above] {\small 阴极引线}
+    node[below right] {$-$};
+
+\path
+    ($(B1)!0.5!(B2)$) ++(0,0.7) node {\small P型支持衬底};
+
+\end{tikzpicture}
+\end{document}

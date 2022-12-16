@@ -1,0 +1,28 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw 
+    (0,0) coordinate (O)
+    node[right] {$-$}
+    to[short,o-] ++(-2,0) coordinate (A1)
+    to[short] ++(-4,0) coordinate (A2)
+    to[vsource=$\vvs$] 
+    ++(0,4) coordinate (A3)
+    to[R=$R$]
+    (A3-|A1) coordinate(A5)
+    to[short,-o]
+    (A3-|O) coordinate (A4)
+    node[right] {$+$};
+
+\draw
+    (A5) to[D=D,*-] ($(A1)!0.5!(A5)$)
+    to[battery1,l_=$\VREF$,invert,-*] (A1);
+    
+\path ($(O)!0.5!(A4)$) node{$\vvo$};
+
+
+
+\end{tikzpicture}
+\end{document}

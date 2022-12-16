@@ -1,0 +1,88 @@
+\documentclass{xStandalone}
+
+\NewDocumentCommand{\drawElec}{r()}
+{
+    \draw[fill=black,very thin] (#1) circle(0.05);
+}
+
+\NewDocumentCommand{\drawHole}{r()}
+{
+    \draw[fill=white,very thin] (#1) circle(0.05)
+}
+
+\begin{document}
+\begin{tikzpicture}
+    
+\tikzset{frame/.style={very thick}}
+\tikzset{arr/.style={ultra thin,gray,-latex}}
+\tikzset{aux/.style={ultra thin}}
+
+\draw[frame] (-6.2,-2.5) coordinate (P) rectangle (6.2,2.5) coordinate(N);
+\path (0,0) coordinate(O);
+\fill[red,opacity=0.1] (P) rectangle (N-|O);
+\fill[blue,opacity=0.1](N) rectangle (P-|O);
+\draw[frame] (O|-P)--(O|-N);
+
+\foreach \y in {-2,-1,...,2}
+{
+    \foreach \x in {-6,-5,...,-1}
+    {
+        \path (\x+0.5,\y*0.95+0.2) coordinate (Q);
+        \draw (Q) circle[radius=0.2] node {$-$};
+        \ifthenelse{\x > -3}
+        {
+            \draw[arr] ($(Q)+(-0.3,-0.3)$) -- ++(+0.6,0);
+        }{}
+        \drawHole($(Q)+(-0.3,-0.3)$);
+    }
+    \foreach \x in {+6,+5,...,+1}
+    {
+        \path (\x-0.5,\y*0.95+0.2) coordinate (Q);
+        \draw (Q) circle[radius=0.2] node {$+$};
+        \ifthenelse{\x < +3}
+        {
+            \draw[arr] ($(Q)+(+0.3,-0.3)$) -- ++(-0.6,0);
+        }{}
+        \drawElec($(Q)+(+0.3,-0.3)$);
+    }
+}
+ 
+\drawElec(-3,-1.4); 
+\drawElec(-4,+0.55);
+
+\drawHole(+3,+1.45); 
+\drawHole(+5.2,-0.3);
+
+\draw[gray,dashed,thin] (O|-P) ++ (-2.1,0) coordinate (Pl) -- (Pl|-N);
+\draw[gray,dashed,thin] (O|-P) ++ (+2.1,0) coordinate (Nl) -- (Nl|-N);
+
+\path
+    (P|-N)
+    coordinate(xP) ++(0,0.7)
+    coordinate(xP2)
+    ($(xP)!0.5!(xP2)$) coordinate (xP1)
+    (O|-N)
+    coordinate(xO) ++(0,0.7)
+    coordinate(xO2)
+    ($(xO)!0.5!(xO2)$) coordinate (xO1)
+    (N)
+    coordinate(xN) ++(0,0.7)
+    coordinate(xN2)
+    ($(xN)!0.5!(xN2)$) coordinate (xN1);
+
+\draw[aux] (xP)--(xP2);
+\draw[aux] (xO)--(xO2);
+\draw[aux] (xN)--(xN2);
+
+\draw[aux,<->] (xP1) -- node[above] {P型半导体} (xO1);
+
+\draw[aux,<->] (xN1) -- node[above] {N型半导体} (xO1);
+
+\path
+    ($(P)!0.5!(O|-P)$) node[below] {\small 空穴导电};
+
+\path
+    ($(N|-P)!0.5!(O|-P)$) node[below] {\small 电子导电};
+
+\end{tikzpicture}
+\end{document}

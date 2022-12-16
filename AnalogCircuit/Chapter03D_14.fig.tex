@@ -1,0 +1,70 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}[scale=0.6]
+
+\tikzset{frm/.style={ultra thin}}
+\tikzset{aux/.style={very thin,gray,dotted}}
+
+\path (0,-2) coordinate (A)
+    (4*pi,2) coordinate (B);
+
+\def\ost{0.2}
+\def\tick{0.1}
+
+\draw[frm] ($(A)+(-\ost,-\ost)$) rectangle ($(B)+(\ost,\ost)$);
+
+\foreach \x in {0,1,...,4}
+{
+    \draw[frm] ($(A)+(\x*pi,-\ost)$) coordinate(Np) -- ++(0,+\tick);
+    \draw[frm] ($(A|-B)+(\x*pi,+\ost)$)coordinate(Np') -- ++(0,-\tick);
+
+    \draw[aux] (Np|-A)--(Np'|-B);
+
+    \ifthenelse{\x > 0}
+    {
+        \path (Np) node[below] {\scriptsize $\x\pi$};
+        \draw[aux] ($(Np|-A)-(0.5*pi,0)$)--($(Np'|-B)-(0.5*pi,0)$);
+    }{\path (Np) node[below] {\scriptsize 0};}
+}
+
+\foreach \x in {0,0.1,...,4}
+{
+    \draw[frm] ($(A)+(\x*pi,-\ost)$) -- ++(0,+\tick/4);
+    \draw[frm] ($(A|-B)+(\x*pi,+\ost)$)-- ++(0,-\tick/4);
+}
+
+\foreach \x in {-2,-1,...,2}
+{
+    \draw[frm] ($(A)+(-\ost,\x+2)$) coordinate(Np) -- ++(+\tick,0);
+    \draw[frm] ($(B|-A)+(+\ost,\x+2)$)coordinate(Np') -- ++(-\tick,0);
+
+    \draw[aux] (Np-|A)--(Np'-|B);
+
+    \ifthenelse{\x = 0}
+    {
+        \path (Np) node[left] {\scriptsize 0};        
+    }
+    {
+        \path (Np) node[left] {\scriptsize $\x V_\text{m}$};
+    }
+}
+
+\foreach \x in {-2,-1.8,...,2}
+{
+    \draw[frm] ($(A)+(-\ost,\x+2)$) coordinate(Np) -- ++(+\tick/4,0);
+    \draw[frm] ($(B|-A)+(+\ost,\x+2)$)coordinate(Np') -- ++(-\tick/4,0);
+}
+
+\path (A|-B) node[above=0.1cm] {$\vvo$};
+\path[gray] (B) node[above=0.1cm] {$\vvs$};
+
+\path ($(A|-B)!0.5!(B)$) node[above=0.1cm] {$\omega t$};
+
+\draw[thick] 
+plot[smooth,samples=500,domain=0.0*pi:4.0*pi] (\x,{abs(sin(2*\x r))});
+
+\draw[ultra thin,gray,dashed] plot[smooth,samples=500,domain=0:4*pi] (\x,{sin(2*\x r)});
+
+\end{tikzpicture}
+\end{document}
