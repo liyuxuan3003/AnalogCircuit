@@ -1,0 +1,136 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\tikzset{Al/.style={fill=black!90!white}}
+\tikzset{SiO2/.style={fill=black!10!white}}
+\tikzset{Mx/.style= {fill=red!20!white}}
+\tikzset{Ch/.style={fill=red!15!white}}
+\tikzset{PN/.style={fill=black!25!white}}
+\tikzset{Base/.style={}}
+\tikzset{aux/.style={ultra thin,black,latex-}}
+
+\path
+    (-4.5,0) coordinate (A1)
+    (+4.5,0) coordinate (A2)
+    ($(A1)+(0,-3.5)$) coordinate (B1)
+    (B1-|A2) coordinate (B2);
+
+\draw[thick,Base]
+    (A1) rectangle (B2);
+
+\path 
+    ($(B1)+(0,-0.25)$) coordinate (l2')
+    ($(A1)+(0,-0.75)$) coordinate (l0)
+    ($(A1)+(0,0.75)$) coordinate (l1)
+    ($(A1)+(0,1.00)$) coordinate (l2);
+
+\foreach \L/\R/\t in {A1/A2/1,A2/A1/2}
+{
+    \draw[SiO2] 
+    ($(\L)!0.0!(\R)$) rectangle ($(\L|-l1)!0.15!(\R|-l1)$);
+    \draw[Al] 
+    ($(\L)!0.15!(\R)$) rectangle ($(\L|-l2)!0.25!(\R|-l2)$);
+    \draw[Mx]
+    ($(\L)!0.12!(\R)$) coordinate (\t N1) 
+    rectangle node {$\text{P}^{+}$}
+    ($(\L|-l0)!0.28!(\R|-l0)$) coordinate (\t N2);
+}
+
+\draw[PN]
+($(1N1)+(-0.2,0)$) -- 
+($(1N1|-1N2)+(-0.2,-0.2)$) -- 
+($(1N2)+(+0.2,-0.2)$) -- 
+++(0,0.2)
+-- ($(2N2)+(-0.2,0.0)$)
+-- ($(2N2)+(-0.2,-0.2)$)
+-- ($(2N1|-2N2)+(0.2,-0.2)$)
+-- ($(2N1)+(+0.2,0)$)
+-- (2N1)
+-- (2N1|-2N2)
+-- (2N2)
+-- ++(0,0.2)
+-- ($(1N2)+(0,0.2)$) coordinate (Chn)
+-- (1N2)
+-- (1N1|-1N2)
+-- (1N1)
+-- cycle;
+
+\draw[Ch]
+    (Chn) rectangle (2N2|-2N1);
+
+\draw[SiO2] 
+($(A1)!0.25!(A2)$) 
+rectangle 
+($(A1|-l1)!0.75!(A2|-l1)$);
+
+\draw[Al] 
+($(A1|-l1)!0.35!(A2|-l1)$) 
+rectangle 
+($(A1|-l2)!0.65!(A2|-l2)$);
+
+\draw[Al] 
+($(B1)!0.35!(B2)$) 
+rectangle 
+($(B1|-l2')!0.65!(B2|-l2')$);
+
+\draw
+($(A1|-l2)!0.2!(A2|-l2)$) 
+node[above right] {s\vphantom{g}}
+to[short,-o] 
+++(0,1.5) 
+node[above] {\textbf{源极}};
+
+\draw
+($(A1|-l2)!0.5!(A2|-l2)$) 
+node[above right] {g\vphantom{g}}
+to[short,-o] 
+++(0,1.5) 
+node[above] {\textbf{栅极}};
+
+\draw
+($(A1|-l2)!0.8!(A2|-l2)$) 
+node[above right] {d\vphantom{g}}
+to[short,-o] 
+++(0,1.5) 
+node[above] {\textbf{漏极}};
+
+\draw
+($(B1|-l2')!0.5!(B2|-l2')$)
+node[above=0.5cm] {N型硅衬底}
+node[below right] {B}
+to[short,-o]
+++(0,-1.5)
+node[below] {\textbf{衬底引线}};
+
+\draw[aux]
+($(1N1|-1N2)+(0.2,0.2)$) -- ++(0,-1.6) node[right] {P型高掺杂区};
+
+\draw[aux]
+($(1N2)+(0.1,0.0)$) -- ++(0,-0.7) node[right] {耗尽层};
+
+\draw[aux]
+($(A1|-l1)!0.3!(A2|-l1)$) ++(0,-0.5) -- ++(0,1.2) node[above] {\ce{SiO2}} coordinate (SiO2);
+
+\draw[aux]
+($(A1|-l1)!0.68!(A2|-l1)$) ++(0,-0.3) -- ++(0,1.2) node[above] {掺有负离子};
+
+\draw[aux]
+($(A1|-l2)!0.4!(A2|-l2)$) ++(0,-0.2) coordinate (Al') -- (Al'|-SiO2) node[above] {\ce{Al}\vphantom{\ce{SiO2}}} coordinate (Al);
+
+\draw[thick]
+    (A1) rectangle (B2);
+
+\foreach \x in {-3,-2,...,3}
+{
+    \path (\fpeval{\x*0.5},0.375) node[font=\scriptsize] {$-$};
+}
+
+\draw[aux]
+($(1N2)+(1.6,0.6)$) -- ++(0,-2) node[right] {P型感生沟道};
+
+
+
+\end{tikzpicture}
+\end{document}

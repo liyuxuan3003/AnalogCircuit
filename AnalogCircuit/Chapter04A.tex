@@ -1,0 +1,331 @@
+\section{MOSFET的类型}
+MOSFET是最为常用的场效应管，它仍然可以细分为四种，如\xref{tab:MOSFET的电路符号}所示。
+\begin{Table}[MOSFET的电路符号]{|c|c|c|c|}
+<增强型NMOS管&耗尽型NMOS管&增强型PMOS管&耗尽型PMOS管\\>
+\xcell[1ex][0ex]
+{\includegraphics[scale=0.9]{build/Chapter04A_01.fig.pdf}}&
+\xcell[1ex][0ex]
+{\includegraphics[scale=0.9]{build/Chapter04A_02.fig.pdf}}&
+\xcell[1ex][0ex]
+{\includegraphics[scale=0.9]{build/Chapter04A_03.fig.pdf}}&
+\xcell[1ex][0ex]
+{\includegraphics[scale=0.9]{build/Chapter04A_04.fig.pdf}}\\
+\end{Table}
+MOSFET依照导电载流子的带电极性可以分为
+\begin{itemize}
+    \item 载流子为电子，具有电子型沟道的MOSFET称为\uwave{N沟道MOSFET}，简称NMOS。
+    \item 载流子为空穴，具有空穴型沟道的MOSFET称为\uwave{P沟道MOSFET}，简称PMOS。
+\end{itemize}
+关于何为沟道将在稍后解释，现在只要知道NMOS和PMOS的N,P是指沟道类型即可。
+
+MOSFET依照导电沟道的形成机理不同，又可以分为
+\begin{itemize}
+    \item 未加栅极电压时没有沟道，则称之为\uwave{增强型}（Enhancement Mode），简称E型。
+    \item 未加栅极电压时就有沟道，则称之为\uwave{耗尽型}（Depletion Mode），简称D型。
+\end{itemize}
+这样就有：增强型NMOS管、耗尽型NMOS管、增强型PMOS管、耗尽型PMOS管。
+
+在\xref{tab:MOSFET的电路符号}中我们看到，在电路符号中，区分增强型还是耗尽型，差异在于右侧表示沟道的竖线是虚线还是实现，区分N型还是P型，差异在于符号中间的箭头是指向沟道还是指向衬底。
+
+\section{N沟道增强型MOSFET}
+在该节，我们将先以N沟道增强型MOSFET为范例，介绍FET的结构和特性，而其他几种类型的FET的特性其实基本与之相似，只有细节上的差异，这会在后面几节中进行阐释。
+
+\subsection{增强型NMOS的结构}
+N沟道增强型MOSFET的结构如\xref{fig:增强型NMOS的结构}所示，它以一块掺杂浓度较低的P型硅半导体薄片为衬底，利用扩散的方法在P型硅中形成两个高掺杂的$\text{N}^{+}$区。随后，再在P型硅表面生长一层很薄的二氧化硅绝缘层，并在两个$\text{N}^{+}$型区间的二氧化薄层上，以及两个$\text{N}^{+}$区自身上，分别安装三个铝电极，依次称为\uwave{栅极}（Gate, g）、\uwave{源极}（Source, s）、\uwave{漏极}（Drain, d）。这样就构成了增强型的NMOS管。其中从上至下，铝 \xce{Al}、二氧化硅 \xce{SiO2}、高掺杂的$\text{N}^{+}$型硅就依次构成了MOS中的金属Metal、氧化物Oxide、半导体Semiconductor。这就是MOS的含义。
+
+\begin{Figure}[增强型NMOS的结构]
+    \includegraphics[scale=0.9]{build/Chapter04A_05.fig.pdf}
+\end{Figure}
+
+场效应管之所以也称为场效应三极管，就是因为其具有栅极、源极、漏极这三极。
+
+需要说明的一点是，栅极中的栅的发音为（sh\=an）而不是栅栏的（zh\`a），尽管形象的说栅极就像是源极和漏极间的栅栏一样。有观点认为\cite{W4}，这来自于最初相关领域的专业人士在翻译名词时对栅的误读，即取半边效仿“删”和“珊”的读音，亦有认为这是源于栅栏的栅（zh\`a）音同“炸”不吉利的缘故。但总之，目前栅极中的栅的发音就应为（sh\=an），这也已被字典收录。
+
+\subsection{增强型NMOS的工作原理}
+在探讨场效应管的工作原理前，我们注意到，场效应管具有源极、栅极、漏极三端，如果还考虑场效应管的衬底引线的话，那么，场效应管其实就有四端了，这就存在很多种可能的电路接法了，所以我们需要明确我们将会以何种方式使用场效应管，如\xref{fig:场效应管的使用方式}和\xref{fig:增强型NMOS的工作原理}（结构图）所示。
+
+\begin{Figure}[场效应管的使用方式]
+    \includegraphics[scale=0.95]{build/Chapter04A_13.fig.pdf}
+\end{Figure}
+
+\begin{enumerate}
+    \item 栅极（G）和源极加电压$\VGG$，这将控制源极和漏极间的导电沟道的形成与深度。
+    \item 漏极（D）和源极加电压$\VDD$，这将控制两者之间的导电沟道两端的电压。
+    \item 源极事实上充当了前两者的公共负极。
+    \item 源极应当和衬底短接，并且将衬底接地。
+\end{enumerate}
+在以上基础上，我们考察漏极电流$i_\text{D}$与栅源电压$\vGS$和漏源电压$\vDS$的关系
+\begin{Equation}
+    i_\text{D}=f(\vGS,\vDS)\qquad
+    (\vGS=\VGG,~\vDS=\VDD)
+\end{Equation}
+这就是关于场效应管本身我们需要研究的一切了。
+
+这里的一个问题是，为什么不需要考虑栅极电流$\iG$的表达式？这其实是因为栅极电流$\iG$必恒为零，即恒有$\iG=0$。在\xref{fig:增强型NMOS的结构}中我们看到，栅极的电极下有一块绝缘的二氧化硅（源极和漏极的电极是直接连接在$\text{N}^{+}$掺杂的半导体上），因而，栅极和源极间不可能存在任何电流。
+
+此外还有一个疑问，为什么源极应当与衬底短接？实际情况是，源极作为栅极和漏极的公共负极是事实，衬底接地也是事实，但是，衬底其实未必需要与源极短接。然而如果不这么做，源极和衬底将构成场效应管的第三个端口，源极电压将会对场效应管的工作导致一系列复杂的影响（如体效应），而短接源极和衬底是解决这些复杂效应的最简洁的解决方案\cite{W5}。但是在集成电路中所有场效应管的衬底是共用的，这时就不能短接，需要充分考虑其导致的相关效应。
+
+\begin{Figure}[增强型NMOS的工作原理]
+    \begin{FigureSub}[截止状态]
+        \includegraphics[scale=0.63]{build/Chapter04A_06.fig.pdf}
+    \end{FigureSub}
+    \hspace{0.5cm}
+    \begin{FigureSub}[沟道形成]
+        \includegraphics[scale=0.63]{build/Chapter04A_07.fig.pdf}
+    \end{FigureSub}\\ \vspace{0.3cm}
+    \begin{FigureSub}[沟道倾斜]
+        \includegraphics[scale=0.63]{build/Chapter04A_08.fig.pdf}
+    \end{FigureSub}
+    \hspace{0.5cm}
+    \begin{FigureSub}[夹断形成]
+        \includegraphics[scale=0.63]{build/Chapter04A_09.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+
+\subsubsection{截止状态}
+如\xref{fig:截止状态}所示，设栅源电压$\vGS=0$，此时我们注意到无论如何调整漏源电压$\vDS$，由于此时源极（N型）--~衬底（P型）--~漏极（N型）间的两个PN结是“背靠背”的，无论$\vDS$的正负极性和大小，这两个二极管间必然有一个处于反偏状态，因此该情形下$\iD=0$并不导通。
+\begin{Figure}[截止状态时源极和漏极间的背靠背二极管]
+    \includegraphics[scale=0.9]{build/Chapter04A_14.fig.pdf}
+\end{Figure}
+
+\subsubsection{沟道形成}
+如\xref{fig:截止状态}所示，姑且我们先不管漏源电$\vDS$，而是试着由$0$开始逐渐增大栅源电压$\vGS$，这相当于在栅极与衬底间施加了正向电压，而栅极与衬底间隔有二氧化硅绝缘层，不会产生栅极电流，但是会产生由栅极指向衬底的垂直电场。由于绝缘层非常薄，即便栅源电压$\vGS$只有几伏特，其产生的电场也会很强（电场是电压除以距离），而电场将会导致一系列效应
+\begin{itemize}
+    \item 电场力将排斥P型衬底中的多子空穴，使其远离绝缘层，使得绝缘层附近变为耗尽层。
+    \item 电场力将吸引P型衬底中的少子电子，使其在绝缘层附近大量富集，从而进一步将耗尽层转化为N型半导体，称之为\uwave{反型层}（Inversion Layer）。而这反型层沟通了同为N型的源极和漏极，使得两者间出现了一条N型导电\uwave{沟道} (Channel)，从而将两电极连通。
+\end{itemize}
+实际上，NMOS和PMOS的关键差异就在于沟道是N型还是P型，由于沟道类型与衬底类型总是相反的，沟道和衬底间也会形成耗尽层，或者说是一个PN结，取决于MOS的类型
+\begin{itemize}
+    \item NMOS中PN结由衬底指向沟道，故其电路符号中，箭头由衬底指向沟道。
+    \item PMOS中PN结由沟道指向衬底，故其电路符号中，箭头由沟道指向衬底。
+\end{itemize}
+沟道是由电场作用产生的，因此也称为\uwave{感生沟道}。由于整个场效应管工作的关键，就在于这条由电场效应形成的源极和漏极间的导电沟道，所以才将其命名为\udotcn{场效应}（Field Effect）管。
+
+沟道也并不是刚施加栅源电压$\vGS$就立即会形成的，通常我们将能够使得源极和漏极之间开始导电，即沟道形成的栅源电压称为\uwave{阈值电压}（Threshold Voltage），通常记作$\VTN$，这里的两个下标T和N分别表示阈值Threshold和N沟道器件。而在栅源电压$\vGS$超过阈值电压后，栅源电压越高，沟道就越深，沟道的导通性能就会越好。在接下来的讨论中，我们认为栅源电压$\vGS$是处在某个超过阈值电压的定值上，进而讨论$\iD$随着漏源电压$\vDS$增大的变化。
+
+\begin{Figure}[可变电阻区和恒流区的形成机制]
+    \includegraphics[scale=0.9]{build/Chapter04A_10.fig.pdf}
+\end{Figure}
+
+如\xref{fig:可变电阻区和恒流区的形成机制}所示，当$\vGS$足矣开启沟道时，随着$\vDS$由零开始增大，在初期电流$\iD$基本是随之线性增大的，这很合理，因为当$\vGS$固定时沟道形状就固定了，沟道的电阻也就固定了。
+
+此外通过对比\xref{fig:可变电阻区和恒流区的形成机制}中的黑线和灰线，注意到，当选定的$\vGS$越大时，电流$\iD$随$\vDS$的增长就会越快，这是因为$\vGS$越大所形成的沟道就会越深，电阻就越小，电导就越大。总之，由于在该阶段沟道可以视为一个恒定电阻，且电阻值可以通过栅源电压调制，故将该工作区称为场效应管的\uwave{线性区}（Linear Region）或\uwave{可变电阻区}。另外，由于场效应管的沟道中只有一种载流子，对于NMOS即为电子，对于PMOS即为空穴，因此场效应管也被称为\uwave{单极性器件}。
+
+\subsubsection{沟道倾斜}
+如\xref{fig:沟道倾斜}所示，沟道形状仅由$\vGS$其实只是理想的假设，随着漏源电压$\vDS$的持续增大，在后期，电流$\iD$在沟道的不同位置产生的电压降的差异不再能忽略，换言之，此时沟道电阻不再能视为一个集总参数元件，而是要视为分布参数元件。总之，这样的结果就是导致电场自源极向漏极逐渐减小，从而使得沟道的深度随之逐渐变浅，电阻增大，电流$\iD$的增大也趋缓。
+
+\subsubsection{夹断形成}
+如\xref{fig:夹断形成}所示，沟道随着$\vDS$的增大不断倾斜后，最终会出现\uwave{夹断}（Pinch-Off）。
+
+理论计算表明，夹断电压的取值为
+\begin{Equation}
+    \vDS=\vGS-\VTN
+\end{Equation}
+即夹断出现在漏源电压为栅源电压与阈值电压的差时。
+
+由\xref{fig:可变电阻区和恒流区的形成机制}可以看出，当越过夹断电压后，漏源电压的进一步增大与夹断区的扩大达成平衡，漏极电流$\iD$从而趋于定值，故将该工作区称为\uwave{饱和区}（Saturation Region）或\uwave{恒流区}。并且我们还注意到，栅源电压$\vGS$越大，夹断点就会更早出现，夹断后的恒流$\iD$也会相应越大。
+
+最后我们需要指出的是，在以上的讨论中，漏源电压$\vDS$都是正值，换言之，漏极电位高于衬底的地电位。我们可能有这样的疑问，如果施加了一定的栅源电压$\vGS$使得沟道开启，那么漏源电压$\vDS$是否为正为负，都能使得沟道正常导电呢？答案是否定的，原因如下
+\begin{itemize}
+    \item 在NMOS管中，漏极和衬底间的耗尽层，或者说PN结是由衬底指向漏极的。
+    \item 当$\vDS$为正值，漏极电位高于衬底的地电位，PN结处于反偏状态，不导通。
+    \item 当$\vDS$为负值，漏极电位低于衬底的地电位，PN结处于正偏状态，这就导致漏极和衬底之间将出现电流，从而使得整个器件表现出极为复杂的行为，这并非设计的一部分。
+\end{itemize}
+因此在NMOS管中，漏源电压$\vDS$必须是正值，否则会导致NMOS管无法正常工作。
+
+\subsection{增强型NMOS的特性方程}
+尽管场效应管的工作原理听上去很复杂，但是我们仍然有简洁的数学公式表示其特性。
+
+\begin{BoxFormula}[场效应管的特性方程]
+    在N型MOSFET的截断区，特性方程如下
+    \begin{Equation}&[1]
+        \iD=0\qquad (\vGS<\VTN)
+    \end{Equation}
+    在N型MOSFET的线性区，特性方程如下
+    \begin{Equation}&[2]
+        \iD=K_\text{n}\qty[2(\vGS-\VTN)\vDS-\vDS^2]\qquad (\vGS>\VTN,~\vDS<\vGS-\VTN)
+    \end{Equation}
+    在N型MOSFET的恒流区，特性方程如下
+    \begin{Equation}&[3]
+        \iD=K_\text{n}(\vGS-\VTN)^2\qquad (\vGS>\VTN,~\vDS>\vGS-\VTN)
+    \end{Equation}
+    其中，$\vGS$为栅源电压，$\vDS$为漏源电压，$\VTN$为阈值电压，而$K_\text{n}$为常数
+    \begin{Equation}&[4]
+        K_n=\frac{K_\text{n}'W}{2L}=\frac{\mu_\text{n}C_{\text{ox}}W}{2L}
+    \end{Equation}
+    其中，各符号的意义为
+    \begin{itemize}
+        \item $K_\text{n}$是N型MOSFET的电导常数。
+        \item $K_\text{n}'=\mu_\text{n}C_\text{ox}$是N型MOSFET的\uwave{本征导电因子}。
+        \item $L$是\uwave{沟道长度}。
+        \item $W$是\uwave{沟道宽度}。
+        \item $\mu_\text{n}$是反型层的电子迁移率，$C_{\text{ox}}$是栅极氧化层的单位面积电容。
+    \end{itemize}
+\end{BoxFormula}
+这里的电子迁移率$\mu_\text{n}$就是曾经在\fancyref{def:漂移}中提到过的电子迁移率。还需要说明的是\xrefpeq{2}和\xrefpeq{3}其实是可以连续衔接的，只要在\xrefpeq{2}中代入$\vDS=(\vGS-\VTN)$即可。
+
+在实践中，我们常常会这样理解场效应管
+\begin{itemize}
+    \item 将栅源视为输入端口，输入端口的电压即为栅源电压$\vGS$，输入端口的电流即$\iG=0$
+    \item 将漏源视为输出端口，输出端口的电压即为漏源电压$\vDS$，输出端口的电流即$\iD$
+\end{itemize}
+这样我们理应要讨论三组关系：输入特性、输出特性、转移特性，但考虑到输入端口的栅极电流$\iG$恒为零，输入特性的讨论没有价值，关于MOSFET，我们实际只需要研究两组关系
+\begin{itemize}
+    \item \textbf{输出特性}，即当输入端的栅源电压$\vGS$为常数时，讨论$\iD=f(\vDS)$的关系。
+    \item \textbf{转移特性}，即当输出端的漏源电压$\vDS$为常数时，讨论$\iD=f(\vGS)$的关系。
+\end{itemize}
+由此就可以绘制出如\xref{fig:增强型NMOS的特性曲线}所示的两组特性曲线。
+
+输出特性曲线\xref{fig:增强型NMOS的输出特性}就不同的栅源电压$\vGS$绘制了一族曲线，转移特性曲线\xref{fig:增强型NMOS的转移特性}则只绘制了一条，代表足矣使范围内$\vGS$均处于恒流区的$\vDS$，即栅源电压$\vGS$与饱和电流的关系。
+
+\begin{Figure}[增强型NMOS的特性曲线]
+    \begin{FigureSub}[增强型NMOS的输出特性]
+        \hspace{0.65cm}
+        \includegraphics{build/Chapter04A_11.fig.pdf}
+    \end{FigureSub}\\ \vspace{0.25cm}
+    \begin{FigureSub}[增强型NMOS的转移特性]
+        \hspace{0.65cm}
+        \includegraphics{build/Chapter04A_12.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+
+输出特性曲线中的蓝线表示当曲线族中的$\vGS$连续取值时，其夹断点形成的轨迹。而我们也知道，夹断的条件是$\vGS-\VTN=\vDS$，将其代入\xrefpeq{2}即得夹断点轨迹的函数表达式
+\begin{Equation}
+    \iD=\Kn\vDS^2
+\end{Equation}
+而这与转移特性中，饱和电流与栅源电压的关系
+\begin{Equation}
+    \iD=\Kn(\vGS-\VTN)^2
+\end{Equation}
+是两个不同的函数平面上，两条可以通过平移相互重合的曲线。
+
+\begin{BoxFormula}[增强型NMOS的饱和电流]
+    若定义$\IDO$为下式，其实为增强型NMOS在\textbf{两倍阈值的栅压下的饱和电流}
+    \begin{Equation}
+        \IDO=\Kn\VTN^2
+    \end{Equation}
+    那么增强型NMOS的饱和电流就可以表示为
+    \begin{Equation}
+        \iD=\IDO\qty(\frac{\vGS}{\VTN}-1)^2
+    \end{Equation}
+\end{BoxFormula}
+\begin{Proof}
+    这很容易证明，首先根据\fancyref{fml:场效应管的特性方程}中的\xrefpeq[场效应管的特性方程]{3}
+    \begin{Equation}&[1]
+        \iD=\Kn(\vGS-\VTN)^2=\Kn\VTN^2\qty(\frac{\vGS}{\VTN}-1)^2
+    \end{Equation}
+    那么当$\vGS=2\VTN$时，此时$\iD$就给出了$\IDO$
+    \begin{Equation}&[2]
+        \iD=\Kn(2\VTN-\VTN)^2=\Kn\VTN^2=\IDO\qquad (\vGS=2\VTN)
+    \end{Equation}
+    将\xrefpeq{2}代换\xrefpeq{1}中的$\Kn\VTN^2$即得
+    \begin{Equation}*
+        \iD=\IDO\qty(\frac{\vGS}{\VTN}-1)^2\qedhere
+    \end{Equation}
+\end{Proof}
+
+\section{N沟道耗尽型MOSFET}
+N沟道耗尽型MOSFET的结构如\xref{fig:耗尽型NMOS的结构}所示，其与N沟道增强型MOSFET的结构基本相同，唯一的不同之处是，在制造耗尽型时，向栅极下二氧化硅绝缘层中注入了大量的正离子。
+
+这样，在正离子产生的电场作用下，即便在$\vGS=0$时就已有感生沟道形成
+\begin{itemize}
+    \item 若$\vGS>0$，则沟道将进一步变深。
+    \item 若$\vGS<0$，则沟道将变浅，注入正离子的效果逐渐被抵消，即所谓耗尽。
+\end{itemize}
+耗尽型NMOS同样具有阈值电压$\VTN$，只不过其阈值电压$\VTN$的值为负，当$\vGS<\VTN$时原先由正离子产生的沟道将完全消失。总之，耗尽型可以同时工作在正栅压和负栅压下。
+
+耗尽型制造过程较为复杂（涉及向绝缘材料中注入正离子），因此通常仅会在特殊场合应用。\goodbreak
+
+注意\xref{tab:MOSFET的电路符号}中增强型和耗尽型间的符号差异
+\begin{itemize}
+    \item 增强型MOS管右端表示沟道的竖线为虚线，表示沟道在零栅压时关闭。
+    \item 耗尽型MOS管右端表示沟道的竖线为实线，表示沟道在零栅压时就已开启。
+\end{itemize}
+
+\begin{Figure}[耗尽型NMOS的结构]
+    \includegraphics[scale=0.9]{build/Chapter04A_15.fig.pdf}
+\end{Figure}
+
+耗尽型NMOS的特性完全适用\fancyref{fml:场效应管的特性方程}，只不过$\VTN$取负值罢了。
+
+但是，对应\fancyref{fml:增强型NMOS的饱和电流}的公式需要做一些改写
+\begin{BoxFormula}[耗尽型NMOS的饱和电流]
+    若定义$\IDSS$为下式，其实为耗尽型NMOS在\textbf{零栅压下的饱和电流}
+    \begin{Equation}
+        \IDSS=\Kn\VTN^2
+    \end{Equation}
+    那么增强型NMOS的饱和电流就可以表示为
+    \begin{Equation}
+        \iD=\IDSS\qty(\frac{\vGS}{\VTN}-1)^2
+    \end{Equation}
+\end{BoxFormula}
+\begin{Proof}
+    这很容易证明，首先根据\fancyref{fml:场效应管的特性方程}中的\xrefpeq[场效应管的特性方程]{3}
+    \begin{Equation}&[1]
+        \iD=\Kn(\vGS-\VTN)^2=\Kn\VTN^2\qty(\frac{\vGS}{\VTN}-1)^2
+    \end{Equation}
+    那么当$\vGS=0$时，此时$\iD$就给出了$\IDSS$
+    \begin{Equation}&[2]
+        \iD=\Kn(0-\VTN)^2=\Kn\VTN^2=\IDSS\qquad (\vGS=0)
+    \end{Equation}
+    将\xrefpeq{2}代换\xrefpeq{1}中的$\Kn\VTN^2$即得
+    \begin{Equation}*
+        \iD=\IDSS\qty(\frac{\vGS}{\VTN}-1)^2\qedhere
+    \end{Equation}
+\end{Proof}
+为什么会有这种差异？实际上，仅就$\iD=\Kn(\vGS-\VTN)$的表达式而言，无论$\vGS$取零还是两倍阈值，都能得到我们需要的常数，即$\Kn\VTN^2$。但不要忘记$\iD=\Kn(\vGS-\VTN)$是饱和电流的公式，我们需要确保$\vGS$在相应取值下，场效应管可以达到恒流区，而不是落在了截止区
+\begin{itemize}
+    \item 增强型在零栅压时为截止区，只能取两倍阈值，此时记$\Kn\VTN^2=\IDO$
+    \item 耗尽型的阈值为负，故两倍阈值必然为截止区，只能取零栅压，此时记$\Kn\VTN^2=\IDSS$
+\end{itemize}
+总之$\IDO,\IDSS$只不过是增强型和耗尽型中对于同一常数$\Kn\VTN^2$的不同记法罢了。
+
+\section{P沟道MOSFET}
+
+P沟道增强型MOSFET的结构如\xref{fig:增强型PMOS的结构}所示，PMOS相较NMOS，变化在于
+\begin{itemize}
+    \item 在NMOS中，源极和漏极的高掺杂区和沟道为N型，而衬底为P型。
+    \item 在PMOS中，源极和漏极的高掺杂区和沟道为P型，而衬底为N型。
+\end{itemize}
+\begin{Figure}[增强型PMOS的结构]
+    \includegraphics[scale=0.9]{build/Chapter04A_16.fig.pdf}
+\end{Figure}
+因此在PMOS中，栅源电压$\vGS$、漏源电压$\vDS$、漏极电流$\iD$均变为负值。\goodbreak
+\begin{itemize}
+    \item 由于需要开启的是P沟道，栅源电压$\vGS$需为负值才能吸引带正电的空穴。
+    \item 由于此时PN结由沟道指向衬底，漏源电压$\vDS$需为负值才能保证其反偏状态。
+\end{itemize}
+
+P沟道耗尽型MOSFET的结构如\xref{fig:耗尽型PMOS的结构}，这里还凸显了一个变化，由于PMOS需要通过负电压吸引空穴形成P沟道，在耗尽型的PMOS中就需要从先前注入正离子改为注入负离子。
+\begin{Figure}[耗尽型PMOS的结构]
+    \includegraphics[scale=0.9]{build/Chapter04A_17.fig.pdf}
+\end{Figure}
+
+PMOS的公式和NMOS的公式基本是相同的，将两者的公式和特性对比列于\xref{tab:NMOS和PMOS的公式对比}中
+
+\renewcommand\arraystretch{1.2}
+\begin{Table}[NMOS和PMOS的公式对比]{c|cc|cc}
+<项&增强型NMOS&耗尽型NMOS&增强型PMOS&耗尽型PMOS\\>
+栅源电压&\mc{2}(c|){$\vGS(+)$}&\mc{2}(c){$\vGS(-)$}\\
+漏源电压&\mc{2}(c|){$\vDS(+)$}&\mc{2}(c){$\vDS(-)$}\\
+阈值电压&$\VTN(+)$&$\VTN(-)$&$\VTP(-)$&$\VTP(+)$\\
+电导常数&\mc{2}(c|){$\Kn=W\mu_\text{n}C_\text{ox}/2L$}&\mc{2}(c){$\Kp=W\mu_\text{p}C_\text{ox}/2L$}\\ \hlinelig
+截止区&
+\mc{2}(c) {$\iD=0, (\vGS< \VTN)$}&
+\mc{2}(|c){$\iD=0, (\vGS> \VTP)$}\\ \hlinelig
+\mr{2}{线性区}&
+\mc{2}(c){$\iD=+K_\text{n}\qty[2(\vGS-\VTN)\vDS-\vDS^2]$}&
+\mc{2}(|c){$\iD=-K_\text{p}\qty[2(\vGS-\VTP)\vDS-\vDS^2]$}\\
+&
+\mc{2}(c) {$(\vGS>\VTN,~\vDS<\vGS-\VTN)$}&
+\mc{2}(|c){$(\vGS<\VTP,~\vDS>\vGS-\VTP)$}\\ \hlinelig
+\mr{2}{恒流区}&
+\mc{2}(c){$\iD=+K_\text{n}(\vGS-\VTN)^2$}&
+\mc{2}(|c){$\iD=-K_\text{p}(\vGS-\VTP)^2$}\\ 
+&
+\mc{2}(c) {$(\vGS>\VTN,~\vDS>\vGS-\VTN)$}&
+\mc{2}(|c){$(\vGS<\VTP,~\vDS<\vGS-\VTP)$}\\
+\end{Table}
+\renewcommand\arraystretch{1.0}
+
+在\xref{subsec:载流子的漂移与扩散}中我们就提到过，电子迁移率$\mu_\text{n}$约为空穴迁移率$\mu_{\text{p}}$的三倍，因此，电子导电器件比空穴导电器件的性能更好，这里即表现为$\Kn>\Kp$，故实际多用NMOS而非PMOS。
