@@ -1,0 +1,416 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     20880,        408]
+NotebookOptionsPosition[     20284,        389]
+NotebookOutlinePosition[     20703,        406]
+CellTagsIndexPosition[     20660,        403]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{"VTN", "=", "1"}], "\[IndentingNewLine]", 
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"Table", "[", "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"Piecewise", "[", 
+        RowBox[{"{", "\[IndentingNewLine]", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"2", 
+              RowBox[{"(", 
+               RowBox[{"vGS", "-", "VTN"}], ")"}], "vDS"}], "-", 
+             RowBox[{"vDS", "^", "2"}]}], ",", 
+            RowBox[{"vDS", "<", 
+             RowBox[{"(", 
+              RowBox[{"vGS", "-", "VTN"}], ")"}]}]}], "}"}], ",", 
+          "\[IndentingNewLine]", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{"vGS", "-", "VTN"}], ")"}], "^", "2"}], ",", 
+            RowBox[{"vDS", ">", 
+             RowBox[{"(", 
+              RowBox[{"vGS", "-", "VTN"}], ")"}]}]}], "}"}]}], 
+         "\[IndentingNewLine]", "}"}], "]"}], ",", "\[IndentingNewLine]", 
+       RowBox[{"{", 
+        RowBox[{"vGS", ",", "1", ",", "3", ",", "0.5"}], "}"}]}], "]"}], ",", 
+     RowBox[{
+      RowBox[{"(", "vDS", ")"}], "^", "2"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"vDS", ",", "0", ",", "8"}], "}"}], ",", 
+   RowBox[{"PlotRange", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"-", "1"}], ",", "5"}], "}"}]}], ",", 
+   RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+   RowBox[{"GridLines", "\[Rule]", "Automatic"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.8806907906835847`*^9, 3.8806907909035845`*^9}, {
+  3.880690866873599*^9, 3.880690892761861*^9}, {3.8806909457841864`*^9, 
+  3.8806910218580084`*^9}, {3.8806910555378356`*^9, 3.8806914306356144`*^9}, {
+  3.8806914918651323`*^9, 3.8806915418541822`*^9}, {3.8806916338049865`*^9, 
+  3.8806916566272745`*^9}, {3.880692248791565*^9, 3.880692273147256*^9}},
+ CellLabel->"In[66]:=",ExpressionUUID->"326a2d27-4878-454c-8fb9-0e7ef32f3ed7"],
+
+Cell[BoxData["1"], "Output",
+ CellChangeTimes->{
+  3.8806908782245326`*^9, 3.8806910221549745`*^9, {3.8806910557678485`*^9, 
+   3.8806911190458636`*^9}, 3.880691174741436*^9, {3.880691267722272*^9, 
+   3.880691275241293*^9}, {3.8806913096438913`*^9, 3.8806913424281883`*^9}, {
+   3.8806914097143416`*^9, 3.880691430885521*^9}, {3.880691496657671*^9, 
+   3.880691542154067*^9}, {3.88069163459111*^9, 3.8806916569072895`*^9}, {
+   3.880692249291068*^9, 3.8806922734242334`*^9}},
+ CellLabel->"Out[66]=",ExpressionUUID->"7b8dd152-1e59-4efa-a1d4-6ac1d2e5468f"],
+
+Cell[BoxData[
+ GraphicsBox[{{{}, {}, 
+    TagBox[
+     {RGBColor[0.368417, 0.506779, 0.709798], AbsoluteThickness[1.6], Opacity[
+      1.], LineBox[CompressedData["
+1:eJxFzn0s1AEcBvBzrlyujvPaD8dOVN5ikpKK0iIvNUeT5W1Cut6QTVpN1+6k
+EGs3Ke8vKd04cmctp4ybLfOSjmHjrq6bkfeGG5Wrtny/z/bs2ee/hxV/g51I
+JpFIIX/7bwMTpwY7pvnHSP9D8bNIURIJPpveX1Fc2kKkg4P6Rt6UETxwRIKm
+/QkhAE+4PvDLJ2rBlaZnsx8RYjCX2rLnISEDn4+sEi0uDYFpWm6Uv7USbB86
+P9WVqwZn9Hv5FC9Pg83FDIWOzgK4VeXXO3DkB7iTU2YZObsMXtl91KDhmgZM
+XhMaWtqvgz21ca1hjb/AvTyP/m5HLdimcGatfp7ku+kZjVIx7EYG135v66E/
+1gXTmS8X1GoKOO+yJKnSbit41VeoTs7SA6e7y8RmXVSwslGWO8jSB//kDJU4
+3KaBnY7rbSS1bQf7V7MuNZvTwRnMWNuvUQZg59lztJEQQ7CxwSJVto6mfCgR
+7SplgK94tI1tCzICC0/HV75fRa/MWBhOFhmDJWH+uoKTJuCsAH6FeBLNmggc
+reGbgg8f5AkIdzNwlPXAmo4cvdKTr0rhmoOLKTHpbLud+F8hqSbL0FvucsO9
+UgkwqT5GpDKyAKc9F+UbdaLbnXKojOuWYEZgmvN9uhV43OWTPFOKbir3sVPH
+MMHRIk8GcwN9j1/FHX9tDW6YYpbQg23AOWX8OMUZdAJ7zr4xFG0llTaFRKAf
+FVzozotHJ3s+W9LPRNvyTAL06tAbh+7sGHmFHpv79rlOiC6MaIk+1YzWOrJv
+8qXo8cGCcl05+m225qJ8GC3wjnWoGUUHvdgnPqFAv7vV95E7jS5yOVAQOotO
+VZWGsxbQe4OvKjuW0RSdodpCDfqLxJsTt46Wcmpc3X6jn9rQVrRa9B+/0xLJ
+
+       "]], LineBox[CompressedData["
+1:eJxF03s01AkbB/AxJEXkUnYml5TsK0NJ6SX1pSnKtZKW1VqvsLmEUORWilzK
+tuW6S5uikCS57NawSw1ymfnJ3Rgz7rlVKpIuvO17zvub55znfM/nv+95znk0
+3PwPeVApFEr81/0nLT3GnlePx+6aOD+Y+k9KMOkBQpo7hiYGxbHCHQY3MrJK
+acGgfrDYEkQJhhWn6+F1WgzG2+ytVV9cwHfuc1XXaCmI95X58VpZMvo2xTGT
+aLnYIst9d9kuB9mr7C4m0srwKGH+cGLsQ4Rz0tlHHpdBhVKUXCJTiiOx/dT1
+zuWQ5UW1yiaXQmb25FlWVgUy/4w84HO9DKHtKaFT6o/gtnbM5l5+BQ4m87xt
+tf5C1m/+tra/Pka0VOm3CTQ2BrM0DRLeVGOjxdX4hwFsWAnCY5R1a9Aa6z/e
+W89GA9VIY9PxGmiKMwr1Ttdi+eywyUd+Deq+5Oq1t9YhLUr8y2L1E8i8S9um
+frkB/A3O2Q2BbJTrn0rbN9SAgoyV+VN32HAJsJ87adyIpFc6nzJ4bBS/lHvE
+HmtEGjPlQpJpLQ6NxZt4721G2TUd1VHJOmT0hTHLF7hQqw0Ocoish5mKU67A
+gcABr3j9FXfrMfH99iVSRQQypsV22HbWQ23qzLEi3RZ452tt9tV9Bn8vww0U
+fgvoVYY5yp3PoOBenH/7363IDzt5jyHfCM8Lak7G7q3YeWBo7RnDRrBuJS0j
+rrRiQorVb+vcCPcBH+8Po624uD5rd1pOI8pd/sWwSm1D/RfNKyl6TXB0ulk8
+/aYdoeYHrez0mvG69/DyW/QOPJBINTGybMZFFykPe2YH0hw9ilkezSg95k+v
+SOnA8ZpCWmJmM2T9dsaGb+8EI52g2FA5uD09LWS4doJLDV34SOfAJCjXWBDf
+CVWJokgzAw68Q6WnTXmdeFpfSclw46D2fM/3kpFd0LMPovlUcnB0SVL5H7e7
+YOx7bn3fcw7expmu9OJ24S2dXvxilIO1SXm1Terd8DV6Z1knx0VE+qnNV590
+IyrMJLXgKBeKdO1Luye7MWN6v1Dox8XdLP7IO8UeKF+/x7x/jouum8zMIx49
+cF9t90Eph4st9+QlVaR4UF2hEyw1xEWDXq0rZzMPn8+JpVPfcuFaEsqKcuIh
+IdF9RyqFQFKFMGDgLg8FLi1SMSoENI2Sm6618bBTu0e/X5vAY5a51p7PPJxN
+8OO3GxIYqy7qvWPTi2XSqIizI3CW+R9Dx9O9sGeEjex1JrC6Tunqshu92D9k
+lpblSYDZFG7uO92LnQohEYoRBHg2m26q0vjYkThcYnCRQEDL4CeuGR+j6YLj
+U1cI/N6xv0Q/mY+9waHO394isM3xi/QQi48Pu79JL7hLoJn3wDNlmA/HvD2H
+2Q8JzAuVVea29WGtPtP+aQ2BX9yaTue79CHuyKrUvGcEtEainjvF9SFLPthR
+kyBweGLkYmV3H7j7uo694BGY9P114ISYAJPs3kLdfgLnX1ubqG8UoLzT95TM
+CAFaICW95ZAAjKjE6gvjBB7MlL6JDhfgAGtrUvJLAhYhP1kb5Aqw7mef3h1v
+CAjm6XnDzQLcfK9XGDFDIDiCK5Y2KwBnJuqzwxwB6cXooxZqQtyJdybq57/+
+idd3LgxzIW4bXBp69unr/dsZrvJ+QvytHRPl+YVAyS6q2/tUIWa9zbOzFwjs
+Kug61lslxN655/tCFgk0KRZ5VI8IUcLVCp34agZqSlsl+0H537QgcKZway1d
+5EcFaeV/6IncFmX2KDpK5Jf2U5VWXJE1FszYwhMDpB3y05uCVgySrvq8m5dp
+PUR6w8FXY08vDZPmyikp6Zm+IB3CNULGzDhp5TJ5gZjYa9IVg8xmwuQt6Sfe
+19c4Tc2QntXaKVd0Yo40db5w5ZoNH0kbLrpW2N//TLo5Ziu3buMiafVfJucL
+XlFM/+/JOaGgYzOVdO4Eq1H2Z3HSsqp5r4eHJUhf9ir3zNaUJP3etHD4+Nml
+pIO3sMtWP5UiLbzPvvRcYznpT97tmdph0qR1zJYueLJkSFvc0vipRFmWdIjq
+j+sGjsqRZkw5SHfZrCStKDctxf4ossTfmcXrs+RJ+2xl9SyzUiBduN8t+6/3
+Is9O0leOpimSLre3EE/Zo0T67L7YG2WjImv0WXbnxK4ibbw9JoW2ZTXpo2rE
+vFibyLONSYMB0cqkMyRcgg9pfiPqLyi/RWWLvCQy+rDRSRppSoFL8aACnXTg
+b8VJCk9ErtKJl5L3W0Na3jKQcV5WhTRft6XtTKXID36H5rCLKukfig3lVRdE
+Phd7M5p/V4100Zhqpqy1Oul1MUr7lt4ROV1denZxUeT/Atw/iRA=
+       "]], LineBox[CompressedData["
+1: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
+9d8zlQbHxqT+B2nVltE=
+       "]], LineBox[CompressedData["
+1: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
+2XBT7os1wbHh7QRsaz8UUCF309kwcP+TgIZdU4+75FYxO0+YDRIAO30SR+X2
+mIosVp8moLT6vvqs3NmPYgO4YgK06poZMrlH/OJXv1k4C5T/jRI2NbjVXaim
+cPjH1MQrugpXsZv2hYUoLEkUqPq1KBxht/8GnJ0jrTT3WE13vZi03vnLx54F
+zpM2lx2pcC2SkP4temtb09cy0qtvjM89mqLg/3uc4PS+M1UinT9W/VolYQFp
+Ff0H3IEBZdJxgWz/7HWLSIvw44ETEV+RDmU0lmu9opLmFDVe7zRcQnr+5NuM
+jeeWkt5k85XUv3oZaYdcw4DSlSqkz+ofXtPnrUraeMJtafdeNdIrVKepjWKF
+lesyitdmqpNmba3+sNhZg/Tj73yzX4gUFo7rqA2lrCDNdnVYkGxHIx3hGHOv
+fEhhw09O7/NiNElbWUQn0xlapL1Xtc+hLoWFr+P7gyNXkk5VZoa6rNNW5O9l
+5yo1KrzwQuRBy3/SSVMeMYv7NXRIh6QXx2u8VLh20xWqepAuaXWnEOMoFT3S
+PZs7uv5Vo3DJXVg3wNQn7VNsrq4vVfiXmJzInsJVpJ+M6Geo7FlNek00zfGr
+AoXvrF4qlMkU/htSql9c
+       "]], LineBox[CompressedData["
+1:eJxF0nk01ekfB/BriZu7PNZrzyhKpUzKGj4PUSpGiWmlbG1GIQ1Ni1GYsowW
+NdYwSbaQqCRLMlGUiqgh6lKIutaLu33n+/v9ce9zznOe8zrnOe/zOZ/PR9/3
+qHuANIVCKSbv/95NAUOv64dj7MpHvzTUD9+0k12nFdyn6Q+CX+ie91nRsDor
+JeOuZhgcOC571k8lGTa/6CrP1IyGiZfmqUJ6Lmz3n6m5rJkMfnk2ee6UCvhg
+8se6RM1cCB1MMWEMPoFsNbfYOM0KyCufOxFX0Q5R1LtLLmg2QmpQ0rILbv2w
+Y2dO6dh4B7xevijIbu0k0IioPRsW9IHXmEvkd08+GG79PvQkfgDaNX5TOQNS
+OPylFaRMDYOhuo+P1R1ZrF6h1CslxYGMnBNT0Wfk8Z4EvscAiwOclTU3nl2Q
+x3/7f255aswBnV32XXJX5bGxWlVV/A4OSMfRWg4XyWOHX/ddVSvjgMyWW5/f
+dclj84zteckmY/AqTPDF1YSKfbzzvPJ7x+C6vq5W+jsqvsde19pmMwHyVEuH
+BlUF3OkcNZ64YQLy3vBNBboKmFtSy3Jxn4BHu22/rVyigC1OWvk0H5iArQVW
+tWesFPADFRNu/eUJUDZVf9PkpYCrHLV+KB+agLm5gMdErgJ+lDd2LDl5Evb4
+udfKraThHvrKVPesSfgqeNG705yGBaGBtYqFk/Ddo6n5ph0N28IXamLdJOzF
+q+eWuNFwbVd3ZszXSXgvO9by9igN11Gbmn7FU7DKUWjZVUrDDYcztXeOTkFE
+xv5VIcvo+O5wYKA3dwrSqp/KeK+i49yD1tV+lGn40TMqydGSjmP2d+06ojoN
+ZTPz2kVOdOzsq5R2zmYaGDwXBSMfOm7bGaNRkkD+n3pt5XqNjnucg9RkVnBB
+q/Z+BptPxy+a1gZQLbhwbvmBNDlpBq5dr1DJsOfCXpWQrQZUBs5yvOWh4cmF
+X9yTR1xUGdgXf7qy4jQX2Ikar9yNGXjIwlN5xwsumPHUd63azcDTi23R7aAZ
+iM6fCLGqYGA7tkNTXMQMGP30WSD/kIFjM50jD56bgbqIO4vb6hiYperBWZQ6
+A0/3dP68oYWBzaUC29IaZ8Bqn/vSvk8MHNGdknReexbKPVT+KmYwsSBpCvk/
+m4Vvkw+u1u5lYsfNvCb7jlmYsOjhZ/szcYIc5Xe9vlkYobynnDrExLqnaWP/
+Ts1Cpf7eQe1jTGx3eOGrrT/MQen1zMUysUwc6bjlIoTPwerY/qCjhUwsPVek
+qG3Ig1jaFb26b0ys/cJhEkx4kFXUax46zsRrct6/9bfiAUX+Yd+CaSYO2Cif
+XuLKg2scvS/+AiZuTvU1dPiVB1rn8/+5oYBwkrWm9aEmHpzpLG4bNUQ4n1mm
+8+drHtCWTxGWSxGuZ68nyrt50Gfd8viMMcITcWGNAg4PvBOMeFxThH/ubvvp
+ogYf7nCzbNMAYZ1TsX73D/Hh7lAUKt6OsNkW3fU9x0iPN+64tAvhnwwqjKTO
+8IFf+dfqYC+EI1s/fdt0mQ8+waOZWn4Is3VsI3of8uFcsbvTwiMIF9RMJsyj
+C2CRg3Kf4CzCDZfiji5jCSCF2GJ/MgbhfwP03d1+EMC2CD2zyT8QpjPd1FPX
+CCA7PfB1WwLCwd6FOcZeArhcUN+z9hrC5sS+e9tKBNDG9rLru4Wwi2v9WacH
+AhgMqcKjBQj7peu5WTQIoOd7s+pkEcIXLXoHtToF4F8uY/q9FOHho7s12UIB
+fNo7hNPuI0ypffi5XV4I37z6Xx2vQphF1yr/R0kIXRsvm26uRtgh/92mAkMh
+OI/QAvtrEc746Hkq2FUIKR5Hyp79g3D5ykpn3+1CSH1MfXmsCeHmU6pqHj5C
+iNDZXqP+DOFpjfbbFseF8CYdKbm2kv3buqVPlCGEqXpOQtAbhKUaNjkkjgqB
+m/tLZ8wHhDUUC5mRXCF85DihF70Ir/Se3x1MEUGBUbsm8yPCu3hNxzxURdDp
+Nz/3NBvhClOnm9o2IrhO+ZygPIjw899zQxjrRXD6odc2oyGEP76UsSPcRGDt
+GzdiMYwwI7Chk+0ngi0niYuOIwjvvwHUwngRjLTvKFPhIHxq/HpH+lUR1AqC
+ZWdJXwFRdmKWCIJVbJd1jpH71P3IKuQuaYXxr5ETCHcu1ZHzqxFBzdd3MZsn
+ER4NP/nGo0kEww/CJhSnENZUtQ607BbBhwXN+MI0wj/6plos+yyCm/ciF9pw
+EV5fNiujwxGBi83I2yHSoS73MwhpAsyUeu+YzCJ8Po11aJxOQPi+gH+fkc4a
+Om7WzyIgJTO7w2sO4dboNS+fLiPg+CdTu2M8hK1Ri/QlMwKk3BwCCNL5qT4W
+uzEB75OSnaL55HwNZgMNNxMgurG0T0qA8LmSP7M5ngQEx0uZRpAeszR8W7WP
+AJP1OnaDpL2fVM+PDiRgbccJGTchmf9uKFQjigDrw8IqqojM9428xY4nYEXo
+oqJdpFnf1HqKrxEQ5JrgeZN0dHixYngOATy+RdUQ6XGpdU72xQR0nF7caUCQ
++QnvT9DuE8B/s714J+lWVnDJ28cEHOW3rP2DtHWOXH9WK1nPzNno26Tzl2eq
+H+4iwPbpqdhW0qx7q13WsMl+HKyyHyAdTW6AaJQA3Gt5b4r0xPN9lc0zBKxZ
+wu8Xki4r5IdtlKJgyv+PIl5gdrlAhS5xfJ1R7weWxPs7PDeEGkvsMHy2TM5B
+4jIbC88dKRLrXRyZK/gu8bzGgNG6JCmxR2b6et/+KC127tfq58w/ZcRm6t7i
+DAzIip1wqHJ/toGc2FxcNHAwUl7sMNPGCtYTqth9JY3xr/UVxOYf7khf+htN
+7OX28qL91XSxN/ytf+COOlPscN29Cz/tQWIbj3rSulwVxVZBY9RGnsSydeml
+izKUxA5cU/1+/mZlsYs2+mbXciWeHtFS/HJNRezKbRtkkh1VxY50jsmq+CKx
+/odN727EqIltbRGdrGnKEnvPgrY5qXaJp58nsoOj1MVOkfUOczfQkNTfW/m3
+dKPE805HeViFaIpNKfAuZStriR2aVpqo3CBxzfLzVKUj2mIrbQo1PsvUEbtn
+xav2E48kLrsOBgPeumJ7lZor6Yok/j0mJ6qncIHYt4d005kuemIvjFZ1ls+T
++C892jRBSPwfSAFuaQ==
+       "]]},
+     Annotation[#, "Charting`Private`Tag$30175#1"]& ], 
+    TagBox[
+     {RGBColor[0.880722, 0.611041, 0.142051], AbsoluteThickness[1.6], Opacity[
+      1.], LineBox[CompressedData["
+1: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
+VWWlaOnQazWqw+FgBuMFgarwX5up/wLE9wW4
+       "]]},
+     Annotation[#, "Charting`Private`Tag$30175#2"]& ]}, {}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0, 0},
+  DisplayFunction->Identity,
+  Frame->{{True, True}, {True, True}},
+  FrameLabel->{{None, None}, {None, None}},
+  FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+  GridLines->{Automatic, Automatic},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  ImagePadding->All,
+  Method->{
+   "DefaultBoundaryStyle" -> Automatic, 
+    "DefaultGraphicsInteraction" -> {
+     "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+      "Effects" -> {
+       "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+        "Droplines" -> {
+         "freeformCursorMode" -> True, 
+          "placement" -> {"x" -> "All", "y" -> "None"}}}}, "DefaultMeshStyle" -> 
+    AbsolutePointSize[6], "ScalingFunctions" -> None, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& )}},
+  PlotRange->{{0., 7.999999836734694}, {-1., 5.}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {0, 0}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{
+  3.8806908782245326`*^9, 3.8806910221549745`*^9, {3.8806910557678485`*^9, 
+   3.8806911190458636`*^9}, 3.880691174741436*^9, {3.880691267722272*^9, 
+   3.880691275241293*^9}, {3.8806913096438913`*^9, 3.8806913424281883`*^9}, {
+   3.8806914097143416`*^9, 3.880691430885521*^9}, {3.880691496657671*^9, 
+   3.880691542154067*^9}, {3.88069163459111*^9, 3.8806916569072895`*^9}, {
+   3.880692249291068*^9, 3.880692273444233*^9}},
+ CellLabel->"Out[67]=",ExpressionUUID->"b85bf6a0-6d85-4a6d-bd95-c0c2ccf1ce9c"]
+}, Open  ]]
+},
+WindowSize->{960., 478.75},
+WindowMargins->{{-4.5, Automatic}, {Automatic, -4.5}},
+FrontEndVersion->"13.0 for Microsoft Windows (64-bit) (2022\:5e742\:67084\
+\:65e5)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"2dcc2d42-a6f1-42be-b53a-01f807be2bb3"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 1983, 48, 143, "Input",ExpressionUUID->"326a2d27-4878-454c-8fb9-0e7ef32f3ed7"],
+Cell[2566, 72, 555, 8, 32, "Output",ExpressionUUID->"7b8dd152-1e59-4efa-a1d4-6ac1d2e5468f"],
+Cell[3124, 82, 17144, 304, 250, "Output",ExpressionUUID->"b85bf6a0-6d85-4a6d-bd95-c0c2ccf1ce9c"]
+}, Open  ]]
+}
+]
+*)
+

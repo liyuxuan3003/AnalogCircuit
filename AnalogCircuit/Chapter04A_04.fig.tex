@@ -1,0 +1,22 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\path (0,0) coordinate (O)
+    node[pfetd,yscale=-1,name=fet] {};
+
+\draw (fet.G) to[short,-o] ++(-0.8,0)
+    node[left] {g};
+\draw (fet.D) to[short,-o] ++(0,+1.2)
+    node[right] {d};
+\draw (fet.S) to[short,-o] ++(0,-1.2)
+    node[right] {s};
+\draw (fet.B) to[short,-o] ++(0.8,0)
+    node[below] {B}
+    node[above] {\small 衬底};
+
+\path (fet.west) node[above] {T};
+
+\end{tikzpicture}
+\end{document}

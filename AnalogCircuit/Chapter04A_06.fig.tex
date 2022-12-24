@@ -1,0 +1,122 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\tikzset{Al/.style={fill=black!90!white}}
+\tikzset{SiO2/.style={fill=black!10!white}}
+\tikzset{Mx/.style= {fill=blue!20!white}}
+\tikzset{Ch/.style={fill=blue!15!white}}
+\tikzset{PN/.style={fill=black!25!white}}
+\tikzset{Base/.style={}}
+\tikzset{aux/.style={ultra thin,black,latex-}}
+
+\clip
+    (-5.5,-5.5) rectangle (5.5,4.8);
+
+\path
+    (-4.5,0) coordinate (A1)
+    (+4.5,0) coordinate (A2)
+    ($(A1)+(0,-4)$) coordinate (B1)
+    (B1-|A2) coordinate (B2);
+
+\draw[thick,Base]
+    (A1) rectangle (B2);
+
+\path 
+    ($(B1)+(0,-0.25)$) coordinate (l2')
+    ($(A1)+(0,-0.75)$) coordinate (l0)
+    ($(A1)+(0,0.75)$) coordinate (l1)
+    ($(A1)+(0,1.00)$) coordinate (l2);
+
+\foreach \L/\R/\t in {A1/A2/1,A2/A1/2}
+{
+    \draw[SiO2] 
+    ($(\L)!0.0!(\R)$) rectangle ($(\L|-l1)!0.15!(\R|-l1)$);
+    \draw[Al] 
+    ($(\L)!0.15!(\R)$) rectangle ($(\L|-l2)!0.25!(\R|-l2)$);
+    \draw[Mx]
+    ($(\L)!0.12!(\R)$) coordinate (\t N1) 
+    rectangle node {$\text{N}^{+}$}
+    ($(\L|-l0)!0.28!(\R|-l0)$) coordinate (\t N2);
+}
+
+\draw[PN]
+($(1N1)+(-0.2,0)$) -- 
+($(1N1|-1N2)+(-0.2,-0.2)$) -- 
+($(1N2)+(+0.2,-0.2)$) -- 
+($(1N2|-1N1)+(+0.2,0)$)--
+(1N2|-1N1)--
+(1N2)--
+(1N1|-1N2)--
+(1N1);
+
+\draw[PN]
+($(2N1)+(+0.2,0)$) -- 
+($(2N1|-2N2)+(+0.2,-0.2)$) -- 
+($(2N2)+(-0.2,-0.2)$) -- 
+($(2N2|-2N1)+(-0.2,0)$)--
+(2N2|-2N1)--
+(2N2)--
+(2N1|-2N2)--
+(2N1);
+
+\draw[SiO2] 
+($(A1)!0.25!(A2)$) 
+rectangle 
+($(A1|-l1)!0.75!(A2|-l1)$);
+
+\draw[Al] 
+($(A1|-l1)!0.35!(A2|-l1)$) 
+rectangle 
+($(A1|-l2)!0.65!(A2|-l2)$);
+
+\draw[Al] 
+($(B1)!0.35!(B2)$) 
+rectangle 
+($(B1|-l2')!0.65!(B2|-l2')$);
+
+\draw
+($(A1|-l2)!0.2!(A2|-l2)$) 
+node[above left] {s\vphantom{g}}
+coordinate (S);
+
+\draw
+($(A1|-l2)!0.5!(A2|-l2)$) 
+node[above left] {g\vphantom{g}}
+coordinate (G);
+
+\draw
+($(A1|-l2)!0.8!(A2|-l2)$) 
+node[above left] {d\vphantom{g}}
+coordinate (D);
+
+\draw
+($(B1|-l2')!0.5!(B2|-l2')$)
+node[above=0.4cm] {P型硅衬底}
+node[below right] {B}
+to[short]
+++(0,-0.5)
+coordinate (B);
+
+\draw (S) to[short] ++(0,1) coordinate(P1) 
+to[short]
+(P1-|G) to[short] (G);
+
+\draw (P1) to[short,*-] ++(0,1.5) coordinate(P2) 
+to[battery1=$V_{\text{DD}}$]
+(P2-|D) to[short,f={$i_\text{D}=0$}] (D);
+
+\draw (B) node[ground] {} to[short,*-] ++(-5.2,0) coordinate (P3) |- (P1);
+
+\draw[aux]
+($(1N1|-1N2)+(0.2,0.2)$) -- ++(0,-1.7) node[right] {N型高掺杂区};
+
+\draw[aux]
+($(1N2)+(0.1,0)$) -- ++(0,-0.8) node[right] {耗尽层};
+
+\draw[thick]
+    (A1) rectangle (B2);
+
+\end{tikzpicture}
+\end{document}

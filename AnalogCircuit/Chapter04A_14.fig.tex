@@ -1,0 +1,19 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw
+    (0,0) 
+    coordinate (S)
+    node[left] {s}
+    to[Do,invert,o-] ++(3,0)
+    coordinate (B')
+    to[Do,-o] ++(3,0)
+    coordinate (D)
+    node[right] {d}; 
+    
+\draw (B') node[above] {\small 衬底} to[short,*-o] ++(0,-1) node[below] {B};
+
+\end{tikzpicture}
+\end{document}

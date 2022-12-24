@@ -1,0 +1,76 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+    
+\tikzset{axi/.style={very thin}}
+\tikzset{gid/.style={gray,dotted,very thin}}
+\tikzset{plt/.style={thick}}
+
+\path (0,0) coordinate (O);
+\path (9,5) coordinate (A);
+
+\def\ost{0.2}
+\def\tic{0.12}
+\def\tis{0.05}
+
+\draw[axi] ($(O)+(-\ost,-\ost)$) rectangle ($(A)+(\ost,\ost)$);
+
+\path ($(O-|A)+(\ost,-\ost)$) node[right,font=\small] {$\vDS/(\si{V})$};
+\path ($(O|-A)+(-\ost,\ost)$) node[above,font=\small] {$\iD/(\si{mA})$};
+
+\foreach \x in {0,1,...,9}
+{
+    \path ($(O)+(0,-\ost)$) ++(\x,0) coordinate (T1);
+    \path ($(O|-A)+(0,-\ost)$) ++(\x,0) coordinate (T2);
+    \draw[gid] (T1)--(T2);
+    \draw[axi] (T1) node[below,font=\tiny] {$\x$} -- ++(0,\tic);
+    \ifthenelse{\equal{\x}{0}}{}
+    {
+        \foreach \t in{0.1,0.2,...,0.9}
+        {
+            \draw[axi] (T1) ++(-\t,0) -- ++(0,\tis);
+        }
+    }
+}
+
+\foreach \y in {0,1,...,5}
+{
+    \path ($(O)+(-\ost,0)$) ++(0,\y) coordinate (T1);
+    \path ($(O-|A)+(\ost,0)$) ++(0,\y) coordinate (T2);
+    \draw[gid] (T1)--(T2);
+    \draw[axi] (T1) node[left,font=\tiny] {$\y$} -- ++(\tic,0);
+    \ifthenelse{\equal{\y}{0}}{}
+    {
+        \foreach \t in{0.1,0.2,...,0.9}
+        {
+            \draw[axi] (T1) ++(0,-\t) -- ++(\tis,0);
+        }
+    }
+}
+
+\path (7.5,0) coordinate (l);
+
+\draw[plt,blue!50!white]
+    plot[smooth,samples=2000,domain=0:2.22] (\x,{\x*\x});
+
+\foreach \v in {1.5,2.0,2.5,3.0}
+{
+    \draw[plt]
+        plot[smooth,samples=2000,domain=0:\v-1]
+        (\x,{2*(\v-1)*\x-\x^2}) node[point,name=P\fpeval{\v*2-1}] {}
+        -- (P\fpeval{\v*2-1}-|l) node[above left] {\small $\vGS=\v\si{V}$};
+}
+
+\draw[plt] (O) -- (O-|l);
+
+\path (1,4.5) node {\small 线性区};
+\path (4,4.5) node {\small 恒流区};
+
+\path (1.9,3) node[blue!50!white,right] {\footnotesize 夹断点轨迹};
+
+\draw[->,ultra thin] (8.5,0.5) node[above] {\small 截止区} 
+    --(8.5,0) -- (7.75,0);
+
+\end{tikzpicture}
+\end{document}

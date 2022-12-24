@@ -1,0 +1,40 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+    
+\tikzset{axi/.style={ultra thin}}
+\tikzset{aux/.style={dashed,ultra thin}}
+\tikzset{plt/.style={thick}}
+
+\draw[axi,->] 
+    (0,0) coordinate (O) node[below] {$O$}
+    -- ++(7,0) coordinate (X) node[right] {$\vDS$};
+
+\draw[axi,->]
+    (O) -- ++(0,5.5) coordinate (Y) node[right] {$\iD$};
+
+\path (6.5,0) coordinate (l);
+
+\draw[plt,gray]
+    plot[smooth,samples=2000,domain=0:1.00]
+    (\x,{2*(2-1)*\x-\x^2}) node[point=gray,name=P'] {}
+    -- (P'-|l) node[above left] {$\vGS$\small 较小};
+\draw[aux,gray] ($(P')+(0,0.5)$) -- (P') -- (P'|-O);
+
+
+\draw[plt]
+    plot[smooth,samples=2000,domain=0:2.00]
+    (\x,{2*(3-1)*\x-\x^2}) node[point,name=P]{}
+    -- (P-|l) node[above left] {$\vGS$\small 较大};
+\draw[aux] ($(P)+(0,1)$) -- (P) -- (P|-O) node[below] {$\vGS-\VTN$};
+
+\draw[axi,<->] ($(P)!-0.1!(P|-O)$) coordinate (P0)
+-- node[above]{\small 线性区} (P0-|O);
+
+\draw[axi,<-] (P0) -- ++(2.5,0) coordinate(TEMP);
+
+\path ($(TEMP)+(0.3,0)$)node[above left] {\small 恒流区};
+
+\end{tikzpicture}
+\end{document}
