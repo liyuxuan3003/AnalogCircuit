@@ -1,0 +1,45 @@
+\section{MOSFET的若干调制效应}
+实际上，还会有一些因素影响MOS管的特性，下面分别简要介绍。
+
+\subsection{沟道长度调制效应}
+
+由\xref{fig:增强型NMOS的输出特性}可以看出，在恒流区$\iD$与$\vDS$无关，曲线是水平的，这是理想的情况，实际的MOS管在工作时，漏源电压$\vDS$会对沟道的长度产生调制作用（这种作用同时存在于线性区和恒流区），使得沟道的有效长度$L$减小，称为\uwave{沟道长度调制效应}（Channel Length Modulation）。
+
+沟道长度调制效应最显著的特征是，会使得恒流区的曲线向上倾斜，尽管其对线性区也有同样的效果，数学上看，需要用沟道长度调制参数$\lambda$进行修正，在原有表达式上乘$(1+\lambda\vDS)$。
+\begin{BoxFormula}[沟道长度调制效应]
+    沟道长度调制效应下，N型MOSFET的线性区满足
+    \begin{Equation}
+        \iD=\Kn[2(\vGS-\VTN)\vDS-\vDS^2](1+\lambda\vDS)
+    \end{Equation}
+    沟道长度调制效应下，N型MOSFET的恒流区满足
+    \begin{Equation}
+        \iD=\Kn(\vGS-\VTN)(1+\lambda\vDS)
+    \end{Equation}
+\end{BoxFormula}
+
+根据\fancyref{fml:沟道长度调制效应}可以绘制出\xref{fig:沟道长度调制效应}，可以将其与\xref{fig:增强型NMOS的输出特性}对比。
+
+\begin{Figure}[沟道长度调制效应]
+    \includegraphics[width=0.85\linewidth]{build/Chapter04B_01.fig.pdf}
+\end{Figure}
+
+作恒流区的反向延长线至$\iD=0$，它们将交于$\vDS=-1/\lambda$，可见$\lambda$具有$\si{V}^{-1}$单位。
+
+\begin{BoxDefinition}[厄利电压]
+    定义\uwave{厄利电压}（Early Voltage）为
+    \begin{Equation}
+        \VA=1/\lambda
+    \end{Equation}
+\end{BoxDefinition}
+
+\subsection{衬底调制效应}
+在分立元件电路中，MOS管的衬底通常与源极相连，即$\vBS=0$，但是，在集成电路中，由于工艺的原因，MOS管共有衬底，如果此时再将源极与衬底相连，那就相当于将所有MOS管的源极接在了一起，这显然有问题。因此集成电路中源极和衬底是不能短接的，即$\vBS\neq 0$。
+
+这种情况下，为了保证沟道与衬底间的PN结保持反偏状态
+\begin{itemize}
+    \item 对于NMOS管，要求衬底接电路的最低电位，即$\vBS\leq 0$。
+    \item 对于PMOS管，要求衬底接电路的最高电位，即$\vBS\geq 0$。
+\end{itemize}
+以NMOS管为例，这种负偏压$\vBS$的效果是，若$\abs{\vBS}$越大，沟道与衬底间的耗尽层越厚，从而抬高了阈值电压$\VTN$的值\footnote{客观的说，不太明白“沟道与衬底间的耗尽层变厚”与“阈值电压被抬高”间的关系。}。我们将这种现象称为\uwave{衬底调制效应}或\uwave{体效应}（Body Effect）。
+
+而此时，由于衬底电位总是保持了反偏，因此衬底也被形象的称为\uwave{背栅}（Back Gate）。

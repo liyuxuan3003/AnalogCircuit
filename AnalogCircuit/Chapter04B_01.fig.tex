@@ -1,0 +1,45 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+    
+\tikzset{axi/.style={->}}
+\tikzset{gid/.style={gray,dotted,very thin}}
+\tikzset{plt/.style={thick}}
+
+\draw[axi] (-11,0) coordinate (X1) -- (7,0) coordinate (X2) node[below] {$\vDS$};
+\draw[axi] (0,0) node[below] {$O$} coordinate (O) -- (0,7) coordinate (Y) node[right] {$\iD$};
+
+\path (5.5,0) coordinate (l);
+
+\draw[plt,blue!50!white]
+    plot[smooth,samples=500,domain=0:2.22] (\x,{\x*\x*(1+0.1*\x)});
+
+\foreach \v in {1.5,2.0,2.5,3.0}
+{
+    \draw[plt]
+        plot[smooth,samples=500,domain=0:\v-1]
+        (\x,{(2*(\v-1)*\x-\x^2)*(1+0.1*\x)}) node[point,name=P\fpeval{\v*2-1}] {}
+        -- plot[smooth,samples=200,domain=\v-1:5.5]
+        (\x,{((\v-1)^2)*(1+0.1*\x)}) node[above left] {\small $\vGS=\v\si{V}$};
+
+    \draw[dashed] plot[smooth,samples=200,domain=\v-1.1:-10]
+    (\x,{((\v-1)^2)*(1+0.1*\x)}) coordinate (Pa);
+}
+
+\path (Pa) node[point] {} node[below] {$-\VA=-1/\lambda$};
+
+\draw[ultra thin,gray] (-11.5,-0.75) rectangle (7.5,7.5);
+
+% \draw[plt] (O) -- (O-|l);
+
+% \path (1,4.5) node {\small 线性区};
+% \path (4,4.5) node {\small 恒流区};
+
+% \path (1.9,3) node[blue!50!white,right] {\footnotesize 夹断点轨迹};
+
+% \draw[->,ultra thin] (8.5,0.5) node[above] {\small 截止区} 
+%     --(8.5,0) -- (7.75,0);
+
+\end{tikzpicture}
+\end{document}

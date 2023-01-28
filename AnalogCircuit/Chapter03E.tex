@@ -1,0 +1,108 @@
+\section{二极管的小信号模型}
+在电路基础中，我们曾经学习过小信号分析法。即如果我们的交流信号是一个叠加在较大的直流电平上的小信号，那么我们可以应用\uwave{小信号分析法}，即将信号拆分为直流和交流两部分
+\begin{enumerate}
+    \item 首先在直流下求出元件的\uwave{静态工作点}（Quiescent Operating Point），计算微变电阻。\footnote{微变电阻就是动态电阻，只是不同的习惯叫法罢了，即定义为电压对电流的导数。}
+    \item 随后在交流下，将元件用相应动态电阻替代进行分析（小信号模型）。
+\end{enumerate}
+
+最后将直流的结果和交流的结果叠加，即得到完整的响应。接下来考虑一个具体的例子。
+
+因此，在应用小信号模型前，我们先需要建立二极管的小信号模型。
+
+\subsection{二极管小信号模型的建立}
+\begin{BoxFormula}[二极管的微变电阻]
+    二极管在小信号模型下，可以建模为一个微变电阻
+    \begin{Equation}&[]
+        \rd=\frac{nV_T}{\ID}=\frac{26\si{mV}}{\ID}
+    \end{Equation}
+    其中静态工作点记为$Q(\ID,\VD)$。
+\end{BoxFormula}
+\begin{Proof}
+    由于二极管的VCR关系是$\iD=f(\vD)$，因此先求微变电导$\gd$会相对容易一些。
+
+    将\fancyref{fml:二极管的特性方程}对$\vD$求导
+    \begin{Equation}&[1]
+        \gd=\dv{\iD}{\vD}=\dv{\vD}\qty[\IS\qty(\e^{\vD/nV_T}-1)]=\frac{\IS}{nV_T}\e^{\vD/nV_T}
+    \end{Equation}
+    由于现在我们考虑的是静态工作点$Q(\ID,\VD)$处的$\gd$
+    \begin{Equation}&[2]
+        \gd=\frac{1}{nV_T}\IS\e^{\VD/nV_T}
+    \end{Equation}  
+    由于通常$\VD\gg nV_t$，因此
+    \begin{Equation}&[3]
+        \IS\e^{\vD/nV_T}\approx\IS(\e^{\vD/nV_T}-1)=\ID
+    \end{Equation}
+    将\xrefpeq{3}的近似代入\xrefpeq{2}
+    \begin{Equation}&[4]
+        \gd=\frac{1}{nV_T}\ID
+    \end{Equation}
+    这样就求得了$\rd$
+    \begin{Equation}&[5]
+        \rd=\frac{1}{\gd}=\frac{nV_T}{\ID}
+    \end{Equation}
+    而\xrefpeq{}中$26\si{mV}$的Magic Number是怎么来的呢，其实是就$n$和$V_T$取了以下值
+    \begin{Equation}&[6]
+        n=1\qquad V_T=\frac{kT}{e}=\frac{k\times(298.15\si{K})}{e}=26\si{mV}
+    \end{Equation}
+    这里$k$和$e$分别是玻尔兹曼常数和元电荷，而$298.15\si{K}$即室温$25\si{\degreeCelsius}$。
+\end{Proof}
+
+\subsection{二极管小信号模型的应用}
+这里我们来考虑一个具体的应用二极管小信号模型的例子。
+
+\begin{BoxExample}[二极管的小信号分析法]
+    如\xref{fig:二极管的小信号分析法}所示，设电阻$R=5\si{k\ohm}$，直流电平$\VDD=5\si{V}$，交流信号$\vvs=0.1\sin\omega t\si{V}$。
+    \begin{Figure}[二极管的小信号分析法]
+        \hspace{-0.85cm}
+        \includegraphics[scale=0.9]{build/Chapter03D_10.fig.pdf}
+    \end{Figure}
+    这里二极管设为硅管，正向导通压降$\VD=0.7\si{V}$。现求输出电压$\vvo$的表达式。
+\end{BoxExample}
+
+\begin{Solution}
+    运用叠加原理，将\xref{fig:二极管的小信号分析法}拆分为直流和交流两部分，如\xref{fig:直流部分}和\xref{fig:交流部分}所示。
+    \begin{Figure}[二极管电路的叠加原理分析]
+        \begin{FigureSub}[直流部分]
+            \hspace{-0.85cm}
+            \includegraphics[scale=0.8]{build/Chapter03D_11.fig.pdf}
+        \end{FigureSub}
+        \hspace{1cm}
+        \begin{FigureSub}[交流部分]
+            \hspace{-0.85cm}
+            \includegraphics[scale=0.8]{build/Chapter03D_12.fig.pdf}
+        \end{FigureSub}
+    \end{Figure}
+    直流部分中，使用二极管的恒压降模型，将二极管替换为一个$\VD=0.7\si{V}$的电压降。在直流部分的任务其实有两项，分别是：求出静态工作点$Q(\VD,\ID)$，求出输出电压的直流分量$\VO$。
+
+    静态工作点中，电压$\VD$已知，电流$\ID$也并不难求
+    \begin{Equation}&[1]
+        \VD=0.7\si{V}\qquad
+        \ID=\frac{\VDD-\VD}{R}=\frac{(5-0.7)\si{V}}{5\si{k\ohm}}=0.86\si{mA}
+    \end{Equation}
+    输出电压的直流分量$\VO$也很容易
+    \begin{Equation}&[2]
+        \VO=\ID R=0.86\si{mA}\times 5\si{k\ohm}=4.3\si{V}
+    \end{Equation}
+    交流部分中，使用二极管的小信号模型，并将直流电压源$\VDD$置零。
+
+    根据\fancyref{fml:二极管的微变电阻}以及\xrefpeq{1}，微变电阻$\rd$为
+    \begin{Equation}&[3]
+        \rd=\frac{nV_T}{\ID}=\frac{26\si{mA}}{0.86\si{mA}}=0.03\si{k\ohm}
+    \end{Equation}
+    输出电压的交流分量$\vvo$就是
+    \begin{Equation}&[4]
+        \vvo=\frac{R}{R+\rd}\vvs=\frac{5\si{k\ohm}}{5\si{k\ohm}+0.03\si{k\ohm}}\times 0.1\sin\omega t\si{V}=0.0994\sin\omega t\si{V}\hspace{-0.5em}
+    \end{Equation}
+    这样，总的输出电压就是
+    \begin{Equation}*
+        \vO=\VO+\vvo=(4.3+0.0994\sin\omega t)\si{V}\qedhere
+    \end{Equation}
+\end{Solution}
+
+这里需要说明一个习惯问题，或许我们已经在\xref{exp:二极管的小信号分析法}中发现了$\vO,\vvo,\VO$这样的上标和下标的大小写记法。粗看可能觉得很混乱，但其实是这样的，因为在应用小信号分析法时，关于电压和电流，我们有三个场景，\textbf{总量}、\textbf{交流分量}、\textbf{直流分量}，我们需要通过一定方式进行区分
+\begin{itemize}
+    \item 使用小写上标（代表变量），大写下标，表示总量，例如此处的$\vO$
+    \item 使用小写上标（代表变量），小写下标，表示交流分量，例如此处的$\vvo$
+    \item 使用大写下标（代表常量），大写下标，表示直流分量，例如此处的$\VO$
+\end{itemize}
+这种记法是很常用，后续其他器件的小信号分析也会这样使用，应当熟悉。

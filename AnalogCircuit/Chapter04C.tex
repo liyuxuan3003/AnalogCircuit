@@ -1,0 +1,75 @@
+\section{MOSFET的主要参数}
+
+\subsection{输出电导}
+\begin{BoxFormula}[MOSFET的输出电导]
+    MOSFET的输出电导，定义为漏极输出电流$\iD$对漏源电压$\vDS$的偏导
+    \begin{Equation}
+        \gds=\pdv{\iD}{\vDS}
+    \end{Equation}
+    在线性区，输出电导满足
+    \begin{Equation}
+        \gds=2\Kn\qty(\vGS-\VTN-\vDS)
+    \end{Equation}
+    在恒流区，输出电导满足
+    \begin{Equation}
+        \gds=0
+    \end{Equation}
+    如果考虑沟道调制，那么恒流区的输出电导应为
+    \begin{Equation}
+        \gds=\lambda\Kn(\vGS-\VTN)^2\approx\lambda\iD
+    \end{Equation}
+\end{BoxFormula}
+\begin{Proof}
+    第一步求解线性区的输出电导
+    \begin{Equation}&[1]
+        \gds=\pdv{\iD}{\vDS}=\pdv{\vDS}
+        \Kn\qty[2(\vGS-\VTN)\vDS-\vDS^2]
+    \end{Equation}
+    完成求导
+    \begin{Equation}&[2]
+        \gds=\Kn[2(\vGS-\VTN)-2\vDS]
+    \end{Equation}
+    稍作整理
+    \begin{Equation}&[3]
+        \gds=2\Kn(\vGS-\VTN-\vDS)
+    \end{Equation}
+    我们可能会疑惑，为什么线性区不需要考虑沟道调制的问题了，其实是因为线性区的$\vDS$往往都比较小，其实即便是\xrefpeq{3}的$2\Kn(\vGS-\VTN-\vDS)$都可以近似为$2\Kn(\vGS-\VTN)$，而沟道调制的效果是在$\iD$的表达式上乘$(1+\lambda\vDS)$，这只会增加可以忽略的$\vDS$的高次项。
+
+    第二步求解恒流区的输出电导，但很明显此时$\iD$与$\vDS$无关
+    \begin{Equation}&[4]
+        \gds=\pdv{\iD}{\vDS}=\pdv{\vDS}\Kn(\vGS-\VTN)^2=0
+    \end{Equation}
+    而如果考虑了沟道调制，则有非零的结果
+    \begin{Equation}&[5]
+        \gds=\dv{\iD}{\vDS}=\pdv{\vDS}\Kn(\vGS-\VTN)^2(1+\lambda\vDS)=\lambda\Kn(\vGS-\VTN)^2
+    \end{Equation}
+    由于$\lambda$往往很小，因此不妨近似认为
+    \begin{Equation}&[6]
+        \iD=\Kn(\vGS-\VTN)^2(1+\lambda\vDS)\approx\Kn(\vGS-\VTN)^2
+    \end{Equation}
+    这样\xrefpeq{5}可以简化为
+    \begin{Equation}*
+        \gds=\lambda\iD\qedhere
+    \end{Equation}
+\end{Proof}
+虽然形式上输出电导的更自然，但实践上更常用的是其倒数，即输出电阻$\rds=1/\gds$。\vspace{-0.25ex}
+
+\subsection{低频互导}\vspace{-0.25ex}
+\begin{BoxFormula}[MOSFET的低频互导]
+    MOSFET的低频互导，定义为漏极输出电流$\iD$对栅源电压$\vGS$的偏导
+    \begin{Equation}
+        \gm=\pdv{\iD}{\vGS}
+    \end{Equation}
+    在恒流区，低频互导满足
+    \begin{Equation}
+        \gm=2\Kn(\vGS-\VTN)
+    \end{Equation}
+\end{BoxFormula}
+
+\begin{Proof}
+    根据低频互导的定义和\fancyref{fml:MOSFET的特性方程}
+    \begin{Equation}*
+        \gm=\pdv{\iD}{\vGS}=\pdv{\vGS}\Kn(\vGS-\VTN)^2=2\Kn(\vGS-\VTN)\qedhere
+    \end{Equation}
+\end{Proof}\nopagebreak
+我们可能会疑惑，为什么低频互导只考虑恒流区？其实是因为在转移特性仅关注恒流区。\goodbreak

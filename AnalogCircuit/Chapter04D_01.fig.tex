@@ -1,0 +1,37 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\path (0,0) coordinate (O)
+    node[nfet,name=n] {};
+
+\draw (n.S) node[left] {s}
+    to[short,*-*] ++(0,-2.5) coordinate (A1)
+    node[ground] {}
+    to[short] ++(-2.5,0) coordinate (A2)
+    to[battery1=$\VGS$] ($(A2)!0.5!(A2|-n.G)$)
+    coordinate (A3)
+    to[vsource=$\vgs$] (A2|-n.G)
+    coordinate (A4)
+    to[short,-*] (n.G) node[above] {g};
+
+\draw (n.B) -- ++(0.5,0) node[right] {B} |- (n.S);
+
+\draw (A1) 
+    to[short] ++(3,0) 
+    coordinate (B1)
+    to[battery1,v_=$\VDS$] ++(0,6) 
+    coordinate (B2)
+    to[short] (B2-|n.D)
+    coordinate (B3)
+    to[short,-*,f=$\iD$] (n.D)
+    node[left] {d};
+
+\path (n.G) ++(-0.5,0) coordinate (GS+) node[below] {$+$};
+\path (GS+|-B1) coordinate (GS-) node[above] {$-$};
+
+\path ($(GS+)!0.5!(GS-)$) node {$\vGS$};
+
+\end{tikzpicture}
+\end{document}

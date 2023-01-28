@@ -1,0 +1,168 @@
+\section{MOSFET的放大电路}
+本节将介绍三类MOSFET的放大电路：共源、共漏、共栅。就分析方法上，它们是一致的
+\begin{itemize}
+    \item 第一步，分析直流通路，保留MOSFET，根据电路情况求出直流偏置$\VDS,\VGS$，并确认两者可以满足$\VDS>\VGS-\VTN$的恒流区工作条件，进而运用MOSFET在恒流区的特性方程$\ID=\Kn(\VGS-\VTN)^2$求出$\ID$，最后以$\gm=2\Kn(\VGS-\VTN)$确定低频互导。
+    \item 第二步，分析交流通路，根据MOSFET的小信号模型，将其用一个漏极d和源极s间的受控电流源$\id=\gm\vgs$替代，将栅极g开路。同时，需要根据电路求出$\vgs$的具体值。
+\end{itemize}\goodbreak
+实际上，三类MOSFET的放大电路都是通过$\id=\gm\vgs$进行放大的，差别仅在于
+\begin{enumerate}
+    \item 放大电路的输入$\vvi$和输出$\vvo$是以何种方式关联到$\vgs$和$\id$上的？
+    \item 放大电路通常只有一个直流电源供电，那么直流偏置$\VDS,\VGS$是如何分压的？
+\end{enumerate}
+而这些电路具体接法的不同，就造成了不同特性（增益、输入电阻、输出电阻）放大电路。
+
+\subsection{共源极放大电路}
+
+\xref{fig:共源极放大电路}所示的，是\uwave{共源极放大电路}（Common Source Amplifier, CS）的原理图，这是最基本的一种MOSFET放大电路的构型，从输入输出上看，这也是最贴合MOSFET的小信号模型的构型。共源极放大电路中，输入为栅源电压，输出为漏源电压，这就直接对应MOSFET小信号模型中$\id=\gm\vgs$，即漏极电流--栅源电压的关系。共源极的名称来自源极充当公共负极。
+\begin{Figure}[共源极放大电路]
+    \includegraphics[scale=0.9]{build/Chapter04E_01.fig.pdf}
+\end{Figure}
+
+尽管如此，\xref{fig:共源极放大电路}与MOSGFET的小信号模型\xref{fig:MOSFET小信号模型的原理图}还是有若干差异的
+\begin{itemize}
+    \item 注意到\xref{fig:共源极放大电路}只有一个直流电压源$\VDD$了，因为实际电路通常只能接一个直流电源，而像\xref{fig:MOSFET小信号模型的原理图}这样分别用$\VGS,\VDS$为栅源和漏源提供直流偏置的作法，是不现实的。实际上这里的两个电阻$R_\text{g1}$和$R_\text{g2}$的意义就是对$\VDD$分压，当然具体情况还要仔细分析。
+    \item 注意到\xref{fig:共源极放大电路}中增加了两个电容$C_\text{b1},C_\text{b2}$，我们可能觉得，电容是动态元件，电容的引入会让分析变的很复杂。但其实问题没有那么严重，在电路基础中我们曾学过，电容的阻抗是$(\j\omega C)^{-1}$，换言之，直流完全不导通，交流部分导通。这里的电容其实就是基于此建立的一个简单模型，\empx{对于直流视为开路，对于交流视为短路}，并不涉及任何的微分。
+    \item 我们将这类电容称为\uwave{耦合电容}（Coupling Capacitor）或\uwave{隔直电容}（DC Blocking Capacitor），这类电容是很有意义的，就输出上的$C_\text{b2}$而言，它隔绝了输出端口上的漏源直流偏置，保证了输出就是所需的小信号。就输入上的$C_\text{b1}$而言，它使得输入信号可以与直流电源供地（输入、输出、电源共地是比较好的电路设计），而不是接在栅源直流偏置的正极。这类信号传输路径上有耦合电容的放大电路称为\uwave{阻容耦合放大电路}（RC Coupled Amplifier），而原先的那种设计则称为\uwave{直接耦合放大电路}（Direct Coupled Amplifier）。
+    \item 注意到\xref{fig:共源极放大电路}中增加了一个电阻$\Rd$，这是因为MOSFET的小信号模型是一个电压控制的电流源，但是我们寻求电压--电压放大器，所以需要在输出端上，通过一个电阻，将电流$\id$转换为电压$\vds$，这就是此处电阻$\Rd$的意义。不过，具体转换公式还有待分析。
+    \item 注意到\xref{fig:共源极放大电路}的输入$\vvi$是带有内阻$\Rsi$的信号源$\vvs$，这就会引出两种不同的增益，通常的增益是$A_v=\vvo/\vvi$，而在这里，还可以基于$\vvs$另行定义\uwave{源电压增益}为$\Avs=\vvo/\vvi$。
+    \item 注意到\xref{fig:共源极放大电路}的输出带有负载$\RL$，负载将会一定程度的影响增益。
+\end{itemize}
+
+以上是一些定性的解读，部分想法也不仅适用于共源极，在共漏极和共栅极中也有类似体现。
+
+\begin{Figure}[共源极放大电路的小信号分析]
+    \hspace{0.25cm}
+    \begin{FigureSub}[直流通路;共源直流]
+        \includegraphics[scale=0.9]{build/Chapter04E_02.fig.pdf}
+    \end{FigureSub}
+    \begin{FigureSub}[交流通路;共源交流]
+        \includegraphics[scale=0.9]{build/Chapter04E_03.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+
+接下来我们做定量的计算
+\begin{BoxProperty}[共源极放大电路]*
+    共源极放大电路中，输入电阻和输出电阻分别为
+    \begin{Equation}
+        \Ri=R_\text{g1}\parallel R_\text{g2}\qquad
+        \Ro=\Rd
+    \end{Equation}
+    共源极放大电路中，开路增益为
+    \begin{Equation}
+        \Avo=-\gm\Rd
+    \end{Equation}
+    此处$\gm$可以通过$\gm=2\Kn(\VGS-\VTN)$求出。
+
+    栅源的直流偏置电压为
+    \begin{Equation}
+        \VGS=\frac{R_\text{g2}}{R_\text{g1}+R_\text{g2}}\VDD
+    \end{Equation}
+    漏源的直流偏置电压为
+    \begin{Equation}
+        \VDS=\VDD-\ID\Rd
+    \end{Equation}
+    此处$\ID$可以通过$\ID=\Kn(\VGS-\VTN)^2$求出，因此$\VDS$是可求的。
+\end{BoxProperty}
+
+\begin{Proof}
+    \paragraph{直流部分}
+    直流部分的电路如\xref{fig:共源直流}所示，此时所有的电容都可以视为开路，而MOSFET应保留。
+    
+    直流分析的任务主要有两个：
+    \begin{enumerate}
+        \item 确定直流偏置$\VGS,\VDS$，以便核验给定电路参数能否保证MOSFET工作在恒流区。
+        \item 确定静态工作点处的低频互导$\gm$，作为交流分析时建立小信号模型的参数。
+    \end{enumerate}
+    栅源的直流偏置电压$\VGS$即是$\VDD$在串联的$R_\text{g1},R_\text{g2}$中，电阻$R_\text{g1}$上的分压
+    \begin{Equation}&[1]
+        \VGS=\frac{R_\text{g2}}{R_\text{g1}+R_\text{g2}}\VDD
+    \end{Equation}
+    漏源的直流偏置电压$\VDS$看起来好像就是$\VDD$，但注意$\Rd$上也有压降，因而
+    \begin{Equation}&[2]
+        \VDS=\VDD-\ID\Rd
+    \end{Equation}
+    直流分析时，依据\fancyref{fml:MOSFET的特性方程}，恒流区的MOSFET存在以下关系
+    \begin{Equation}&[3]
+        \ID=\Kn(\VGS-\VTN)^2
+    \end{Equation}
+    因此\xrefpeq{2}中的$\VDS$通过\xrefpeq{3}和\xrefpeq{1}的依次代入，是可以求出其关于电路参数的表达式的。由此直流偏置$\VGS,\VDS$都可以确定了，在实际问题中就可以通过$\VDS>(\VGS-\VTN)$判断MOSFET是否真的工作在恒流区。这里为了简洁起见，不再写出$\VDS$展开后的表达式。
+    
+    接下来就要求低频互导$\gm$了，根据\fancyref{fml:MOSFET的低频互导}
+    \begin{Equation}&[4]
+        \gm=2\Kn(\VGS-\VTN)
+    \end{Equation}
+    在\xrefpeq{4}中代入\xrefpeq{1}，即得
+    \begin{Equation}&[5]
+        \gm=2\Kn\qty(\frac{R_\text{g2}}{R_\text{g1}+R_\text{g2}}\VDD-\VTN)
+    \end{Equation}
+    至此，我们就完成了直流部分的分析目标。
+
+    \paragraph{交流部分}
+    交流部分的电路图如\xref{fig:共源交流}，此时电容视为短路，而MOSFET应按照其小信号模型被替换为一个电压控制的电流源，并且$\VDD$应置零，值得注意的是，我们可能会疑惑，比方说，为何$R_\text{g1},R_\text{g2}$会在交流分析中变为并联，其实，这就是因为$\VDD$置零，接$\VDD$就等同于接地了。
+
+    根据\fancyref{fml:MOSFET的小信号模型}，并注意到这里$\vgs$恰好就是$\vvi$
+    \begin{Equation}&[6]
+        \id=\gm\vgs=\gm\vvi
+    \end{Equation}
+    假定负载$\RL$开路，此时$\Rd$将电流转换为电压，并注意到这里$\vds$恰好就是$\vvo$
+    \begin{Equation}&[7]
+        \vvo=\vds=-\Rd\id=-\gm\Rd\vvi
+    \end{Equation}
+    这样开路增益就可以求出了
+    \begin{Equation}&[8]
+        \Avo=\frac{\vvo}{\vvi}=-\gm\Rd
+    \end{Equation}
+    输入电阻$\Ri=(R_\text{g1}\parallel R_\text{g2})$和输出电阻$\Ro=\Rd$是直观的，并没有求解上的困难。
+\end{Proof}
+
+我们可能会疑惑，既然开路增益$\Avo=\vvo/\vvi$中，输入部分将信号源和内阻视为一个整体，输出部分的负载总是视为无穷大，为何还要设定输入输出上的这些细节？这一方面是说明开路增益确实和这些细节无关，而另一方面，我们希望借这个机会说明，\empx{在任何放大电路中，输入信号的内阻和输出的负载的影响是可以一般化处理的}。具体而言，首先建立$\vvi$和$\vvs$的关系
+\begin{Equation}&[9]
+    \vvi=\frac{(R_\text{g1}\parallel R_\text{g2})}{(R_\text{g1}\parallel R_\text{g2})+\Rsi}\vvs
+\end{Equation}
+\textbf{较一般的说}，输入电压即输入电阻$\Ri$对信号内阻$\Rsi$，就信号电压$\vvs$的分压
+\begin{Equation}&[10]
+    \vvi=\frac{\Ri}{\Ri+\Rsi}\vvs
+\end{Equation}
+而考虑负载时受控电流源$\id$将被$\RL$分流，实际流入$\Rd$的电流减小为
+\begin{Equation}&[11]
+    \id'=\frac{\RL}{\RL+\Rd}\id=\frac{\RL}{\RL+\Rd}(\gm\vvi)
+\end{Equation}
+这样输出电压就相应要减小为
+\begin{Equation}
+    \vvo'=\frac{\RL}{\RL+\Rd}(-\gm\Rd\vvi)
+\end{Equation}
+\textbf{较一般的说}，输出电压即负载电阻$\RL$对输处电阻$\Ro$，就无负载输出电压$\vvo$的分压
+\begin{Equation}
+    \vvo'=\frac{\RL}{\RL+\Ro}\vvo
+\end{Equation}
+那么，信号内阻和负载电阻到底将如何影响我们的电路。\goodbreak
+
+第一步，当我们由无负载开路增益$\Avo=\vvo/\vvi$转向带负载的增益$A_v=\vvo'/\vvi$时。
+\begin{BoxFormula}[输入部分信号内阻的影响]
+    信号内阻$\Rsi$的影响表现为，当由无负载的开路增益$\Avo$转向带负载的增益$A_v$时
+    \begin{Equation}
+        A_v=\frac{\Ri}{\Ri+\Rsi}\Avo
+    \end{Equation}
+    会引入以上所示的“输入因子”。
+\end{BoxFormula}
+
+第二步，当我们由增益$A_v=\vvo'/\vvi$转向源电压增益$A_v=\vvo'/\vvs$时。
+\begin{BoxFormula}[输出部分负载电阻的影响]
+    负载电阻$\RL$的影响表现为，当由增益$A_v$转向源电压增益$\Avs$时
+    \begin{Equation}
+        \Avs=\frac{\RL}{\Ro+\RL}A_v
+    \end{Equation}
+    会引入以上所示的“输出因子”。
+\end{BoxFormula}
+
+上述两个公式，对一切放大电路都是适用的！因此，我们不必再惧怕信号内阻和负载电阻的纷乱影响了，无论两者有或没有，任何情况下，我们只需要计算开路增益$\Avo$的值即可。若要计算受两者影响的$A_v$或$\Avs$，那么只要按照上述的标准流程，就可以由开路增益$\Avo$得出。
+
+上述两个公式也间接指出了放大电路的设计目标
+\begin{itemize}
+    \item 输入电阻要尽可能大（相较于信号内阻），这样能让尽可能多的信号进入放大电路。
+    \item 输出电阻要尽可能小（相较于负载电阻），这样能让尽可能多的信号离开放大电路。
+\end{itemize}
+
+除此之外，增益也要尽可能大，因此实际的放大电路往往是多种基本放大电路的级联。
+
+\subsection{带源极电阻地方共源极放大电路}

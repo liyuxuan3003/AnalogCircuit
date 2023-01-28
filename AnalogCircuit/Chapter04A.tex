@@ -136,7 +136,7 @@ N沟道增强型MOSFET的结构如\xref{fig:增强型NMOS的结构}所示，它�
 \subsection{增强型NMOS的特性方程}
 尽管场效应管的工作原理听上去很复杂，但是我们仍然有简洁的数学公式表示其特性。
 
-\begin{BoxFormula}[场效应管的特性方程]
+\begin{BoxFormula}[MOSFET的特性方程]
     在N型MOSFET的截断区，特性方程如下
     \begin{Equation}&[1]
         \iD=0\qquad (\vGS<\VTN)
@@ -210,7 +210,7 @@ N沟道增强型MOSFET的结构如\xref{fig:增强型NMOS的结构}所示，它�
     \end{Equation}
 \end{BoxFormula}
 \begin{Proof}
-    这很容易证明，首先根据\fancyref{fml:场效应管的特性方程}中的\xrefpeq[场效应管的特性方程]{3}
+    这很容易证明，首先根据\fancyref{fml:MOSFET的特性方程}中的\xrefpeq[MOSFET的特性方程]{3}
     \begin{Equation}&[1]
         \iD=\Kn(\vGS-\VTN)^2=\Kn\VTN^2\qty(\frac{\vGS}{\VTN}-1)^2
     \end{Equation}
@@ -246,7 +246,7 @@ N沟道耗尽型MOSFET的结构如\xref{fig:耗尽型NMOS的结构}所示，其�
     \includegraphics[scale=0.9]{build/Chapter04A_15.fig.pdf}
 \end{Figure}
 
-耗尽型NMOS的特性完全适用\fancyref{fml:场效应管的特性方程}，只不过$\VTN$取负值罢了。
+耗尽型NMOS的特性完全适用\fancyref{fml:MOSFET的特性方程}，只不过$\VTN$取负值罢了。
 
 但是，对应\fancyref{fml:增强型NMOS的饱和电流}的公式需要做一些改写
 \begin{BoxFormula}[耗尽型NMOS的饱和电流]
@@ -260,7 +260,7 @@ N沟道耗尽型MOSFET的结构如\xref{fig:耗尽型NMOS的结构}所示，其�
     \end{Equation}
 \end{BoxFormula}
 \begin{Proof}
-    这很容易证明，首先根据\fancyref{fml:场效应管的特性方程}中的\xrefpeq[场效应管的特性方程]{3}
+    这很容易证明，首先根据\fancyref{fml:MOSFET的特性方程}中的\xrefpeq[MOSFET的特性方程]{3}
     \begin{Equation}&[1]
         \iD=\Kn(\vGS-\VTN)^2=\Kn\VTN^2\qty(\frac{\vGS}{\VTN}-1)^2
     \end{Equation}

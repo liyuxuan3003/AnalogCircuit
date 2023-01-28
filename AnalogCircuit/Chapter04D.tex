@@ -1,0 +1,60 @@
+\section{MOSFET小信号模型}
+我们可能已经知道，MOSFET可以用于构造放大电路，但在此之前，有两点需要明确
+\begin{itemize}
+    \item MOSFET放大电路利用的是恒流区的转移特性，即$\iD$与$\vGS$间的关系。
+    \item MOSFET放大电路并不能处理大信号，它是小信号放大电路。
+\end{itemize}
+因此，我们迫切的需要建立MOSFET恒流区转移特性的小信号模型，这就是本节的任务。
+
+\begin{Figure}[MOSFET小信号模型的原理图]
+    \includegraphics[scale=0.9]{build/Chapter04D_01.fig.pdf}
+\end{Figure}
+\xref{fig:MOSFET小信号模型的原理图}是原理图，现在就要从它推出相应的小信号模型。
+
+\begin{BoxFormula}[MOSFET的小信号模型]
+    MOSFET恒流区转移特性的小信号模型为
+    \begin{Equation}
+        \id=\gm\vgs\qquad \gm=2\Kn(\VGS-\VTN)
+    \end{Equation}
+    其中静态工作点记为$Q(\VDS,\VGS,\ID)$。
+\end{BoxFormula}
+
+\begin{Proof}
+    根据\fancyref{fml:MOSFET的特性方程}
+    \begin{Equation}&[1]
+        \iD=\Kn(\vGS-\VTN)^2
+    \end{Equation}
+    这里$\vGS=\VGS+\vgs$，因此有
+    \begin{Equation}&[2]
+        \iD=\Kn[(\VGS-\VTN)+\vgs]^2
+    \end{Equation}
+    将平方展开
+    \begin{Equation}&[3]
+        \iD=\Kn(\VGS-\VTN)^2+2\Kn(\VGS-\VTN)\vgs+\Kn\vgs^2
+    \end{Equation}
+    静态工作点为$Q(\VDS,\VGS,\ID)$，第一项即$\ID$，第二项的系数即静态工作点处的互导$\gm$
+    \begin{Equation}&[4]
+        \iD=\ID+\gm\vgs+\Kn\vgs^2
+    \end{Equation}
+    由于$\vgs$作为小信号，其平方项完全可以忽略
+    \begin{Equation}&[5]
+        \iD=\ID+\gm\vgs
+    \end{Equation}
+    而另外一方面，作为总量的$\iD$总是可以表示为直流和交流的和
+    \begin{Equation}&[6]
+        \iD=\ID+\id
+    \end{Equation}
+    联合\xrefpeq{5}和\xrefpeq{6}
+    \begin{Equation}
+        \id=\gm\vgs
+    \end{Equation}
+    这样，我们就建立了小信号$\vgs$与小信号$\id$间的直接关系。
+\end{Proof}
+
+基于\fancyref{fml:MOSFET的小信号模型}，我们可以绘制出小信号模型的电路图
+\begin{Figure}[MOSFET的小信号模型]
+    \includegraphics[scale=0.9]{build/Chapter04D_02.fig.pdf}
+\end{Figure}
+
+这也就是说，就恒流区的转移特性的小信号模型而言，MOSFET可以等效为一个位于漏源之间，由栅源电压$\vgs$控制的受控电流源$\id=\gm\vgs$~，这就是MOSFET在交流通路下的本质。
+

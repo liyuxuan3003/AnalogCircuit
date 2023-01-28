@@ -1,0 +1,20 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw (0,0) 
+    coordinate (d) node[above] {d}
+    to[short,f_=$\id$,o-] ++(-3,0) coordinate (A1)
+    to[cisource,l=$\gm\vgs$,o-*] ++(0,-4) coordinate (A2)
+    node[below] {s}
+    to[short,-o] (d|-A2) coordinate (A3);
+
+\draw (A2) to[short,-o] ++(-3,0) coordinate (B1) node[above] {$-$};
+
+\draw (A1) ++(-1,0) coordinate (B2) to[short,o-o] (B2-|B1) node[above] {g} coordinate (g) node[below] {$+$};
+
+\path ($(g)!0.5!(B1)$) node {$\vgs$};
+
+\end{tikzpicture}
+\end{document}
