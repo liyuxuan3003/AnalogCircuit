@@ -1,0 +1,149 @@
+\section{BJT的工作特性}
+
+\subsection{BJT的电流控制关系}
+我们同样可以预期的是
+\begin{Equation}
+    \iBN\gg\iCN
+\end{Equation}
+即由发射区进入基区的电子中，只有很少与基区的空穴中和，绝大多数都通过集电结进入了集电区。那$\iCN$和$\iBN$之间到底是什么关系呢？半导体物理的分析指出，两者是成比例的。
+\begin{BoxDefinition}[集极--基极电流放大系数]
+    定义$\iCN$和$\iBN$的比值为
+    \begin{Equation}
+        \beta=\frac{\iCN}{\iBN}
+    \end{Equation}
+\end{BoxDefinition}
+这样，纳入$\iCBO$的影响，我们就可以建立集极电流和基极电流的直接关系了。
+\begin{BoxFormula}[BJT的转移特性方程]
+    BJT的转移特性描述了集极电流$\iC$和基极电流$\iB$间的关系
+    \begin{Equation}
+        \iC=\beta\iB+(1+\beta)\iCBO
+    \end{Equation}
+    若不计$\iCBO$的影响
+    \begin{Equation}
+        \iC=\beta\iB
+    \end{Equation}
+\end{BoxFormula}
+
+\begin{Proof}
+    在\fancyref{def:集极--基极电流放大系数}中代入\fancyref{fml:BJT的内外电流关系}
+    \begin{Equation}
+        \beta=\frac{\iCN}{\iBN}=\frac{\iC-\iCBO}{\iB+\iCBO}
+    \end{Equation}
+    稍作整理
+    \begin{Equation}
+        \iC-\iCBO=\beta(\iB+\iCBO)
+    \end{Equation}
+    移项即得
+    \begin{Equation}*
+        \iC=\beta\iB+(1+\beta)\iCBO\qedhere
+    \end{Equation}
+\end{Proof}
+
+由于$\iCBO$是本征激发的少子产生的微弱反向漂移电流，因此通常是可以忽略，因而$\iC=\beta\iB$的放大关系是可以近似成立的，换言之，\empx{BJT在大信号下，集极电流和基极电流间存在线性放大关系}，而且，实际上这种放大的比例还是非常显著的，我们知道$\beta=\iCN/\iBN$，我们先前也提到了$\iCN\gg\iBN$，因此$\beta$值很大，通常来说，能达到$10^2$至$10^3$的数量级。此处所列写的转移特性是BJT最重要的特性（尽管很简单），也是BJT能构成放大电路的根本立足点。
+
+除此之外，我们也很关心的是$\iC$--$\iE$和$\iB$--$\iE$的两组关系，它们在之后很有用。
+
+\subsection{集极--射极电流关系}
+
+\begin{BoxFormula}[集极--射极电流关系]
+    BJT的集极--射极电流关系为
+    \begin{Equation}
+        \iC=\frac{\beta}{1+\beta}\iE+\iCBO
+    \end{Equation}
+\end{BoxFormula}
+\begin{Proof}
+    根据\fancyref{fml:BJT的转移特性方程}
+    \begin{Equation}&[1]
+        \iC=\beta\iB+(1+\beta)\iCBO
+    \end{Equation}
+    在\xrefpeq{1}将$\iB$用\fancyref{fml:BJT的外部电流关系}代入
+    \begin{Equation}&[2]
+        \iC=\beta(\iE-\iC)+(1+\beta)\iCBO
+    \end{Equation}
+    将$\iC$整理至同一侧
+    \begin{Equation}
+        (1+\beta)\iC=\beta\iE+(1+\beta)\iCBO
+    \end{Equation}
+    即
+    \begin{Equation}*
+        \iC=\frac{\beta}{1+\beta}\iE+\iCBO\qedhere
+    \end{Equation}
+\end{Proof}
+这里其实还可以引入另外一个电流系数比。
+\begin{BoxDefinition}[集极--射极电流放大系数]
+    定义$\iCN$和$\iEN$的比值为
+    \begin{Equation}
+        \alpha=\frac{\iCN}{\iEN}
+    \end{Equation}
+\end{BoxDefinition}
+我们知道，实际上发射极的电流最终绝大多数都流入了射极，因此$\alpha$应当是略小于$1$的值，通常而言在$0.98$以上。对于BJT而言，电流系数比$\alpha,\beta$并非是独立的，两者是相互关联的。
+\begin{BoxFormula}[电流系数比间的关系]
+    电流系数比$\alpha$和$\beta$间满足以下代数关系
+    \begin{Equation}
+        \alpha=\frac{\beta}{1+\beta}\qquad
+        \beta=\frac{\alpha}{1-\alpha}
+    \end{Equation}
+\end{BoxFormula}
+\begin{Proof}
+    在\fancyref{def:集极--射极电流放大系数}中代入\fancyref{fml:BJT的内外电流关系}
+    \begin{Equation}&[1]
+        \alpha=\frac{\iCN}{\iEN}=\frac{\iC-\iCBO}{\iE}
+    \end{Equation}
+    稍作整理
+    \begin{Equation}&[2]
+        \alpha\iE=\iC-\iCBO
+    \end{Equation}
+    移项即得
+    \begin{Equation}&[3]
+        \iC=\alpha\iE+\iCBO
+    \end{Equation}
+    而根据\fancyref{fml:集极--射极电流关系}
+    \begin{Equation}&[4]
+        \iC=\frac{\beta}{1+\beta}\iE+\iCBO
+    \end{Equation}
+    对比\xrefpeq{3}和\xrefpeq{4}
+    \begin{Equation}
+        \alpha=\frac{\beta}{1+\beta}
+    \end{Equation}
+    这是正向的关系，而反向的关系也很容易求
+    \begin{Equation}
+        \alpha+\alpha\beta=\beta
+    \end{Equation}
+    或
+    \begin{Equation}
+        \alpha=\beta(1-\alpha)
+    \end{Equation}
+    即
+    \begin{Equation}
+        \beta=\frac{\alpha}{1-\alpha}
+    \end{Equation}
+    这样反向的关系也求得了。
+\end{Proof}
+
+这里需要指出的是，电流系数比$\alpha,\beta$均只有BJT本身确定，与外部条件无关。
+
+\subsection{基极--射极电流关系}
+
+\begin{BoxFormula}[集极--射极电流关系]
+    BJT的基极--射极电流关系为
+    \begin{Equation}
+        \iB=\frac{1}{1+\beta}\iE-\iCBO
+    \end{Equation}
+\end{BoxFormula}
+\begin{Proof}
+    根据\fancyref{fml:集极--射极电流关系}
+    \begin{Equation}&[1]
+        \iC=\frac{\beta}{1+\beta}\iE+\iCBO
+    \end{Equation}
+    在\xrefpeq{1}的$\iC$中代入\fancyref{fml:BJT的外部电流关系}
+    \begin{Equation}&[2]
+        \iE-\iB=\frac{\beta}{1+\beta}\iE+\iCBO
+    \end{Equation}
+    将$\iB$移至式的一端，将$\iE$移至式的另一端
+    \begin{Equation}&[3]
+        \iB=\qty(1-\frac{\beta}{1+\beta})\iE-\iCBO=\frac{1}{1+\beta}\iE-\iCBO
+    \end{Equation}
+    这样就得到了我们希望求的。
+\end{Proof}
+
+\subsection{BJT的输入输出特性}

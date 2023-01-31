@@ -1,0 +1,47 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\clip (-1,-0.75) rectangle (10.5,5.85);
+
+\draw (0,0) 
+    coordinate (A1)
+    to[short] ++(0,2.5)
+    to[R=$\Rsi$] ++(0,2.5)
+    to[short] ++(1.5,0)
+    coordinate (A4)
+    node[above] {s}
+    to[cisource,l=$\gm\vgs$,i<=$\id$,invert,*-*] ++(5,0)
+    coordinate (A5)
+    node[above] {d}
+    to[short,i<=$i_1$] ++(1.5,0)
+    coordinate (A6)
+    to[short,i<=$\iit$] ++(1.5,0)
+    coordinate (A7)
+    to[vsource=$\vvt$,invert] (A7|-A1)
+    coordinate (A8)
+    to[short] (A1);
+
+\draw (A6) to[R,l_=$\Rd$,i=$i_2$] (A6|-A1);
+
+\draw (A4) 
+    to[short] ++(0,-1.5) coordinate (B1)
+    to[R=$\rds$,i<=$i_1-\id$] (B1-|A5)
+    to[short] (A5);
+
+\draw (A4|-A1) node[ground] {};
+\draw (A4|-A1) to[short,*-o] ++(0,1) node[above] {g}; 
+
+\draw[->]
+    ($(A6|-A8)+(-0.25,-0.4)$) 
+    node[left] {$\Ro'$}
+    -- ++(0,0.75) -- ++(-0.25,0);
+
+\draw[->]
+    ($(A8)+(-0.25,-0.4)$) 
+    node[left] {$\Ro$}
+    -- ++(0,0.75) -- ++(-0.25,0);
+
+\end{tikzpicture}
+\end{document}

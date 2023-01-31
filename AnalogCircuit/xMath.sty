@@ -98,7 +98,8 @@
 \newcommand{\hodge}{{\star}}
 
 %空集
-\renewcommand{\empty}{\varnothing}
+\let\EMPTY=\empty %备份\empty命令
+\let\empty=\varnothing
 
 %尖括号
 \def\<#1>{\langle#1\rangle}

@@ -1,0 +1,36 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\clip (-1,-0.75) rectangle (10.5,5.85);
+
+\draw (0,0) 
+    coordinate (A1)
+    to[vsource,l_=$\vvt$] ++(0,5)
+    to[short,i=$\iit$] ++(1.5,0)
+    coordinate (A4)
+    node[above] {s}
+    to[cisource,l=$\gm\vgs$,invert,i<={$\id$},*-*] ++(5,0)
+    coordinate (A5)
+    node[above] {d}
+    to[short] ++(1.5,0)
+    coordinate (A6)
+    to[short] ++(1.5,0)
+    coordinate (A7)
+    to[R,l_=$\RL$] (A7|-A1)
+    coordinate (A8)
+    to[short] (A1);
+
+\draw (A6) to[R,l_=$\Rd$] (A6|-A1);
+
+\draw (A4) 
+    to[short,i=$\iit+\id$] ++(0,-1.5) coordinate (B1)
+    to[R=$\rds$] (B1-|A5)
+    to[short] (A5);
+
+\draw (A4|-A1) node[ground] {};
+\draw (A4|-A1) to[short,*-o] ++(0,1) node[above] {g}; 
+
+\end{tikzpicture}
+\end{document}

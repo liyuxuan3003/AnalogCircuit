@@ -1,0 +1,56 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw (0,0) 
+    coordinate (A1)
+    node[left=0.35cm,red] {$-$}
+    to[vsource,l_=$\vvs$] ++(0,2.5)
+    coordinate (A2)
+    node[left=0.35cm,red] {$\vvi$}
+    to[R,l_=$\Rsi$] ++(0,2.5)
+    coordinate (A3)
+    node[left=0.35cm,red] {$+$}
+    to[short] ++(1.5,0)
+    coordinate (A4)
+    to[short] ++(1.5,0)
+    coordinate (A5)
+    to[R=$R_\text{g2}$] (A5|-A1)
+    coordinate (A6)
+    to[short] (A1);
+
+\draw (A4)
+    to[R=$R_\text{g1}$] (A4|-A1);
+
+\draw (A5)
+    to[short,*-o] ++(1,0) node[above] {g};
+
+\draw (A6)
+    to[short] ++(2,0)
+    coordinate (B1)
+    node[ground] {}
+    node[above left] {d}
+    to[short] ++(1.5,0)
+    coordinate (B1')
+    to[short] ++(1.5,0)
+    coordinate (B2)
+    to[short] ++(1.5,0)
+    coordinate (B3)
+    node[right=0.35cm,red] {$-$}
+    to[R=$\RL$] (B3|-A4)
+    coordinate (B4)
+    node[right=0.35cm,red] {$+$}
+    to[short] (B1|-A4)
+    coordinate (B5)
+    node[above] {s}
+    to[cisource,i<=$\gm\vgs$,invert,*-*] (B1);
+
+\path ($(B3)!0.5!(B4)$) node[right=0.35cm,red] {$\vvo$}; 
+
+\draw (B1') to[R=$\rds$] (B1'|-B4);
+
+\draw (B2) to[R=$\Rs$] (B2|-B4);
+
+\end{tikzpicture}
+\end{document}

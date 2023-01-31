@@ -1,0 +1,11 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+    \path (0,0) node[npn,name=bjt] {};
+
+    \draw (bjt.B) to[short] ++(-1,0) node[left] {b};
+    \draw (bjt.C) to[short] ++(0,1) node[above] {c};
+    \draw (bjt.E) to[short] ++(0,-1) node[below] {e};
+\end{tikzpicture}
+\end{document}

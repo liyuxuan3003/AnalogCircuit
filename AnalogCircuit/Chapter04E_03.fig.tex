@@ -32,6 +32,8 @@
     node[ground] {}
     node[above left] {s}
     to[short] ++(1.5,0)
+    coordinate (B1')
+    to[short] ++(1.5,0)
     coordinate (B2)
     to[short] ++(1.5,0)
     coordinate (B3)
@@ -45,6 +47,8 @@
     to[cisource=$\gm\vgs$,*-*] (B1);
 
 \path ($(B3)!0.5!(B4)$) node[right=0.35cm,red] {$\vvo$}; 
+
+\draw (B1') to[R=$\rds$] (B1'|-B4);
 
 \draw (B2) to[R=$\Rd$] (B2|-B4);
 

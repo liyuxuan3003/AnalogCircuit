@@ -1,0 +1,82 @@
+\documentclass{xStandalone}
+
+\usepackage{pgfplots}
+
+\begin{document}
+\begin{tikzpicture}
+    
+\tikzset{axi/.style={very thin}}
+\tikzset{gid/.style={gray,dotted,very thin}}
+\tikzset{plt/.style={thick}}
+
+\path (0,0) coordinate (O);
+\path (9,5) coordinate (A);
+
+\def\ost{0.2}
+\def\tic{0.12}
+\def\tis{0.05}
+
+\draw[axi] ($(O)+(-\ost,-\ost)$) rectangle ($(A)+(\ost,\ost)$);
+
+\path ($(O-|A)+(\ost,-\ost)$) node[right,font=\small] {$\vCE/(\si{V})$};
+\path ($(O|-A)+(-\ost,\ost)$) node[above,font=\small] {$\iC/(\si{mA})$};
+
+\foreach \x in {0,1,...,12}
+{
+    \path ($(O)+(0,-\ost)$) ++(\x*3/4,0) coordinate (T1);
+    \path ($(O|-A)+(0,-\ost)$) ++(\x*3/4,0) coordinate (T2);
+    \draw[gid] (T1)--(T2);
+    \draw[axi] (T1) node[below,font=\tiny] {$\fpeval{\x*0.1}$} -- ++(0,\tic);
+    \ifthenelse{\equal{\x}{0}}{}
+    {
+        \foreach \t in{0.1,0.2,...,0.9}
+        {
+            \draw[axi] (T1) ++(-\t*3/4,0) -- ++(0,\tis);
+        }
+    }
+}
+
+\foreach \y in {0,1,...,5}
+{
+    \path ($(O)+(-\ost,0)$) ++(0,\y) coordinate (T1);
+    \path ($(O-|A)+(\ost,0)$) ++(0,\y) coordinate (T2);
+    \draw[gid] (T1)--(T2);
+    \draw[axi] (T1) node[left,font=\tiny] {$\fpeval{\y/5}$} -- ++(\tic,0);
+    \ifthenelse{\equal{\y}{0}}{}
+    {
+        \foreach \t in{0.1,0.2,...,0.9}
+        {
+            \draw[axi] (T1) ++(0,-\t) -- ++(\tis,0);
+        }
+    }
+}
+
+\path (7.5,0) coordinate (l);
+
+\begin{axis}[samples=500,domain=0:1,restrict y to domain=0:1,anchor=origin,x=7.5cm,y=5cm,tick style={draw=none},axis line style={draw=none},xtick=\EMPTY,ytick=\EMPTY]
+    \addplot[plt,blue!50!white]plot (\x,{0.85*(1e-5*(e^(\x/0.026)-1)*(1+\x/15))});
+    \foreach \vx in {0.000,0.250,0.275,0.300}
+    {
+        \addplot[plt]plot (\x,{0.85*(1e-5*(e^(\vx/0.026)-1)*(1+\x/15)-1e-5*(e^(-(\x-\vx)/0.026)-1))});
+    }
+\end{axis}
+
+
+\foreach \vx/\p in {0.000/0,0.250/0.68,0.275/1.75,0.300/4.65}
+{
+    \path (6,\p) node[above] {\small $\vBE=\vx\si{V}$};
+}
+
+
+\draw[plt] (O) -- (O-|l);
+
+\path (1,4.8) node {\small 饱和区};
+\path (4,4.8) node {\small 放大区};
+
+\path (2.2,3) node[blue!50!white,right] {\footnotesize 临界点轨迹};
+
+\draw[->,ultra thin] (8.5,0.5) node[above] {\small 截止区} 
+    --(8.5,0) -- (7.75,0);
+
+\end{tikzpicture}
+\end{document}

@@ -13,10 +13,10 @@
 
 \subsection{共源极放大电路}
 
-\xref{fig:共源极放大电路}所示的，是\uwave{共源极放大电路}（Common Source Amplifier, CS）的原理图，这是最基本的一种MOSFET放大电路的构型，从输入输出上看，这也是最贴合MOSFET的小信号模型的构型。共源极放大电路中，输入为栅源电压，输出为漏源电压，这就直接对应MOSFET小信号模型中$\id=\gm\vgs$，即漏极电流--栅源电压的关系。共源极的名称来自源极充当公共负极。
+\xref{fig:共源极放大电路}所示的，是\uwave{共源极放大电路}（Common Source Amplifier, CS）的原理图，这是最为基本的一种MOSFET放大电路的构型，从输入输出上看，这也是最贴合MOSFET的小信号模型的构型。共源极放大电路中，输入为栅源电压，输出为漏源电压，这就直接对应MOSFET小信号模型中$\id=\gm\vgs$，即漏极电流--栅源电压的关系。共源的名称来自源极充当公共负极。\vspace{1ex}
 \begin{Figure}[共源极放大电路]
     \includegraphics[scale=0.9]{build/Chapter04E_01.fig.pdf}
-\end{Figure}
+\end{Figure}\goodbreak
 
 尽管如此，\xref{fig:共源极放大电路}与MOSGFET的小信号模型\xref{fig:MOSFET小信号模型的原理图}还是有若干差异的
 \begin{itemize}
@@ -28,31 +28,17 @@
     \item 注意到\xref{fig:共源极放大电路}的输出带有负载$\RL$，负载将会一定程度的影响增益。
 \end{itemize}
 
-以上是一些定性的解读，部分想法也不仅适用于共源极，在共漏极和共栅极中也有类似体现。
-
-\begin{Figure}[共源极放大电路的小信号分析]
-    \hspace{0.25cm}
-    \begin{FigureSub}[直流通路;共源直流]
-        \includegraphics[scale=0.9]{build/Chapter04E_02.fig.pdf}
-    \end{FigureSub}
-    \begin{FigureSub}[交流通路;共源交流]
-        \includegraphics[scale=0.9]{build/Chapter04E_03.fig.pdf}
-    \end{FigureSub}
-\end{Figure}
-
-接下来我们做定量的计算
+以上是一些定性的解读，接下来我们做定量的计算。
 \begin{BoxProperty}[共源极放大电路]*
     共源极放大电路中，输入电阻和输出电阻分别为
     \begin{Equation}
         \Ri=R_\text{g1}\parallel R_\text{g2}\qquad
-        \Ro=\Rd
+        \Ro=\Rd\parallel\rds
     \end{Equation}
     共源极放大电路中，开路增益为
     \begin{Equation}
-        \Avo=-\gm\Rd
+        \Avo=-\gm(\Rd\parallel\rds)
     \end{Equation}
-    此处$\gm$可以通过$\gm=2\Kn(\VGS-\VTN)$求出。
-
     栅源的直流偏置电压为
     \begin{Equation}
         \VGS=\frac{R_\text{g2}}{R_\text{g1}+R_\text{g2}}\VDD
@@ -61,17 +47,27 @@
     \begin{Equation}
         \VDS=\VDD-\ID\Rd
     \end{Equation}
-    此处$\ID$可以通过$\ID=\Kn(\VGS-\VTN)^2$求出，因此$\VDS$是可求的。
+    此处$\ID$可以通过$\ID=\Kn(\VGS-\VTN)^2$求出。
 \end{BoxProperty}
 
 \begin{Proof}
     \paragraph{直流部分}
     直流部分的电路如\xref{fig:共源直流}所示，此时所有的电容都可以视为开路，而MOSFET应保留。
+
+    \begin{Figure}[共源极放大电路的小信号分析]
+        \hspace{0.5cm}
+        \begin{FigureSub}[直流通路;共源直流]
+            \includegraphics[scale=0.9]{build/Chapter04E_02.fig.pdf}
+        \end{FigureSub}
+        \begin{FigureSub}[交流通路;共源交流]
+            \includegraphics[scale=0.9]{build/Chapter04E_03.fig.pdf}
+        \end{FigureSub}
+    \end{Figure}
     
     直流分析的任务主要有两个：
     \begin{enumerate}
         \item 确定直流偏置$\VGS,\VDS$，以便核验给定电路参数能否保证MOSFET工作在恒流区。
-        \item 确定静态工作点处的低频互导$\gm$，作为交流分析时建立小信号模型的参数。
+        \item 确定静态工作点处的低频互导$\gm$和输出电阻$\rds$，作为建立小信号模型的参数。
     \end{enumerate}
     栅源的直流偏置电压$\VGS$即是$\VDD$在串联的$R_\text{g1},R_\text{g2}$中，电阻$R_\text{g1}$上的分压
     \begin{Equation}&[1]
@@ -81,21 +77,21 @@
     \begin{Equation}&[2]
         \VDS=\VDD-\ID\Rd
     \end{Equation}
-    直流分析时，依据\fancyref{fml:MOSFET的特性方程}，恒流区的MOSFET存在以下关系
+    直流分析时，依据\fancyref{fml:MOSFET的特性方程}，恒流区的MOSFET存在以下关系\footnote{计算静态工作点时，总是忽略沟道调制效应，沟道调制通常仅在计算输入输出电阻和增益时考虑。}
     \begin{Equation}&[3]
         \ID=\Kn(\VGS-\VTN)^2
     \end{Equation}
     因此\xrefpeq{2}中的$\VDS$通过\xrefpeq{3}和\xrefpeq{1}的依次代入，是可以求出其关于电路参数的表达式的。由此直流偏置$\VGS,\VDS$都可以确定了，在实际问题中就可以通过$\VDS>(\VGS-\VTN)$判断MOSFET是否真的工作在恒流区。这里为了简洁起见，不再写出$\VDS$展开后的表达式。
     
-    接下来就要求低频互导$\gm$了，根据\fancyref{fml:MOSFET的低频互导}
+    下面求解低频互导$\gm$，根据\fancyref{fml:MOSFET的低频互导}
     \begin{Equation}&[4]
         \gm=2\Kn(\VGS-\VTN)
     \end{Equation}
-    在\xrefpeq{4}中代入\xrefpeq{1}，即得
-    \begin{Equation}&[5]
-        \gm=2\Kn\qty(\frac{R_\text{g2}}{R_\text{g1}+R_\text{g2}}\VDD-\VTN)
+    下面求解输出电阻$\rds$，根据\fancyref{fml:MOSFET的输出电阻}
+    \begin{Equation}
+        \rds=\frac{1}{\lambda\ID}
     \end{Equation}
-    至此，我们就完成了直流部分的分析目标。
+    由于静态工作点$Q(\VDS,\VGS,\ID)$已经确定，这里$\gm$和$\rds$都可以视为已知量了。由于这两者的计算公式是固定的，与具体电路无关的。在后续我们进行放大电路的一般性分析时，其实也就不必再列出两者的公式了（实际上$\ID$的公式也不必列了，只有$\VGS,\VDS$是与具体电路有关的），而是可以将$\gm,\rds,\ID$都视为已知参量，在直流部分，只需要求出$\VGS,\VDS$即可。
 
     \paragraph{交流部分}
     交流部分的电路图如\xref{fig:共源交流}，此时电容视为短路，而MOSFET应按照其小信号模型被替换为一个电压控制的电流源，并且$\VDD$应置零，值得注意的是，我们可能会疑惑，比方说，为何$R_\text{g1},R_\text{g2}$会在交流分析中变为并联，其实，这就是因为$\VDD$置零，接$\VDD$就等同于接地了。
@@ -104,15 +100,17 @@
     \begin{Equation}&[6]
         \id=\gm\vgs=\gm\vvi
     \end{Equation}
-    假定负载$\RL$开路，此时$\Rd$将电流转换为电压，并注意到这里$\vds$恰好就是$\vvo$
+    假定负载$\RL$开路，此时$(\Rd\parallel\rds)$将电流转换为电压，并注意到这里$\vds$恰好就是$\vvo$
     \begin{Equation}&[7]
-        \vvo=\vds=-\Rd\id=-\gm\Rd\vvi
+        \vvo=\vds=-(\Rd\parallel\rds)\id=-\gm(\Rd\parallel\rds)\vvi
     \end{Equation}
+    假如我们并不考虑沟道调制，这里就完全由$\Rd$承担将电流转换为电压的工作了。
+
     这样开路增益就可以求出了
     \begin{Equation}&[8]
-        \Avo=\frac{\vvo}{\vvi}=-\gm\Rd
+        \Avo=\frac{\vvo}{\vvi}=-\gm(\Rd\parallel\rds)
     \end{Equation}
-    输入电阻$\Ri=(R_\text{g1}\parallel R_\text{g2})$和输出电阻$\Ro=\Rd$是直观的，并没有求解上的困难。
+    输入电阻$\Ri=(R_\text{g1}\parallel R_\text{g2})$和输出电阻$\Ro=(\Rd\parallel\rds)$是直观的，并没有求解上的困难。
 \end{Proof}
 
 我们可能会疑惑，既然开路增益$\Avo=\vvo/\vvi$中，输入部分将信号源和内阻视为一个整体，输出部分的负载总是视为无穷大，为何还要设定输入输出上的这些细节？这一方面是说明开路增益确实和这些细节无关，而另一方面，我们希望借这个机会说明，\empx{在任何放大电路中，输入信号的内阻和输出的负载的影响是可以一般化处理的}。具体而言，首先建立$\vvi$和$\vvs$的关系
@@ -123,19 +121,19 @@
 \begin{Equation}&[10]
     \vvi=\frac{\Ri}{\Ri+\Rsi}\vvs
 \end{Equation}
-而考虑负载时受控电流源$\id$将被$\RL$分流，实际流入$\Rd$的电流减小为
+而考虑负载时受控电流源$\id$将被$\RL$分流，实际流入$(\Rd\parallel\rds)$的电流减小为
 \begin{Equation}&[11]
-    \id'=\frac{\RL}{\RL+\Rd}\id=\frac{\RL}{\RL+\Rd}(\gm\vvi)
+    \id'=\frac{\RL}{(\Rd\parallel\rds)+\RL}\id=\frac{\RL}{(\Rd\parallel\rds)+\Rd}(\gm\vvi)
 \end{Equation}
 这样输出电压就相应要减小为
 \begin{Equation}
-    \vvo'=\frac{\RL}{\RL+\Rd}(-\gm\Rd\vvi)
+    \vvo'=\frac{\RL}{(\Rd\parallel\rds)+\RL}(-\gm\Rd\vvi)
 \end{Equation}
 \textbf{较一般的说}，输出电压即负载电阻$\RL$对输处电阻$\Ro$，就无负载输出电压$\vvo$的分压
 \begin{Equation}
-    \vvo'=\frac{\RL}{\RL+\Ro}\vvo
+    \vvo'=\frac{\RL}{\Ro+\RL}\vvo
 \end{Equation}
-那么，信号内阻和负载电阻到底将如何影响我们的电路。\goodbreak
+那么，信号内阻和负载电阻到底将如何影响我们的电路？
 
 第一步，当我们由无负载开路增益$\Avo=\vvo/\vvi$转向带负载的增益$A_v=\vvo'/\vvi$时。
 \begin{BoxFormula}[输入部分信号内阻的影响]
@@ -165,4 +163,385 @@
 
 除此之外，增益也要尽可能大，因此实际的放大电路往往是多种基本放大电路的级联。
 
-\subsection{带源极电阻地方共源极放大电路}
+\subsection{带源极电阻的共源极放大电路}
+共源极放大电路\xref{fig:共源极放大电路}中，源极是直接接地的。而所谓“带源极电阻”就是指，源极和地之间额外引入了一个源极电阻$\Rs$，换言之，此时源极不再是地电位，即$\VS\neq 0$，如\xref{fig:带源极电阻的共源极放大电路}所示。
+
+我们会说，为什么要引入源极电阻$\Rs$呢？很明显这会导致电路变得复杂。
+
+显然这是有补偿优势的，\empx{源极电阻可以起到稳定静态工作点的效果}。我们知道，漏极电流是满足$\ID=\Kn(\VGS-\VTN)^2$，而其中$\Kn=kT/e$是关于热力学温度的，而实际使用中，如果环境温度发生波动，那么相应的$\ID$也就会随之波动，造成电路运行的不稳定。而引入源极电阻后，假如$\ID$增大（源极和漏极上的电流均为$\ID$，两者是导通的），由于源极和地之间现在存在源极电阻$\Rsi$，使得源极电压$\VS$就随之增大了。时，栅极电压$\VG$是不变的，因而，栅源电压$\VGS=\VG-\VS$就会减小，这就反过来导致$\ID=\Kn(\VGS-\VTN)^2$减小了，从而维持源极电流$\ID$基本不变。这种利用$\ID$的变化，通过电阻$\Rs$取样反过来控制$\ID$保持不变的自动调节方式，称为\uwave{反馈控制}（Feedback Control）。很明显源极电阻$\Rs$越大，稳定效果越好。
+
+\begin{Figure}[带源极电阻的共源极放大电路]
+    \includegraphics[scale=0.9]{build/Chapter04E_04.fig.pdf}
+\end{Figure}
+
+由此可见，引入源极电阻是非常必要的，但问题是，这不可避免的将对放大电路的工作特性造成某些影响，例如，或许增益会发生一些变化，那么这种影响有多大？这就是本小节要分析的。
+
+\begin{BoxProperty}[带源极电阻的共源极放大电路]*
+    带源极电阻的共源极放大电路中，输入电阻和输出电阻分别为
+    \begin{Equation}
+        \Ri=R_\text{g1}\parallel R_\text{g2}
+        \qquad
+        \Ro=\Rd\parallel\qty[(1+\gm\Rs)\rds+\Rs]
+    \end{Equation}
+    带源极电阻的共源极放大电路中，开路增益为
+    \begin{Equation}
+        \Avo=-\frac{\gm\Rd}{1+\gm\Rs}\cdot\frac{\rds}{\Rd+\Rs+\rds}
+    \end{Equation}
+    栅源的直流偏置电压为
+    \begin{Equation}
+        \VGS=\frac{R_\text{g2}}{R_\text{g1}+R_\text{g2}}\VDD-\ID\Rs
+    \end{Equation}
+    漏源的直流偏置电压为
+    \begin{Equation}
+        \VDS=\VDD-\ID(\Rd+\Rs)
+    \end{Equation}
+    此处$\ID$可以通过$\ID=\Kn(\VGS-\VTN)^2$求出。
+\end{BoxProperty}
+
+\begin{Proof}
+    \paragraph{直流部分}
+    实际上，直流部分唯一的变化就是，源极$\VS$不再是地电位了，而是
+    \begin{Equation}&[1]
+        \VS=\ID\Rs
+    \end{Equation}
+    因此$\VGS,\VDS$都要在
+    \fancyref{ppt:共源极放大电路}的基础上减去源极电压$\VS$。
+    \begin{Figure}[带源极电阻的共源极放大电路的小信号分析]
+        \hspace{0.5cm}
+        \begin{FigureSub}[直流通路;带源直流]
+            \includegraphics[scale=0.9]{build/Chapter04E_05.fig.pdf}
+        \end{FigureSub}
+        \begin{FigureSub}[交流通路;带源交流]
+            \includegraphics[scale=0.9]{build/Chapter04E_06.fig.pdf}
+        \end{FigureSub}
+    \end{Figure}
+
+    \paragraph{交流部分}
+    根据\fancyref{ppt:MOSFET的小信号模型}
+    \begin{Equation}&[2]
+        \id=\gm\vgs
+    \end{Equation}
+    但这里的变化是$\vgs$并不等同于$\vvi$，很明显$\vgs=\vvi+\id\Rs$
+    \begin{Equation}&[3]
+        \id=\gm\vvi+\gm\id\Rs
+    \end{Equation}
+    这里\xrefpeq{3}两侧都有$\id$，将$\id$整理到等式的一侧
+    \begin{Equation}&[4]
+        \id=\frac{\gm}{1+\gm\Rs}\vvi
+    \end{Equation}
+    接下来我们需要做电源变换，将电流源$\id$和其并联的$\rds$变换为电压源，如\xref{fig:辅助电路1}所示
+    \begin{Figure}[辅助电路1]
+        \includegraphics[scale=0.8]{build/Chapter04E_07.fig.pdf}
+    \end{Figure}
+    假如记新的电压源的电压为$v_x$，则显然
+    \begin{Equation}
+        v_x=-\rds\id=-\frac{\gm\rds}{1+\gm\Rs}\vvi
+    \end{Equation}
+    假定负载$\RL$开路，这里$\Rd$上的输出电压$\vvo$就是
+    \begin{Equation}&[5]
+        \vvo=\frac{\Rd}{\Rd+\Rs+\rds}v_x=-\frac{\gm\rds}{1+\gm\Rs}\cdot\frac{\Rd}{\Rd+\Rs+\rds}\vvi
+    \end{Equation}
+    因此开路增益为（将$\rds$统一至一个分式上）
+    \begin{Equation}&[6]
+        \Avo=\frac{\vvo}{\vvi}=-\frac{\gm\Rd}{1+\gm\Rs}\cdot\frac{\rds}{\Rd+\Rs+\rds}
+    \end{Equation}
+    这里，输入电阻仍然为$\Ri=(R_\text{g1}\parallel R_\text{g2})$，输出电阻的分析则比较麻烦了，如\xref{fig:辅助电路2}所示。
+    \begin{Figure}[辅助电路2]
+        \includegraphics[scale=0.8]{build/Chapter04E_08.fig.pdf}
+    \end{Figure}
+    问题主要出在此时虽然$v_\text{g}=0$，但$v_\text{s}\neq 0$，因此受控电流源需要保留，为此输出电阻的计算就需要引入外置测试电源$\vvt$来完成。简便起见，我们不妨先行求出电阻$\Rd$以内的输出电阻。
+
+    记$\Rd$以内的输出电阻为$\Ro'$，记$\Rd$以内的电流为$i_1$，则
+    \begin{Equation}
+        \vvt=(i_1-\gm\vgs)\rds+i_1\Rs
+    \end{Equation}
+    由于这里$v_\text{g}=0$，因此$\vgs=-v_\text{s}=-i_1\Rs$
+    \begin{Equation}
+        \vvt=(i_1+i_1\gm\Rs)\rds+i_1\Rs
+    \end{Equation}
+    因此$\Ro'$为
+    \begin{Equation}
+        \Ro'=\frac{\vvt}{i_1}=(1+\gm\Rs)\rds+\Rs
+    \end{Equation}
+    而完整的输出电阻$\Ro$可以视为$\Rd$与$\Ro'$的并联，即$\Ro=\Rd\parallel\Ro'$
+    \begin{Equation}
+        \Ro=\Rd\parallel\qty[(1+\gm\Rs)\rds+\Rs]
+    \end{Equation}
+    至此交流分析的任务就圆满完成了。
+\end{Proof}
+由此可见，引入源极电阻后，开路增益将从$-\gm\Rd$减小至（均不记$\rds$）
+\begin{Equation}
+    \Avo=-\frac{\gm\Rd}{1+\gm\Rs}
+\end{Equation}
+为了避免源极电阻$\Rs$的引入导致增益的降低，工程上，可以在源极电阻$\Rs$旁并联一个容量较大的电容$C_\text{s}$，称为\uwave{旁路电容}（Bypass Capacitor），这样，就可以消除$\Rs$对增益的影响。
+
+\subsection{共漏极放大电路}
+\xref{fig:共漏极放大电路}所示的，是\uwave{共漏极放大电路}（Common Drain Amplifier, CD）。
+
+\begin{Figure}[共漏极放大电路]
+    \includegraphics[scale=0.9]{build/Chapter04E_09.fig.pdf}
+\end{Figure}
+
+共漏极放大电路中，输入为栅极，输出为源极（相较共源极其输出由漏极改为了源极）。
+
+共漏极放大电路中，注意到“公共电极”，即漏极d其实并未接地，且漏极d也并不是另外两极的公共负极（它们的公共负极其实是地电位）。由此可以归纳出，判断“公共电极”最简单的方式就是，\empx{观察哪一电极即不是输入也不是输出}，那么该放大电路就称为是共该电极的。
+
+\begin{BoxProperty}[共漏极放大电路]
+    共漏极放大电路中，输入电阻和输出电阻分别为
+    \begin{Equation}
+        \Ri=R_\text{g1}\parallel R_\text{g2}\qquad
+        \Ro=\Rs\parallel\rds\parallel\gm^{-1}
+    \end{Equation}
+    共漏极放大电路中，开路增益为
+    \begin{Equation}
+        \Avo=\frac{\Rs\parallel\rds}{(\Rs\parallel\rds)+\gm^{-1}}
+    \end{Equation}
+    栅源的直流偏置电压为
+    \begin{Equation}
+        \VGS=\frac{R_\text{g2}}{R_\text{g1}+R_\text{g2}}\VDD-\ID\Rs
+    \end{Equation}
+    漏源的直流偏置电压为
+    \begin{Equation}
+        \VDS=\VDD-\ID\Rs
+    \end{Equation}
+    此处$\ID$可以通过$\ID=\Kn(\VGS-\VTN)^2$求出。
+\end{BoxProperty}
+\begin{Proof}
+    共漏极放大电路的直流通路和交流通路如\xref{fig:共漏极放大电路的小信号分析}所示。
+    \begin{Figure}[共漏极放大电路的小信号分析]
+        \hspace{0.5cm}
+        \begin{FigureSub}[直流通路;共漏直流]
+            \includegraphics[scale=0.9]{build/Chapter04E_10.fig.pdf}
+        \end{FigureSub}
+        \begin{FigureSub}[交流通路;共漏交流]
+            \includegraphics[scale=0.9]{build/Chapter04E_11.fig.pdf}
+        \end{FigureSub}
+    \end{Figure}
+
+    \paragraph{直流部分}
+    栅源电压是$\VDD$在$R_\text{g2}$上的分压，并减去源极电压$\ID\Rs$
+    \begin{Equation}
+        \VGS=\frac{R_\text{g2}}{R_\text{g1}+R_\text{g2}}\VDD-\ID\Rs
+    \end{Equation}
+    漏源电压就是$\VDD$，但同样要减去源极电压$\ID\Rs$
+    \begin{Equation}
+        \VDS=\VDD-\ID\Rs
+    \end{Equation}
+    这里我们注意到一个小问题，由于$\ID=\Kn(\VGS-\VTN)^2$但$\VGS$本身又关于$\ID$，因此在实际求解的过程中，确定静态工作点$Q(\VDS,\VGS,\ID)$需要求解一个关于$\VGS$的一元二次方程。
+
+    \paragraph{交流部分}
+    假定负载$\RL$开路，很显然此时输出电压$\vvo$为
+    \begin{Equation}&[1]
+        \vvo=\gm\vgs(\Rs\parallel\rds)
+    \end{Equation}
+    这里$\vgs$是未知的，但仔细观察可以发现
+    \begin{Equation}&[2]
+        \vgs=\vvi-\vvo
+    \end{Equation}
+    将\xrefpeq{1}代入\xrefpeq{2}
+    \begin{Equation}
+        \vvo=\gm(\vvi-\vvo)(\Rs\parallel\rds)
+    \end{Equation}
+    将$\vvo$移动至方程的一侧
+    \begin{Equation}
+        \vvo=\frac{\gm(\Rs\parallel\rds)}{1+\gm(\Rs\parallel\rds)}\vvi
+    \end{Equation}
+    不妨上下同除$\gm$
+    \begin{Equation}
+        \vvo=\frac{\Rs\parallel\rds}{(\Rs\parallel\rds)+\gm^{-1}}\vvi
+    \end{Equation}
+    由此就可以得到开路增益
+    \begin{Equation}
+        \Avo=\frac{\vvo}{\vvi}=\frac{\Rs\parallel\rds}{(\Rs\parallel\rds)+\gm^{-1}}
+    \end{Equation}
+    输入电阻显然为$R_\text{g1}\parallel R_\text{g2}$，输出电阻的求解则麻烦一些，如\xref{fig:共漏极放大电路的输出电阻}所示。
+
+    在输出端口接入测试电源$\vvs$，设端口电流为$\iit$，在$\Rs,\rds$上的电流分别为$i_1,i_2$，则
+    \begin{Equation}
+        \iit=i_1+i_2-\gm\vgs
+    \end{Equation}
+    利用$\Rs,\rds$的VCR关系
+    \begin{Equation}
+        \iit=\frac{\vvt}{\Rs}+\frac{\vvt}{\rds}-\gm\vgs
+    \end{Equation}\nopagebreak
+    这里$v_\text{g}=0$，而$v_\text{s}=\vvt$，因此
+    \begin{Equation}
+        \iit=\frac{\vvt}{\Rs}+\frac{\vvt}{\rds}+\gm\vvt
+    \end{Equation}\goodbreak
+    这样未知的$i_1,i_2,\vgs$都被代换了，从而$\iit$的表达式就仅关于$\vvt$了。
+
+    \begin{Figure}[共漏极放大电路的输出电阻]
+        \includegraphics[scale=0.8]{build/Chapter04E_12.fig.pdf}
+    \end{Figure}
+
+    稍作整理
+    \begin{Equation}
+        \iit=(\Rs^{-1}+\rds^{-1}+\gm)\vvt
+    \end{Equation}
+    因此输出电阻即为
+    \begin{Equation}
+        \Ro=\frac{\vvt}{\iit}=\qty(\Rs^{-1}+\rds^{-1}+\gm)^{-1}
+    \end{Equation}
+    这完全可以转换为并联的记法
+    \begin{Equation}
+        \Ro=(\Rs\parallel\rds\parallel\gm^{-1})
+    \end{Equation}
+    这样我们就求出了输出电阻$\Ro$的值。
+\end{Proof}
+
+我们注意到，如果不考虑$\rds$，那么共漏极放大电路的开路增益为
+\begin{Equation}
+    \Avo=\frac{\Rs}{\Rs+\gm^{-1}}
+\end{Equation}
+这就表明，共漏极放大电路的电压增益接近$1$，换言之，\empx{共漏极放大电路即电压跟随器}。
+
+\subsection{共栅极放大电路}
+\xref{fig:共栅极放大电路}所示的，是\uwave{共栅极放大电路}（Common Gate Amplifier, CG）。
+
+共栅极放大电路中，输入为源极，输出为漏极（相较共源极其输出由栅极改为了源极）。
+
+共栅极放大电路设计比较特别，我们注意到，它并没有通过$R_\text{g1}$和$R_\text{g2}$对$\VDD$进行分压以产生$\VGS$的直流偏置，这是因为共栅极放大电路中，信号源接在源极和地之间，假如采用原先那种分压方式产生$\VGS$，那么$\VGS$势必会与信号源的内阻$\Rsi$有关，换言之，这就会导致我们的静态工作点随着接入信号源的内阻而漂移，这显然是我们所不希望的。因此这里我们采取了一些不同的方法，我们接入了一个电流源$I$直接控制$\ID$，稍后会对此做更为具体的分析。\goodbreak
+
+% 特别需要指出的是，直流电流源对交流而言是开路的，因此其不会影响交流通路。
+\begin{Figure}[共栅极放大电路]
+    \includegraphics[scale=0.9]{build/Chapter04E_13.fig.pdf}
+\end{Figure}\vspace{0.05cm}
+
+\begin{BoxProperty}[共栅极放大电路]
+    共栅极放大电路中，输入电阻和输出电阻分别为
+    \begin{Equation}
+        \Ri=\frac{\Rd+\rds}{1+\gm\rds}\qquad
+        \Ro=\Rd\parallel(\Rsi+\rds+\gm\rds\Rsi)
+    \end{Equation}
+    共栅极放大电路中，开路增益为
+    \begin{Equation}
+        \Avo=\frac{\Rd(\gm+\rds^{-1})}{\Rd\rds^{-1}+1}
+    \end{Equation}
+    栅源的直流偏置电压为
+    \begin{Equation}
+        \VGS=\sqrt{\frac{I}{\Kn}}+\VTN
+    \end{Equation}
+    漏源的直流偏置电压为
+    \begin{Equation}
+        \VDS=\VDD+\VGS-I\Rd
+    \end{Equation}
+    其中$I$是所加直流电流源的输出电流。
+\end{BoxProperty}
+\begin{Proof}
+    共栅极放大电路的直流通路和交流通路如\xref{fig:共漏极放大电路的小信号分析}所示。\nopagebreak
+
+    \paragraph{直流部分}
+    根据\fancyref{fml:MOSFET的特性方程}
+    \begin{Equation}&[1]
+        \ID=\Kn(\VGS-\VTN)^2
+    \end{Equation}\goodbreak
+    但这里$\ID$已经被直流电流源$I$固定了，是已知的
+    \begin{Equation}&[2]
+        \ID=I
+    \end{Equation}
+    栅源电压由此就可以从\xrefpeq{1}中解出
+    \begin{Equation}&[3]
+        \VGS=\sqrt{\frac{\ID}{\Kn}}+\VTN
+    \end{Equation}
+    漏源电压仍然由$\VDD$控制，但需要注意的是，这里除了要减去$\Rd$上的压降$\ID\Rd$
+    \begin{Equation}&[4]
+        \VDS=\VDD+\VGS-I\Rd
+    \end{Equation}
+    因为考虑到栅极接地，实际上$\VGS$就是地和源极之间，电流源两端的电压。
+
+    \begin{Figure}[共栅极放大电路的小信号分析]
+        \hspace{0.5cm}
+        \begin{FigureSub}[直流通路;共栅直流]
+            \includegraphics[scale=0.9]{build/Chapter04E_14.fig.pdf}
+        \end{FigureSub}
+        \begin{FigureSub}[交流通路;共栅交流]
+            \includegraphics[scale=0.9]{build/Chapter04E_15.fig.pdf}
+        \end{FigureSub}
+    \end{Figure}
+
+    \paragraph{交流部分}
+    很明显，如\xref{fig:共栅交流}所示，共栅极放大电路的交流通路与前两者有显著的差异。共源极和共漏极放大电路的输入和输出之间是隔离的，只存在两个单线连接的等电位点，共栅极的输入和输出之间则是一个完整的回路，这也同时意味着，共栅极的交流分析将会变得复杂很多。
+
+    不妨运用网孔电流法，设回路电流$i_1,i_2$，注意$i_1$在d,s之间走的是$\rds$
+    \begin{Equation}&[5]
+        \vvi=\Rd i_1+\rds(i_1-i_2)
+    \end{Equation}
+    这里$i_2$是直接由受控电流源确定的
+    \begin{Equation}&[6]
+        i_2=-\gm\vgs
+    \end{Equation}
+    但注意到$\vgs$在这里其实恰好是$-\vvi$
+    \begin{Equation}&[7]
+        i_2=\gm\vvi
+    \end{Equation}
+    将\xrefpeq{7}代入\xrefpeq{5}
+    \begin{Equation}&[8]
+        \vvi=\Rd i_1+\rds(i_1-\gm\vvi)
+    \end{Equation}
+    将$\vvi$移至一侧
+    \begin{Equation}&[9]
+        \vvi=\frac{\Rd+\rds}{1+\gm\rds}i_1
+    \end{Equation}
+    或者我们可以反过来表示
+    \begin{Equation}&[10]
+        i_1=\frac{\gm\rds+1}{\Rd+\rds}\vvi=\frac{\gm+\rds^{-1}}{\Rd\rds^{-1}+1}i_1
+    \end{Equation}
+    假设负载$\RL$开路，那么输出电压$\vvo$就是$\vvo=i_1\Rd$
+    \begin{Equation}
+        \vvo=i_1\Rd=\frac{R_d(\gm+\rds^{-1})}{\Rd\rds^{-1}+1}\vvi
+    \end{Equation}
+    因此开路负载为
+    \begin{Equation}
+        \Avo=\frac{\vvo}{\vvi}=\frac{R_d(\gm+\rds^{-1})}{\Rd\rds^{-1}+1}
+    \end{Equation}
+    输入电阻的计算如\xref{fig:共栅极放大电路的输入电阻}所示
+    \begin{Figure}[共栅极放大电路的输入电阻]
+        \includegraphics[scale=0.8]{build/Chapter04E_16.fig.pdf}
+    \end{Figure}
+    我们注意到
+    \begin{Equation}
+        \vvt=(\iit+\id)\rds+\iit\Rd
+    \end{Equation}
+    代入$\id=\gm\vgs=-\gm\vvt$
+    \begin{Equation}
+        \vvt=(\iit-\gm\vvt)\rds+\iit\Rd
+    \end{Equation}
+    将$\vvt$移动至等式的一侧
+    \begin{Equation}
+        \vvt=\frac{\Rd+\rds}{1+\gm\vvt}\iit
+    \end{Equation}
+    因此输入电阻为
+    \begin{Equation}
+        \Ri=\frac{\vvt}{\iit}=\frac{\Rd+\rds}{1+\gm\vvt}
+    \end{Equation}
+
+    输出电阻的计算如\xref{fig:共栅极放大电路的输出电阻}
+    \begin{Figure}[共栅极放大电路的输出电阻]
+        \includegraphics[scale=0.8]{build/Chapter04E_17.fig.pdf}
+    \end{Figure}
+    与之前相似，首先计算$\Rd$之内的输出电阻$\Ro'$，注意到
+    \begin{Equation}
+        \vvt=(i_1-\id)\rds+i_1\Rsi
+    \end{Equation}
+    代入$\id=\gm\vgs=-\gm v_\text{s}=-\gm(i_1\Rsi)$
+    \begin{Equation}
+        \vvt=(i_1+i_1\gm\Rsi)\rds+i_1\Rsi
+    \end{Equation}
+    即
+    \begin{Equation}
+        \vvt=(\Rsi+\rds+\gm\rds\Rsi)i_1
+    \end{Equation}
+    由此即得到$\Ro'$
+    \begin{Equation}
+        \Ro'=\frac{v_t}{i_1}=(\Rsi+\rds+\gm\rds\Rsi)
+    \end{Equation}
+    从而完整的输出电阻$\Ro=\Rd\parallel\Ro'$
+    \begin{Equation}
+        \Ro=\Rd\parallel(\Rsi+\rds+\gm\rds\Rsi)
+    \end{Equation}
+    这是一个很有趣但正确的结果：输出电阻竟然与输入信号源的内阻有关。
+\end{Proof}
+
+这里分析的共栅极放大电路是电压--电压放大，而如果考虑电流--电流放大，即将\xref{fig:共栅交流}中的输入端口改接为电流源，并且将输出端口短路，此时，输出电流就等于输入电流，即，短路时的电流增益为$1$，当然若要考虑带负载时的电流增益或源电流增益，还要加上相应系数。\footnote{这些系数同样是关于输出电阻和输入电阻，但考虑到这里是电流--电流放大电路，形式需要相应变化。}
+
+总而言之，共栅极放大电路的电流增益接近$1$，换言之，\empx{共栅极放大电路即电流跟随器}。

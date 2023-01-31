@@ -51,10 +51,21 @@
     这样，我们就建立了小信号$\vgs$与小信号$\id$间的直接关系。
 \end{Proof}
 
-基于\fancyref{fml:MOSFET的小信号模型}，我们可以绘制出小信号模型的电路图
+基于\fancyref{fml:MOSFET的小信号模型}，可以绘制出小信号模型的电路图，如\xref{fig:不考虑沟道调制}
 \begin{Figure}[MOSFET的小信号模型]
-    \includegraphics[scale=0.9]{build/Chapter04D_02.fig.pdf}
+    \begin{FigureSub}[不考虑沟道调制]
+        \includegraphics[scale=0.9]{build/Chapter04D_02.fig.pdf}
+    \end{FigureSub}
+    \hspace{0.5cm}
+    \begin{FigureSub}[考虑沟道调制]
+        \includegraphics[scale=0.9]{build/Chapter04D_03.fig.pdf}
+    \end{FigureSub}
 \end{Figure}
 
 这也就是说，就恒流区的转移特性的小信号模型而言，MOSFET可以等效为一个位于漏源之间，由栅源电压$\vgs$控制的受控电流源$\id=\gm\vgs$~，这就是MOSFET在交流通路下的本质。
 
+而如果需要考虑沟道调制效应，则如\xref{fig:考虑沟道调制}，其中
+\begin{Equation}
+    \rds=\frac{1}{\lambda\ID}
+\end{Equation}
+即，考虑沟道调制效应，就只需要在受控电流源两端额外并联由\fancyref{fml:MOSFET的输出电导}给出的输出电阻$\rds=1/\lambda\ID$即可。这一结果，是由输出电阻本身的定义所确定的。

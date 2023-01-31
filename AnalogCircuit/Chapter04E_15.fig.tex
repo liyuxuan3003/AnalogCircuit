@@ -1,0 +1,46 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw (0,0) 
+    coordinate (A1)
+    node[left=0.35cm,red] {$-$}
+    to[vsource,l_=$\vvs$] ++(0,2.5)
+    coordinate (A2)
+    node[left=0.35cm,red] {$\vvi$}
+    to[R,l_=$\Rsi$] ++(0,2.5)
+    coordinate (A3)
+    node[left=0.35cm,red] {$+$}
+    to[short] ++(1.5,0)
+    coordinate (A4)
+    node[above] {s}
+    to[cisource,invert,i<=$\gm\vgs$,*-*] ++(5,0)
+    coordinate (A5)
+    node[above] {d}
+    to[short] ++(1.5,0)
+    coordinate (A6)
+    to[short] ++(1.5,0)
+    coordinate (A7)
+    node[right=0.35cm,red] {$+$}
+    to[R,l_=$\RL$] (A7|-A1)
+    coordinate (A8)
+    node[right=0.35cm,red] {$-$}
+    to[short] (A1);
+
+\path ($(A7)!0.5!(A8)$) node[right=0.35cm,red] {$\vvi$};
+
+\draw (A6) to[R,l_=$\Rd$] (A6|-A1) 
+node[above left,blue] {$i_1\circlearrowright$};
+
+\draw (A4) 
+    to[short] ++(0,-1.5) coordinate (B1)
+    to[R=$\rds$] (B1-|A5)
+    node[above left,blue] {$i_2\circlearrowright$}
+    to[short] (A5);
+
+\draw (A4|-A1) node[ground] {};
+\draw (A4|-A1) to[short,*-o] ++(0,1) node[above] {g}; 
+
+\end{tikzpicture}
+\end{document}

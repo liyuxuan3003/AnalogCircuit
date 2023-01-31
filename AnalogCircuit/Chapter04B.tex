@@ -6,7 +6,7 @@
 由\xref{fig:增强型NMOS的输出特性}可以看出，在恒流区$\iD$与$\vDS$无关，曲线是水平的，这是理想的情况，实际的MOS管在工作时，漏源电压$\vDS$会对沟道的长度产生调制作用（这种作用同时存在于线性区和恒流区），使得沟道的有效长度$L$减小，称为\uwave{沟道长度调制效应}（Channel Length Modulation）。
 
 沟道长度调制效应最显著的特征是，会使得恒流区的曲线向上倾斜，尽管其对线性区也有同样的效果，数学上看，需要用沟道长度调制参数$\lambda$进行修正，在原有表达式上乘$(1+\lambda\vDS)$。
-\begin{BoxFormula}[沟道长度调制效应]
+\begin{BoxFormula}[MOSFET的沟道调制]
     沟道长度调制效应下，N型MOSFET的线性区满足
     \begin{Equation}
         \iD=\Kn[2(\vGS-\VTN)\vDS-\vDS^2](1+\lambda\vDS)
@@ -17,7 +17,7 @@
     \end{Equation}
 \end{BoxFormula}
 
-根据\fancyref{fml:沟道长度调制效应}可以绘制出\xref{fig:沟道长度调制效应}，可以将其与\xref{fig:增强型NMOS的输出特性}对比。
+根据\fancyref{fml:MOSFET的沟道调制}可以绘制出\xref{fig:沟道长度调制效应}，可以将其与\xref{fig:增强型NMOS的输出特性}对比。
 
 \begin{Figure}[沟道长度调制效应]
     \includegraphics[width=0.85\linewidth]{build/Chapter04B_01.fig.pdf}

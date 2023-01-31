@@ -4,9 +4,10 @@
 \begin{tikzpicture}
 
 \draw (0,0) 
-    coordinate (d) node[above] {d}
-    to[short,f_=$\id$,o-] ++(-3,0) coordinate (A1)
-    to[cisource,l=$\gm\vgs$,o-*] ++(0,-4) coordinate (A2)
+    coordinate (d) 
+    to[short,o-] ++(-3,0) coordinate (A1)
+    node[above] {d}
+    to[cisource,l=$\gm\vgs$,f_=$\id$,o-*] ++(0,-4) coordinate (A2)
     node[below] {s}
     to[short,-o] (d|-A2) coordinate (A3);
 

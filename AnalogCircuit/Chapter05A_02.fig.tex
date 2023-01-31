@@ -1,0 +1,123 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+    
+\draw [thick]
+    (0,7) coordinate (A1)
+    rectangle
+    (3,0) coordinate (B2);
+
+\path (A1-|B2) coordinate (A2);
+\path (A1|-B2) coordinate (B1);
+
+\path 
+    ($(A1)!0.30!(B1)$) coordinate (L1)
+    ($(A1)!0.35!(B1)$) coordinate (L2)
+    ($(A1)!0.55!(B1)$) coordinate (L3)
+    ($(A1)!0.70!(B1)$) coordinate (L4);
+
+\foreach \x in {1,2,3,4}
+{
+    \path (L\x-|A2) coordinate (L\x');
+}
+
+\path 
+    (A1) coordinate (L0)
+    (A2) coordinate (L0')
+    (B1) coordinate (L5)
+    (B2) coordinate (L5');
+
+\newcounter{cnt}
+\foreach \ta/\tb/\c in
+{
+    $\hphantom{^{+}}\text{P}^{+}$/集电区/red!30!white,%
+    //gray,%
+    $\text{N}$/基区/blue!30!white,%
+    //gray,
+    $\hphantom{^{++}}\text{P}^{++}$/发射区/red!30!white%
+}
+{
+    \fill[color=\c]
+    (L\thecnt) rectangle (L\fpeval{\thecnt+1}');
+
+    \path
+    ($(L\thecnt)!0.5!(L\fpeval{\thecnt+1}')$) 
+    node[above] {\ta}
+    node[below] {\tb};
+
+    \stepcounter{cnt}
+}
+
+\foreach \x in {1,2,3,4}
+{
+    \draw[dashed] 
+    (L\x) -- (L\x');
+}
+
+\path 
+    ($(L0)!0.5!(L0')$) coordinate (Cx)
+    ++(0,0.2)  coordinate (C)
+    ($(L2)!0.5!(L3)$) coordinate (Bx)  
+    ++(-0.2,0) coordinate (B)
+    ($(L5)!0.5!(L5')$) coordinate (Ex) 
+    ++(0,-0.2) coordinate (E);
+
+\fill[black]
+($(Cx)+(-0.5,0)$) rectangle ($(Cx)+(0.5,0.2)$);
+
+\fill[black]
+($(Bx)+(0,-0.5)$) rectangle ($(Bx)+(-0.2,0.5)$);
+
+\fill[black]
+($(Ex)+(-0.5,0)$) rectangle ($(Ex)+(0.5,-0.2)$);
+
+\draw
+(C) node[above right] {c}
+to[short,-o] ++(0,1) node[above] {\textbf{集电极}}
+coordinate (C');
+
+\draw
+(B) node[above left]  {b}
+to[short,-o] ++(-1,0) node[left] {\textbf{基极}}
+coordinate (B');
+
+\draw
+(E) node[below right] {e}
+to[short,-o] ++(0,-1) node[below] {\textbf{发射极}}
+coordinate (E');
+
+\path
+($(C')+(4,0)$) coordinate (DD);
+
+\path ($(L1')!0.5!(L2')$) coordinate (Dc)
+    (DD|-Dc) coordinate (DC);
+
+\path ($(L3')!0.5!(L4')$) coordinate (De)
+    (DD|-De) coordinate (DE);
+
+\draw (DD)
+node[above] {c}
+to[short,o-] ($(DC)+(0,0.5)$)
+to[Do] ($(DC)+(0,-0.5)$)
+to[short] ($(DE)+(0,0.5)$)
+to[Do,invert] ($(DE)+(0,-0.5)$)
+to[short,-o] (DD|-E)
+node[below] {e};
+
+\draw (DD|-B)
+to[short,-o] ++(1,0) node[right] {b};
+
+\path ($(DC)!0.5!(Dc)$) ++(-0.2,0)
+    node[above] {集电结}
+    node[below]  {\footnotesize（较小）};
+
+\path ($(DE)!0.5!(De)$) ++(-0.2,0)
+    node[above] {发射结}
+    node[below]  {\footnotesize（较大）};
+
+\draw [gray,ultra thin]
+    ($(A1)+(-2.3,2)$) rectangle ($(DD|-E)+(1.5,-1.8)$);
+
+\end{tikzpicture}
+\end{document}

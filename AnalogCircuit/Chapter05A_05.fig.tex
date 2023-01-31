@@ -1,0 +1,168 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+    
+\draw [ultra thick]
+    (0,6) coordinate (A1)
+    rectangle
+    (14,0) coordinate (B2);
+
+\path (A1-|B2) coordinate (A2);
+\path (A1|-B2) coordinate (B1);
+
+\path 
+    ($(A1)!0.30!(A2)$) coordinate (L1)
+    ($(A1)!0.35!(A2)$) coordinate (L2)
+    ($(A1)!0.55!(A2)$) coordinate (L3)
+    ($(A1)!0.70!(A2)$) coordinate (L4);
+
+\foreach \x in {1,2,3,4}
+{
+    \path (L\x|-B2) coordinate (L\x');
+}
+
+\path 
+    (A1) coordinate (L0)
+    (B1) coordinate (L0')
+    (A2) coordinate (L5)
+    (B2) coordinate (L5');
+
+\newcounter{cnt}
+\foreach \ta/\tb/\c in
+{
+    $\hphantom{^{++}}\text{N}^{++}$/发射区/blue!30!white,%
+    //gray,%
+    $\text{P}$/基区/red!30!white,%
+    //gray,
+    $\hphantom{^{+}}\text{N}^{+}$/集电区/blue!30!white%
+}
+{
+    \fill[color=\c]
+    (L\thecnt) rectangle (L\fpeval{\thecnt+1}');
+
+    \path
+    ($(L\thecnt)!0.5!(L\fpeval{\thecnt+1}')$)
+    coordinate (X\thecnt)
+    ++(0,2.25) 
+    node[above] {\ta}
+    node[below] {\tb};
+
+    \stepcounter{cnt}
+}
+
+\foreach \x in {1,2,3,4}
+{
+    \draw[dashed] 
+    (L\x) -- (L\x');
+}
+
+\path 
+    ($(L0)!0.5!(L0')$) coordinate (Cx)
+    ++(-0.2,0)  coordinate (C)
+    ($(L2')!0.5!(L3')$) coordinate (Bx)  
+    ++(0,-0.2) coordinate (B)
+    ($(L5)!0.5!(L5')$) coordinate (Ex) 
+    ++(+0.2,0) coordinate (E);
+
+\fill[black]
+($(Cx)+(0,-0.5)$) rectangle ($(Cx)+(-0.2,0.5)$);
+
+\fill[black]
+($(Bx)+(-0.5,0)$) rectangle ($(Bx)+(0.5,-0.2)$);
+
+\fill[black]
+($(Ex)+(0,-0.5)$) rectangle ($(Ex)+(+0.2,0.5)$);
+
+\draw
+(C) node[above left] {e};
+
+\draw
+(B) node[below right]  {b};
+
+\draw
+(E) node[above right] {c};
+
+\path
+(E) ++(1,0) coordinate (ATemp);
+
+\draw 
+(C) to[short,f=$\iE$] ++(-1,0)
+coordinate (A1)
+to[short] ++(0,-6)
+coordinate (A2)
+to[battery1=$\vBE$] (A2-|B)
+coordinate (A3)
+to[battery1=$\vCB$] (A3-|ATemp)
+to[short] (ATemp)
+to[short,f=$\iC$] (E);
+
+\draw
+(A3) to[short,*-,f=$\iB$] (B);
+
+\foreach \x in {0,1,2,3}
+{
+    \draw (X0) ++(0,\x*0.3) coordinate (IEN\x)
+    [fill=black] circle(0.05);
+    
+    \draw[-latex] (IEN\x) -- ++(3.5,0) coordinate (IEN\x');
+}
+
+\foreach \x in {1,2,3}
+{
+    \draw (X2) ++(0,\x*0.3) coordinate (ICN\x)
+    [fill=black] circle(0.05);
+    
+    \draw[-latex] (ICN\x) -- ++(5.5,0) coordinate (ICN\x');
+}
+
+\path ($(ICN3')+(0.25,0.25)$) coordinate (TTemp);
+
+\draw [dotted,thin]
+($(IEN3)+(-0.25,+0.25)$)--
+($(IEN0)+(-0.25,-0.25)$)-- ++ (4,0)
+-- ++(0,0.25) coordinate (T)
+-- (T-|TTemp)
+-- ($(ICN3')+(0.25,0.25)$)
+--cycle;
+
+
+\draw (X2)[fill=black] ++(-0.2,-0.8) coordinate (IBN1) circle (0.05);
+
+\draw[-latex] (IBN1) -- ++(0,-1.5) coordinate (Temp);
+
+\draw (Temp) ++(0.25,0.05) coordinate (IBN2)[fill=white] circle (0.05);
+
+\draw[-latex] (IBN2) ++(0,0.05) -- ++(0,1.48);
+
+\draw[dotted,thin]
+($(IBN1)+(-0.25,+0.25)$) rectangle
+($(IBN2)+(+0.25,-0.25)$);
+
+
+\draw (X2)[fill=black] ++(1,-2) coordinate (ICBO1) circle (0.05);
+
+\draw[-latex] (ICBO1) -- ++(4,0) coordinate (Temp);
+
+\draw (Temp) ++(-0.05,-0.25) coordinate (ICBO2)[fill=white] circle (0.05);
+
+\draw[-latex] (ICBO2) ++(-0.05,0) -- ++(-3.98,0);
+
+\draw[dotted,thin]
+($(ICBO1)+(-0.25,+0.25)$) rectangle
+($(ICBO2)+(+0.25,-0.25)$);
+
+\draw[-latex]
+($(IEN3)+(0.5,0.5)$) -- ++(-1,0) node[left] {$\iEN$};
+
+\draw[-latex]
+($(ICN3')+(0.5,0.5)$) node[right] {$\iCN$} -- ++(-1,0);
+
+\draw[-latex]
+($(IBN1)+(-0.65,-1)$) node[below] {$\iBN$} -- ++(0,1);
+
+\draw[-latex]
+($(ICBO2)+(0.5,1)$) node[right] {$\iCBO$} -- ++(-1,0);
+
+\end{tikzpicture}
+\end{document}

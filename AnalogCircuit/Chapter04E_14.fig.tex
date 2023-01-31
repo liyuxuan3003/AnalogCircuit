@@ -1,0 +1,48 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\path (0,0) coordinate (O)
+    node[nfet,name=n] {};
+
+\draw (n.B) 
+    to[short] ++(0.5,0) 
+    coordinate (TEMP)
+    node[right] {B}
+    to[short] (TEMP|-n.S)
+    to[short,-*] (n.S);
+
+\path (n.G) node[above] {g};
+\path (n.D) node[left]  {d};
+\path (n.S) node[left]  {s};
+
+\path (n.D) ++(0,0.75) coordinate (Atemp);
+
+\draw (n.S)
+    to[I=$I$,-*] ++(0,-3.75)
+    coordinate (A1)
+    node[ground] {};
+
+\path (n.D) ++(0,0.25) coordinate (A4);
+\draw (A4) to[short,f=$\iD$] (n.D);
+
+\draw (A4) -- ++(0,0.5)
+    to[R=$\Rd$,-*] ++(0,2)
+    coordinate (B1)
+    to[short] ++(-2,0)
+    coordinate (B2)
+    to[short,-*] (B2|-n.G)
+    coordinate (B3)
+    to[short] (n.G);
+
+\draw (B1) to[short,-o] ++(1,0) node[right] {$\VDD$};
+
+\draw (B3) |- (A1);
+
+% \path (n.S) ++(0,-0.5) coordinate (DTemp);
+
+% \draw (B3) to[short,*-] ++(-3,0) coordinate(B3') to[short] (B3'|-D1) to[short,-o] (D1);
+
+\end{tikzpicture}
+\end{document}

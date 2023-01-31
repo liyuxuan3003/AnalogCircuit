@@ -1,0 +1,48 @@
+\section{BJT的结构}
+
+BJT的结构如\xref{fig:BJT的结构示意图}所示，简单的说，BJT就是两个耦合的PN结
+\begin{itemize}
+    \item 若PN结是共阳极的，则称为NPN型，其掺杂类型依次为：N型、P型、N型。
+    \item 若PN结是共阴极的，则称为PNP型，其掺杂类型依次为：P型、N型、P型。
+\end{itemize}
+
+\begin{Figure}[BJT的结构示意图]
+    \begin{FigureSub}[NPN型管结构]
+        \includegraphics[scale=0.7]{build/Chapter05A_01.fig.pdf}
+    \end{FigureSub}
+    \hspace{0.35cm}
+    \begin{FigureSub}[PNP型管结构]
+        \includegraphics[scale=0.7]{build/Chapter05A_02.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+在实际应用中，NPN型管用的是比较多的，因此接下来主要以NPN型管进行介绍。
+
+BJT有三个不同的掺杂区（NPN或PNP），每个掺杂区各自引出一个电极。这三个电极依次称为：\uwave{发射极}（Emitter）、\uwave{基极}（Base）、\uwave{集电极}（Collector），这三个电极所对应的掺杂区则依次称为：发射区、基区、集电区。BJT和FET一样均为三端器件，它们的电极是对应的
+\begin{itemize}
+    \item 对于FET，其三端依次是：源极、栅极、漏极（S,G,D）。
+    \item 对于BJT，其三端依次是：射极、基极、集极（E,B,C）。
+\end{itemize}
+BJT中存在两个PN结，发射区一侧的被称为\uwave{发射结}（Emitter Junction），集电区一侧的则被称为\uwave{集电结}（Collector Junction），在\xref{fig:BJT的结构示意图}中两者用灰色区域进行标注，两者以基区为公共阳极（NPN）或公共阴极（PNP）。双极结型三极管名称中的“结”其实就是指PN结。
+
+这里需要说明一个习惯问题，虽然“双极结型三极管BJT”和“场效应三极管FET”从端口特性上看都属于三端器件，广义上都属于三极管。但由于BJT的发明早于FET，因此通常习惯是说“\textbf{三极管}”就是特指BJT，而用“\textbf{场效应管}”来指称FET，这一点要特别注意习惯。
+
+接下来要说明的一个比较重要问题是，我们知道，FET的源极和漏极其实是对称的，两者的差异仅在于哪一电极与衬底短接，是人为规定的方向。BJT则不同，虽然从表面上看，无论是NPN型管还是PNP型管好像都是对称的，但由于掺杂浓度不同，它其实是非对称的
+\begin{enumerate}
+    \item 发射极的掺杂浓度极高，集电区的掺杂则远低于发射区。
+    \item 发射结的面积大于集电结的面积。
+    \item 基区很薄（纳米数量级），且掺杂浓度极低。
+\end{enumerate}
+由此可见，BJT是非对称的，实际上，BJT的各种奇妙的外特性都来自这种对称性。
+
+关于基区和集电区的掺杂浓度谁更高？这个问题是有争议的，经过查阅资料表明，有两本国内的教材\cite{B1,B3}认为基区的掺杂浓度更高，维基百科\cite{W6}则认为基区的掺杂浓度更低，这里在绘制\xref{fig:BJT的结构示意图}采信了维基百科的观点。但没有关系，这个问题的答案并不影响我们对BJT的分析。
+
+在\xref{tab:BJT的电路符号}中，我们列出了两类BJT的电路符号。
+\begin{Table}[BJT的电路符号]{|c|c|c|c|}
+    <NPN型管&PNP型管\\>
+    \xcell[1ex][0ex]
+    {\includegraphics[scale=0.9]{build/Chapter05A_03.fig.pdf}}&
+    \xcell[1ex][0ex]
+    {\includegraphics[scale=0.9]{build/Chapter05A_04.fig.pdf}}\\
+\end{Table}
+标有箭头的那一斜线代表面积较大的发射结，箭头方向代表了发射结的正向偏置方向。
+
