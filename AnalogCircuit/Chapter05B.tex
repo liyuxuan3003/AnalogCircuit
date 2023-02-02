@@ -28,13 +28,13 @@ BJT内部含有两个反向的PN结，因此，如果我们试图直接在集电
 \end{itemize}
 但正如我们先前所说，发射区的掺杂浓度极高，基区的掺杂浓度极低，因此，基区产生的空穴扩散电流$\iEP$远小于发射区产生的电子扩散电流$\iEN$，完全可以忽略，只需考虑$\iEN$即可。
 
-既然$\iEP$忽略不计，那么$\iEN$就可以视为PN结的正偏电流，因此符合以下公式。\footnote{有关厄利电压的项将在稍后解释。}
+既然$\iEP$忽略不计，那么$\iEN$就可以视为PN结的正偏电流，因此符合以下公式。
 \begin{BoxFormula}[BJT发射结的电流特性]
     BJT在发射结上的电流满足
     \begin{Equation}
-        \iEN=\IES(\e^{\vBE/nV_T}-1)\qty(1+\frac{\vCE}{\VA})
+        \iEN=\IES(\e^{\vBE/nV_T}-1)
     \end{Equation}
-    其中$\IES$为\uwave{发射结反向饱和电流}，而$\VA$为BJT的厄利电压。
+    其中$\IES$为\uwave{发射结反向饱和电流}。
 \end{BoxFormula}
 
 然而由发射区进入基区的电子，并不会尽数由基区离开，换言之，\empx{基极电流并不等于发射极电流}，这很怪，就好比是说二极管阳极和阴极的电流不同一样，导致这一结果的原因有两条
@@ -58,7 +58,7 @@ BJT内部含有两个反向的PN结，因此，如果我们试图直接在集电
         \iB=\iBN-\iCBO\\
         \iC=\iCN+\iCBO
     \end{Gather}
-\end{BoxFormula}\vspace{0.1cm}
+\end{BoxFormula}
 
 \begin{BoxFormula}[BJT的外部电流关系]
     BJT的外部电流间显然满足

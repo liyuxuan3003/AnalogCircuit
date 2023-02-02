@@ -124,7 +124,7 @@
 
 \subsection{基极--射极电流关系}
 
-\begin{BoxFormula}[集极--射极电流关系]
+\begin{BoxFormula}[基极--射极电流关系]
     BJT的基极--射极电流关系为
     \begin{Equation}
         \iB=\frac{1}{1+\beta}\iE-\iCBO
@@ -146,4 +146,132 @@
     这样就得到了我们希望求的。
 \end{Proof}
 
-\subsection{BJT的输入输出特性}
+\subsection{BJT的特性方程}
+在\xref{sec:BJT的工作原理}时，使用的其实是共基极接法，这种接法对分析BJT的内部工作原理是相对比较方便的，但当我们分析BJT的外部特性时，使用共射极的接法是更方便的，如\xref{fig:BJT的共射极接法}所示。
+\begin{Figure}[BJT的共射极接法]
+    \includegraphics[scale=0.9]{build/Chapter05C_01.fig.pdf}
+\end{Figure}
+在\xref{fig:BJT的共射极接法}中，$\iB,\vBE$是输入，$\iC,\vCE$是输出，其中先前的$\vCB=\vCE-\vBE$。\goodbreak
+
+所谓输出特性是指$\iC=f(\vBE,\vCE)|_{\vBE=C}$，所谓输入特性是指$\iB=f(\vBE,\vCE)|_{\vCE=C}$，那么这两者应该如何求出呢？其实，我们已经做好了所有准备，\xref{fml:集极--射极电流关系}和\xref{fml:基极--射极电流关系}分别告诉我们$\iC,\iB$如何表示为关于$\iE$和$\iCBO$的函数，而更早些的\xref{fml:BJT发射结的电流特性}和\xref{fml:BJT集电结的电流特性}又告诉我们如何将$\iE,\iCBO$表示为$\vBE$和$\vCB=\vCE-\vBE$的函数。万事俱备，这里要做的只是代入。
+
+\begin{BoxFormula}[BJT的输出电流特性]
+    BJT输出端的电流$\iE$满足以下特性方程
+    \begin{Equation}
+        \iC=\frac{\beta}{1+\beta}\IES\qty[\e^{\vBE/nV_T}-1]-\ICS\qty[\e^{-(\vCE-\vBE)/nV_T}-1]
+    \end{Equation}
+\end{BoxFormula}
+\begin{Proof}
+    根据\fancyref{fml:集极--射极电流关系}
+    \begin{Equation}
+        \iB=\frac{\beta}{1+\beta}\iE+\iCBO
+    \end{Equation}
+    代入\fancyref{fml:BJT发射结的电流特性}和\fancyref{fml:BJT集电结的电流特性}
+    \begin{Equation}*
+        \iB=\frac{\beta}{1+\beta}\IES\qty[\e^{\vBE/nV_T}-1]-\ICS\qty[\e^{-(\vCE-\vBE)/nV_T}-1]\qedhere
+    \end{Equation}
+\end{Proof}
+
+\begin{BoxFormula}[BJT的输入电流特性]
+    BJT输入端的电流$\iB$满足以下特性方程
+    \begin{Equation}
+        \iB=\frac{1}{1+\beta}\IES\qty[\e^{\vBE/nV_T}-1]+\ICS\qty[\e^{-(\vCE-\vBE)/nV_T}-1]
+    \end{Equation}
+\end{BoxFormula}
+\begin{Proof}
+    根据\fancyref{fml:基极--射极电流关系}
+    \begin{Equation}
+        \iB=\frac{1}{1+\beta}\iE-\iCBO
+    \end{Equation}
+    代入\fancyref{fml:BJT发射结的电流特性}和\fancyref{fml:BJT集电结的电流特性}
+    \begin{Equation}*
+        \iB=\frac{1}{1+\beta}\IES\qty[\e^{\vBE/nV_T}-1]+\ICS\qty[\e^{-(\vCE-\vBE)/nV_T}-1]\qedhere
+    \end{Equation}
+\end{Proof}\nopagebreak
+文献\cite{P1}对此处公式正确性的核验起到了一定的积极作用（教材未给出这两个公式）。\goodbreak
+
+接下来就要制图了，对于取定的$\vCE,\vBE$，分别绘制$\iB=f(\vBE)$和$\iC=f(\vCE)$的曲线。
+
+\begin{Figure}[BJT的特性曲线]
+    \begin{FigureSub}[BJT的输出特性]
+        \hspace{0.65cm}
+        \includegraphics{build/Chapter05B_01.fig.pdf}
+    \end{FigureSub}\\ \vspace{0.25cm}
+    \begin{FigureSub}[BJT的输入特性]
+        \hspace{0.65cm}
+        \includegraphics{build/Chapter05B_02.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+文献\cite{P2}对此处绘图时函数值的数量级的检验起到了一定积极作用。
+
+\subsubsection{BJT的输出特性的分析}
+\xref{fig:BJT的输出特性}所示的是BJT的输出特性，输出特性研究的是$\iC=f(\vCE)$，而$\vBE$为常数。输出特性的函数形态来自$\iCBO=-\ICS[\e^{-(\vCB)/nV_T}-1]$，先前在讨论BJT原理时，曾经提及BJT的集电结应当处于反偏状态，即$\vCB>0$，但这里这一点其实未必能满足，因为输出特性最终是关于$\vCE$的函数，而上述的$\vCB=\vCE-\vBE$，如果$\vCE$的坐标从$\vCE=0$开始画起
+\begin{itemize}
+    \item 当$\vCE<\vBE$时，有$\vCE<0$，集电结正偏，称为\uwave{饱和区}（Saturation Region）。
+    \item 当$\vCE>\vBE$时，有$\vCE>0$，集电结反偏，称为\uwave{放大区}（Active Region）。
+\end{itemize}
+
+以上均假定了$\vBE>0$，即此时发射结仍然是预期中的正偏。\goodbreak
+
+其实从函数的观点看$\iCBO=-\ICS[\e^{-(\vCE-\vBE)/nV_T}-1]$就是在原有的基础上将函数曲线向右偏移了$\vBE$的水平距离，因此，当$\vCE=0$时函数曲线并不过原点。相反，函数的变化趋势应当为：以一个与常值$\vBE$指数相关的负值$-\ICS[\e^{\vBE/nV_T}-1]$为起始值，随着$\vCE$的增长逐步趋于零（确切的说，应是趋于$\ICS$，但其可以近似为零）。不过这明显与我们在\xref{fig:BJT的输出特性}中所看到的不符，这是因为还有前半部分$(\beta/1+\beta)\iE$的影响，这是一个随$\vBE$指数增加的常数
+\begin{itemize}
+    \item $\vBE$越大，最终$\iC$随$\vCE$增大趋于的稳定值就越大，且稳定值与$\vBE$指数相关。
+    \item $\vBE$在前半部分给出的常数是$(\beta/1+\beta)\IES[\e^{\vBE/nV_T}-1]$，而后半部分的$\iCBO$在原点处的值为$-\ICS[\vBE/nV_T-1]$，两者其实是无法抵消的，但假如近似认为$(\beta/1+\beta)=1$，并且$\IES=\ICS$，那么两者就可以抵消，因此，各个输出曲线看起来是近似交于原点的。
+\end{itemize}
+
+至此，我们就比较好的解释了输出曲线的形态，但其实还有一个小问题，我们注意到，输出曲线其实都有一些上翘，输出曲线并没有真正的趋于定值。这立即让我们想起\xref{fig:沟道长度调制效应}，没错，仍然是厄利效应！从数学上，它的结果是$\iC$在原有基础上额外乘了$(1+\vCE/\VA)$，其中$\VA$即厄利电压。从物理原理上，当然，这里显然不会再是MOSFET中的沟道长度调制效应，而是所谓\uwave{基区宽度调制效应}（Base Width Modulation）。具体的说，当$\vCE$增大时，集电结的反偏电压$\vCB$也随之增大，使得集电结的宽度显著增加，而这，会导致两个直接的结果
+\begin{enumerate}
+    \item 集电结的宽度增加，基区向集电区的漂移变得更为容易了。
+    \item 集电结的宽度增加，基区的宽度就会被压缩，电子有更大的机会通过集区到达集电结。
+\end{enumerate}
+而这两个结果均将导致：发射极注入基区的电子，通过集电结的概率增加，在基区与空穴复合的概率减少，换言之，$\iC$增大，$\iB$减小，这就是为何此处$\iC$上额外乘了$(1+\vCE/\VA)$的原因，由于该过程中基区宽度发生了变化，因此，该效应也被形象的称为基区宽度调制效应。
+
+前面讨论的都是$\vBE>0$的情况，那$\vBE<0$呢？此时发射结将进入反偏状态
+\begin{itemize}
+    \item 若$\vCE>0$，此时集电结也是反偏的，两个反偏的PN结导致\uwave{截止区}（Cut-off Region）。
+    \item 若$\vCE<0$，此时集电结正偏，这时两个PN结分别处于正偏和反偏中，但是相较放大区，发射结和集电结的地位对调了，称为\uwave{反向放大区}，我们知道，BJT的结构形式上是对称的，但是掺杂浓度参照放大区的使用是不对称的，所以，这种状态下，BJT下仍然能工作，但由于掺杂浓度并不适配，其性能很差，因此通常我们不会使用反向放大区。
+\end{itemize}
+
+这里我们将BJT的四个工作区总结如下
+\begin{Table}[BJT的四个工作区]{lcc}
+<工作区&发射结状态&集电结状态\\>
+饱和区&正偏&正偏\\
+放大区&正偏&反偏\\
+截止区&反偏&反偏\\
+反向放大区&反偏&正偏\\
+\end{Table}
+
+这里也注意到，BJT的输出特性\xref{fig:BJT的输出特性}与MOSFET的输出特性\xref{fig:增强型NMOS的特性曲线}具有相似之处，两者都是先快速增长后趋于定值，因此，两者的输出特性在工作区划分上同样具有相似之处
+\begin{Table}[BJT和FET的工作区对比]
+<特征&BJT的称呼&MOSFET的称呼\\>
+快速增长的部分&饱和区&线性区（亦称可变电阻区）\\
+保持定值的部分&放大区&恒流区（亦称饱和区）\\
+恒为零的部分&截止区&截止区\\
+\end{Table}
+当然，两者实质上还是有差异的
+\begin{itemize}
+    \item BJT的输出特性曲线是负指数函数。
+    \item MOSFET的输出特性曲线是负的平方函数，并光滑衔接了一根直线。
+\end{itemize}
+由此也可看出，为何MOSFET中，使用“恒流区”而非更通行的“饱和区”的称呼，这就是因为饱和区在MOSFET和BJT中，表示的其实恰好是两个完全不同的工作区，有歧义。
+
+\subsubsection{BJT的输入特性的分析}
+\xref{fig:BJT的输入特性}所示的是BJT的输入特性，输入特性研究的是$\iB=f(\vBE)$，而$\vCE$为常数。输入特性的函数非常明确，两项都是关于$\vBE$的指数函数，第一项没有偏移，第二项有向右$\vCE$的偏移，第二项占主导地位，它的物理意义时，随着$\vBE$的不断增加，将使得集电结由放大区进入饱和区，我们看到的指数增加的$\iB$电流，其实来自$\vBE>\vCE$时集电结的正向导通。除此之外，更大的$\vCE$也会意味着更显著的基区宽度调制，换言之，更大的$\vCE$的$\iB$曲线会更向下一些。不过事实是，当$\vCE$增大超过$1\si{V}$后，再之后的输出特性曲线就基本相互重合了。
+
+
+\subsubsection{BJT的转移特性？}
+我们可能会疑惑，最为重要的转移特性呢？为什么这里没有讨论BJT的转移特性？
+
+MOSFET在恒流区的转移特性是
+\begin{Equation}
+    \iD=\Kn(\vGS-\VTN)^2
+\end{Equation}
+BJT在放大区的转移特性呢？其实，这不就是最开始的\xref{fml:BJT的转移特性方程}吗（放大区可忽略$\iCBO$）
+\begin{Equation}
+    \iC=\beta\iB
+\end{Equation}
+没错！尽管我们弯弯绕绕研究了半天BJT极为复杂的输入和输出的特性，但是与放大电路关系最为紧密的转移特性，却是这么简单，而且其实从一开始就有了。如果我们对比一下
+\begin{itemize}
+    \item BJT的转移特性是电流控制电流源，是线性关系，故转移系数即为$\beta$。
+    \item MOSFET的转移特性是电压控制电流源，是平方关系，故转移电导$\gm$需求导得到。
+\end{itemize}

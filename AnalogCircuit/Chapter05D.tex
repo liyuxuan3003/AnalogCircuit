@@ -1,0 +1,99 @@
+\section{BJT的小信号模型}
+BJT有很多小信号模型，这里仅介绍使用最广泛的\uwave{混合参数模型}（Hybird, H）。
+
+\subsection{BJT的H参数的引出}
+在\xref{fig:BJT的共射极接法}所示的双口网络，输入是$\vBE,\iB$，输出是$\vCE,\iC$，所谓的混合参数（H参数），就是指将输入和输出混合的作为自变量和因变量，具体的说，我们将考虑以下两个函数式\setpeq{H参数}
+\begin{Equation}
+    \vBE=f_1(\iB,\vCE)\qquad
+    \iC=f_2(\iB,\vCE)
+\end{Equation}
+
+而小信号模型的基础就是电压和电流间的微变关系，故对上式两端取全微分
+\begin{Gather}[12pt]
+    \dd{\vBE}=
+    \pdv{\vBE}{\iB}\dd{\iB}+
+    \pdv{\vBE}{\vCE}\dd{\vCE}\\
+    \dd{\iC}=
+    \pdv{\iC}{\iB}\dd{\iB}+
+    \pdv{\iC}{\vCE}\dd{\vCE}
+\end{Gather}
+此处的微分就是小信号中的微变量，而四个偏导数是四个常数，记为
+\begin{Equation}
+    \vbe=\hie\ib+\hre\vce\qquad
+    \ic=\hfe\ib+\hoe\vce
+\end{Equation}
+这里引入的$\hie,\hre,\hfe,\hoe$就是BJT共射极连接时的H参数。
+\begin{BoxDefinition}[BJT的H参数]
+    定义BJT的H参数为
+    \begin{Equation}
+        \he=
+        \begin{pmatrix}
+            \hie&\hre\\
+            \hfe&\hoe\\
+        \end{pmatrix}=
+        \begin{pmatrix}
+            \pdv*{\vBE}{\iB}&\pdv*{\vBE}{\vCE}\\
+            \pdv*{\iC}{\iB}&\pdv*{\iC}{\vCE}
+        \end{pmatrix}
+    \end{Equation}
+    其中$\hie,\hre,\hfe,\hoe$的意义依次为
+    \begin{enumerate}
+        \item $\hie$表示输入电阻，其中i--input。
+        \item $\hfe$表示正向电流传输比，其中f--forward。
+        \item $\hre$表示反向电流传输比，其中r--reverse。
+        \item $\hoe$表示输出电导，其中o--output。
+    \end{enumerate}
+\end{BoxDefinition}
+
+基于这种想法，BJT的小信号模型可以即\xref{fig:BJT的小信号模型}，两个受控源，两个电阻。
+
+\begin{Figure}[BJT的小信号模型]
+    \includegraphics[scale=0.9]{build/Chapter05D_01.fig.pdf}
+\end{Figure}
+
+\subsection{BJT的简化小信号模型}
+但很明显，上述四个H参数中没有一个是方便求的，在\xref{subsec:BJT的特性方程}中我们已经见识过BJT的输入和输出特性有多复杂，更别提还要将两者交叉，得到上面的$f_1,f_2$了，那怎么办呢？
+
+幸运的是，事实上，这四个参数的数量级大致为
+\begin{Equation}
+    h_e=\begin{pmatrix}
+        \hie&\hre\\
+        \hfe&\hoe\\
+    \end{pmatrix}\sim
+    \begin{pmatrix}
+        10^3\si{\ohm}&10^{-4}\si{\ohm}\\
+        10^2&10^{-5}\si{S}
+    \end{pmatrix}
+\end{Equation}
+因此，其中$\hre$和$\hoe$其实完全可以忽略，我们只需要考虑$\hie,\hfe$即可。
+
+对于$\hfe$，我们知道它是正向电流传输比，但细想，这其实不就是BJT的电流转移特性吗？根据\fancyref{fml:BJT的转移特性方程}，在放大区转移特性为$\iC=\beta\iB$，因此$\hfe$其实就是
+\begin{BoxFormula}[H参数的正向电流传输比]
+    H参数中的$\hfe$满足
+    \begin{Equation}
+        \hfe=\beta
+    \end{Equation}
+\end{BoxFormula}
+
+对于$\hie$，不妨也可以记为基射电阻$\rbe$，有理论证明它符合以下公式。
+\begin{BoxFormula}[H参数的输入电阻]
+    H参数中的$\hie$满足
+    \begin{Equation}
+        \hie=\rbe=\rbbx+(1+\beta)(\re+\reex)
+    \end{Equation}
+    其中
+    \begin{itemize}
+        \item $\rbbx$表示BJT基区的体电阻。
+        \item $\reex$表示BJT发射区的体电阻。
+        \item $\re$表示BJT发射结的电阻。
+    \end{itemize}
+\end{BoxFormula}
+而实际情况是，通常$\rbbx$可以视为$200\si{\ohm}$，而$\reex$只有几欧可以忽略，而$\re$作为发射结的电阻，根据\fancyref{fml:二极管的特性方程}，常温下可以求得$\re=nV_T/\IE=26\si{mV}/\IE$，故
+\begin{Equation}
+    \rbe=200\si{\ohm}+(1+\beta)\frac{26\si{mV}}{\IE}
+\end{Equation}
+这样我们就得到了比较务实的小信号模型
+\begin{Figure}[BJT的简化小信号模型]
+    \includegraphics[scale=0.9]{build/Chapter05D_02.fig.pdf}
+\end{Figure}
+但需要注意，由于使用概率$\iC=\beta\iB$，因此简化模型只能用于放大区。

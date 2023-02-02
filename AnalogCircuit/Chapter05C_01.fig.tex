@@ -1,0 +1,20 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+    \path (0,0) node[npn,name=b] {};
+
+    \path (b.east) node[right] {T};
+
+    \draw (b.B) to[short,-o,f<=$\iB$] ++(-1.5,0) coordinate (B) node[left] {b};
+    \draw (b.E) to[short,-*] ++(0,-1.5)
+    coordinate (E) node[below] {e};
+    \draw (b.C) to[short] ++(0,1.5)
+    to[short,-o,f_=$\iC$] ++(1.5,0) coordinate (C)
+    node[right] {c};
+    \draw (E) to[short,-o] (E-|B) node[left] {$-$};
+    \draw (E) to[short,-o] (E-|C) node[right] {$-$};
+    \path ($(B)!0.5!(E-|B)$) node {$\vBE$};
+    \path ($(C)!0.5!(E-|C)$) node {$\vCE$};
+\end{tikzpicture}
+\end{document}

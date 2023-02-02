@@ -54,15 +54,15 @@
 \begin{scope}
     \clip (-0.1,-0.1) rectangle (9,5);
 
-    \begin{axis}[samples=2000,domain=0:1,restrict y to domain=0:1.01,anchor=origin,x=7.5cm,y=5cm,tick style={draw=none},axis line style={draw=none},xtick=\EMPTY,ytick=\EMPTY]
-        \foreach \vx in {0,1,10}
+    \begin{axis}[samples=2000,domain=0:1,restrict y to domain=0:1.05,anchor=origin,x=7.5cm,y=5cm,tick style={draw=none},axis line style={draw=none},xtick=\EMPTY,ytick=\EMPTY]
+        \foreach \vx in {0,0.1,1}
         {
-            \addplot[plt]plot (\x,{0.85*((1/50)*1e-5*(e^(\x/0.026)-1)*(1+\vx/15)+1e-5*(e^(-(\vx-\x)/0.026)-1))});
+            \addplot[plt]plot (\x,{0.85*((1/50)*1e-5*(e^(\x/0.026)-1)+1e-5*(e^(-(\vx-\x)/0.026)-1))});
         }
     \end{axis}
 \end{scope}
 
-\path (4,3) node[right] {\small $\vCE=0,1,10\si{V}$};
+\path (4,3) node[right] {\small $\vCE=0.0\si{V},~0.1\si{V},~1.0\si{V}$};
 
 \end{tikzpicture}
 \end{document}

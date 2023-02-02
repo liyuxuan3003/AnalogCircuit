@@ -1,0 +1,42 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\path (0,0) coordinate (O)
+    node[npn,name=n] {};
+
+\path (n.G) node[above] {b};
+\path (n.D) node[left]  {c};
+\path (n.S) node[left]  {e};
+
+\path (n.D) ++(0,1.5) coordinate (Atemp)
+    coordinate(A4);
+
+\draw (n.S)
+    to[R=$\Rex$,f=$\IE$] ++(0,-2.5)
+    coordinate (A1)
+    node[ground] {};
+
+\draw (A4) to[short,f=$\IC$] (n.D);
+
+\draw (A4)
+    to[R=$\Rc$,-*] ++(0,2.5)
+    coordinate (B1)
+    to[short] ++(-3,0)
+    coordinate (B2)
+    to[R=$R_\text{b1}$,i=$I_1$] (B2|-n.G)
+    coordinate (B3)
+    to[short,-o] ++(1,0) node[below] {M}
+    to[short,f=$\IB$] (n.G);
+
+\draw (B1) to[short,-o] ++(1,0) node[right] {$\VCC$};
+
+\draw (B3)
+    to[R=$R_\text{b2}$,i=$I_2$,*-] (B3|-A1)
+    coordinate (C1)
+    to[short,-o] ++(1,0) node[below] {N}
+    to[short,-*] (A1);
+
+\end{tikzpicture}
+\end{document}

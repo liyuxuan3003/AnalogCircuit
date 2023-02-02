@@ -1,0 +1,38 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw (0,0) coordinate (A1)
+node[above] {b}
+node[below] {$+$}
+to[R=$\hie$,o-,i=$\ib$] ++(3,0)
+coordinate (A2)
+to[cvsource,l_=$\hre\vce$,invert] ++(0,-4)
+coordinate (A3)
+to[short,-o] (A3-|A1)
+coordinate (A4)
+node[above] {$-$};
+
+\draw (A2) ++(1.5,0) coordinate (B2)
+++(2,0)coordinate (B1)
+++(1.5,0)coordinate (B0)
+node[above] {c}
+node[below] {$+$}
+to[short,i_=$\ic$,o-] (B1)
+to[short] (B2)
+to[cisource,l=$\hfe\ib$] (B2|-A3)
+coordinate (B3)
+to[short,-o] (B0|-A3)
+coordinate (B4)
+node[above] {$-$};
+
+\draw (A3) to[short,*-*] (B3) node[below] {e};
+
+\draw (B1) to[R=$\hoe^{-1}$,*-*] (B1|-B4);
+
+\path ($(A1)!0.5!(A4)$) node {$\vbe$};
+\path ($(B0)!0.5!(B4)$) node {$\vce$};
+ 
+\end{tikzpicture}
+\end{document}
