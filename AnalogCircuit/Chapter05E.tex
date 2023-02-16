@@ -22,7 +22,7 @@ BJT同样可以构成三类放大电路：共射，共集、共基。但这里�
     \end{Equation}
     基射的直流偏置电压为
     \begin{Equation}
-        \VBE=\frac{R_\text{b2}}{R_\text{b1}+R_\text{b2}}\VCC-\IE\Rex
+        \VBE=\frac{R_\text{b2}}{R_\text{b1}+R_\text{b2}}\VCC-\IE\Rex-\IB\qty(R_\text{b1}\parallel R_\text{b2})
     \end{Equation}
     集射的直流偏置电压为
     \begin{Equation}
@@ -64,7 +64,7 @@ BJT同样可以构成三类放大电路：共射，共集、共基。但这里�
     \end{Equation}
     稍作整理
     \begin{Equation}&[5]
-        \IB=\frac{\VTH-\VBE}{\RTH+(1+\beta)\Re}=
+        \IB=\frac{\VTH-\VBE}{\RTH+(1+\beta)\Rex}=
         \frac{\qty[R_\text{b2}/(R_\text{b1}+R_\text{b2})]\VCC-\VBE}{(R_\text{b1}\parallel R_\text{b2})+(1+\beta)\Rex}
     \end{Equation}
     这样就得到了$\IB$，但其表达式中仍然包含未知的$\VBE$。
@@ -83,7 +83,7 @@ BJT同样可以构成三类放大电路：共射，共集、共基。但这里�
 
     基射的直流偏置电压$\VBE$显然为（$\IE=(1+\beta)\IB$）
     \begin{Equation}&[6]
-        \VBE=\frac{R_\text{b2}}{R_\text{b1}+R_\text{b2}}\VCC-\IE\Rex
+        \VBE=\frac{R_\text{b2}}{R_\text{b1}+R_\text{b2}}\VCC-\IE\Rex-\IB\RTH
     \end{Equation}
     即$\VBE$中仍然包含$\IB$，故$\VBE,\IB$的实际求出需要解一个方程。
 

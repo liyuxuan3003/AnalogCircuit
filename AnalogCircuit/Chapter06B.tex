@@ -1,0 +1,64 @@
+\section{MOSFET差分放大电路}
+
+在\xref{subsec:差模信号和共模信号}中，我们已经引入过差模信号和共模信号的概念，也已经论述过为何要“放大差模信号，抑制共模信号”，即避免由温度导致的零点漂移问题，但差分放大是如何实现的呢？\goodbreak
+
+如\xref{fig:MOSFET差分放大电路}就是\uwave{MOSFET差分放大电路}，整体上，它相当于两个对称的共源放大电路，使用的两个MOS管要求参数完全相同，两个MOS管也都要工作在恒流区，两个输入端$v_\text{i1},v_\text{i2}$进行差分输入，输出端$\vvo$称为双端输出，输出端$v_\text{o1},v_\text{o2}$则称为单端输出。通过\xref{subsec:差模信号和共模信号}的讨论，我们知道，双端输入总是能视为差模$\pm\vid/2$和共模信号$\vic$的叠加，而差分放大电路的意义就在于，它能在正常放大差模信号的同时避免共模信号的干扰，这是通常放大不具备的。
+
+\begin{Figure}[MOSFET差分放大电路]
+    \includegraphics[scale=0.9]{build/Chapter06A_02.fig.pdf}
+\end{Figure}
+
+我们主要考虑双端输出$\vvo$的情形，双端输出比单端输出具有更好的共模抑制。
+
+\begin{Figure}[MOSFET差分放大电路的交流分析]
+    \begin{FigureSub}[差模输入]
+        \includegraphics[scale=0.6]{build/Chapter06A_03.fig.pdf}
+    \end{FigureSub}
+    \hspace{0.5cm}
+    \begin{FigureSub}[共模输入]
+        \includegraphics[scale=0.6]{build/Chapter06A_04.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+我们的分析思路如下，在\xref{fig:差模输入}和\xref{fig:共模输入}中，我们分别考虑差模输入和共模输入在单独作用时的交流通路（此时直流电源视为接地，而电流源以$\ro$代替），计算差模增益和共模增益。\setpeq{差分放大}
+
+\subsection{差模增益}
+现在，我们计算差模增益
+\begin{Equation}&[1]
+    \Avd=\frac{\vod}{\vid}=\frac{v_\text{o1}-v_\text{o2}}{v_\text{i1}-v_\text{i2}}
+\end{Equation}
+由于差模输入反相，且放大电路完全对称
+\begin{Equation}&[2]
+    v_\text{i1}=-v_\text{i2}\qquad
+    v_\text{o1}=-v_\text{o2}
+\end{Equation}
+除此之外，源极电流$i_\text{s1},i_\text{s2}$的变化也是相反的，因此$\ro$上没有电流，相当于源极接地。
+
+将\xrefpeq{2}代入\xrefpeq{1}
+\begin{Equation}
+    \Avd=\frac{2v_\text{o1}}{2v_\text{i1}}=\frac{v_\text{o1}}{v_\text{i1}}
+\end{Equation}
+这里$v_\text{i1}$是栅源电压（考虑到源极接地），而$v_\text{o1}$是漏源电压
+\begin{Equation}
+    \Avd=\frac{v_\text{o1}}{v_\text{i1}}=\frac{(-i_\text{d1}R_\text{d1})}{v_\text{i1}}=-\frac{i_\text{d1}}{v_\text{i1}}R_\text{d1}=-g_\text{m1} R_\text{d1}
+\end{Equation}
+这里因为两边是对称的，参数相同，可以简记为
+\begin{Equation}
+    \Avd=-\gm\Rd
+\end{Equation}
+由此可见，差分放大电路对差模信号的增益与共源放大电路的增益是一致的。
+
+\subsection{共模输入}
+现在，我们计算共模增益
+\begin{Equation}&[3]
+    \Avc=\frac{\voc}{\vic}=\frac{v_\text{o1}-v_\text{o2}}{\vic}
+\end{Equation}
+由于共模输入相同，且放大电路完全对称
+\begin{Equation}&[4]
+    v_\text{i1}=v_\text{i2}=v_\text{ic}\qquad
+    v_\text{o1}=v_\text{o2}
+\end{Equation}
+将\xrefpeq{4}代入\xrefpeq{3}
+\begin{Equation}
+    \Avc=0
+\end{Equation}
+由此可见，差分放大电路对共模信号的增益为零，换言之，理想情况下，差分放大电路的共模抑制比$\KCMR=\infty$为无穷大，当然，实际中由于两边的MOS管未必是完全对称的，共模抑制比未必能达到无穷大，但仍然是非常可观的。除此之外，即便是理想情况，如果使用了单端输出而不是双端输出，那么共模增益也将不再为零，但共模增益仍然是远小于差模增益的。

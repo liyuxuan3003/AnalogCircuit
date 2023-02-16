@@ -1,0 +1,51 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw (0,0) coordinate (VDD)
+    node[above] {$+\VDD$}
+    to[short,o-*] ++(0,-0.75)
+    coordinate (VDD');
+
+\draw (VDD') -- ++(-2.5,0) coordinate (A1)
+    to[R=$R$,f=$\IREF$] ++(0,-3.5)
+    coordinate (A2)
+    node[nfet,anchor=D,xscale=-1,name=Afet] {};
+
+\draw (Afet.B) -- ++(-0.5,0) |- (Afet.S) node[circ] {} node[below left] {$\text{s}_1$};
+
+\draw (VDD') -- ++(+2.5,0) coordinate (B1)
+    to[R=$\RL$,f_=$\IO$] (B1|-A2)
+    coordinate (B2)
+    node[nfet,anchor=D,name=Bfet] {};
+
+\draw (Bfet.B) -- ++(+0.5,0) |- (Bfet.S) node[circ] {} node[below right] {$\text{s}_2$};
+
+\draw (Bfet.G)--(Afet.G);
+
+\draw (Bfet.S) -- ++(0,-1) coordinate (VSS1) -| (Afet.S);
+
+\path (VSS1-|Afet.S) coordinate (VSS2);
+
+\draw ($(VSS1)!0.5!(VSS2)$) coordinate (VSS') node[above] {$-$} to[short,*-o] ++(0,-0.75) node[below] {$-\VSS$};
+
+\draw (Afet.D) node[left] {$\text{d}_1$} node[circ] {} -| ($(Afet.G)!0.5!(Bfet.G)$) node[circ] {} coordinate (Gx) node[below] {$+$} node[above right] {g};
+
+\path ($(Gx)!0.5!(VSS')$) node {$\VGS$};
+
+\path (Bfet.D) node[right] {$\text{d}_2$} node[circ] {};
+
+\path (Afet.west) node[below] {$\text{T}_1$};
+\path (Bfet.west) node[below] {$\text{T}_2$};
+
+\path (Afet.D) ++(-1,0) coordinate(AD') node {$+$};
+\path (Afet.S) ++(-1,0) coordinate(AS') node {$-$};
+\path ($(AD')!0.5!(AS')$) node {$V_\text{DS1}$};
+
+\path (Bfet.D) ++(+1,0) coordinate(BD') node {$+$};
+\path (Bfet.S) ++(+1,0) coordinate(BS') node {$-$};
+\path ($(BD')!0.5!(BS')$) node {$V_\text{DS2}$};
+
+\end{tikzpicture}
+\end{document}

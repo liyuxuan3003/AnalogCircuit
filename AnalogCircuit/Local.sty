@@ -1,5 +1,7 @@
 \ProvidesPackage{Local}
 
+\RequirePackage{pgfplots}
+
 \ctikzset{logic ports=ieee}
 
 %% V,v
@@ -20,6 +22,7 @@
 \newcommand{\VCC}{V_\text{CC}}
 \newcommand{\VDD}{V_\text{DD}}
 \newcommand{\VGG}{V_\text{GG}}
+\newcommand{\VSS}{V_\text{SS}}
 
 \newcommand{\Vth}{V_\text{th}}
 \newcommand{\VTH}{V_\text{TH}}
@@ -57,6 +60,9 @@
 
 \newcommand{\vbe}{v_\text{be}}
 \newcommand{\vce}{v_\text{ce}}
+
+\newcommand{\vod}{v_\text{od}}
+\newcommand{\voc}{v_\text{oc}}
 
 %% I,i
 \newcommand{\iis}{i_\text{s}}
@@ -99,6 +105,13 @@
 \newcommand{\IE}{I_\text{E}}
 \newcommand{\IC}{I_\text{C}}
 \newcommand{\IB}{I_\text{B}}
+
+\newcommand{\IREF}{I_\text{REF}}
+
+\newcommand{\IO}{I_\text{O}}
+
+\newcommand{\ioc}{i_\text{oc}}
+\newcommand{\iod}{i_\text{od}}
 
 %% R,r
 \newcommand{\Rsi}{R_\text{si}}

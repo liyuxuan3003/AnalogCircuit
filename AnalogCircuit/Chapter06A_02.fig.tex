@@ -1,0 +1,77 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+    \draw (0,0) coordinate (VDD)
+    node[above] {$+\VDD$}
+    to[short,o-*] ++(0,-0.75)
+    coordinate (VDD');
+
+\draw (VDD') -- ++(-2.5,0) coordinate (A1)
+    to[R=$R_\text{d1}$] ++(0,-2.5)
+    coordinate (A2')
+    to[short] ++(0,-1)
+    coordinate (A2)
+    node[nfet,anchor=D,name=Afet] {};
+
+\draw (Afet.B) -- ++(+0.5,0) |- (Afet.S) node[circ] {} node[below left] {$\text{s}_1$};
+
+\draw (VDD') -- ++(+2.5,0) coordinate (B1)
+    to[R=$R_\text{d2}$] (B1|-A2')
+    coordinate (B2')
+    to[short] ++(0,-1)
+    coordinate (B2)
+    node[nfet,anchor=D,xscale=-1,name=Bfet] {};
+
+\draw (Bfet.B) -- ++(-0.5,0) |- (Bfet.S) node[circ] {} node[below right] {$\text{s}_2$};
+
+\path (Bfet.D) ++(0,0.5) node[right] {$\text{d}_2$} coordinate (BD') node[circ] {};
+\path (Afet.D) ++(0,0.5) node[left ] {$\text{d}_1$} coordinate (AD') node[circ] {};
+
+\draw 
+    (AD') 
+    to[short,*-o]
+    ($(AD')!0.3!(BD')$) coordinate (Da)
+    node[above] {$+$}
+    node[below] {\scriptsize $+$}
+    to[open]
+    ($(AD')!0.7!(BD')$) coordinate (Db)
+    node[above] {$-$}
+    node[below] {\scriptsize $+$}
+    to[short,o-*] 
+    (BD');
+
+\path ($(Da)!0.5!(Db)$) node {$\vvo$};
+
+\path (Da) -- ++(0,-1.5) node[above] {\scriptsize $-$} coordinate (Da') node[ground] {} node[ocirc] {};
+
+\path (Db) -- ++(0,-1.5) node[above] {\scriptsize $-$} coordinate (Db') node[ground] {} node[ocirc] {};
+
+\path ($(Da)!0.5!(Da')$) node {$v_\text{o1}$};
+
+\path ($(Db)!0.5!(Db')$) node {$v_\text{o2}$};
+
+\draw (Afet.G) node[above] {$\text{g}_1$} to[short,-o] ++(-0.5,0) node[left]  {$v_\text{i1}$} coordinate (Vi1);
+\draw (Bfet.G) node[above] {$\text{g}_2$} to[short,-o] ++(+0.5,0) node[right] {$v_\text{i2}$} coordinate (Vi2);
+
+\draw (Bfet.S) -- ++(0,-1) coordinate (VSS1) -| (Afet.S);
+
+\path (VSS1-|Afet.S) coordinate (VSS2);
+
+\draw ($(VSS1)!0.5!(VSS2)$) coordinate (VSS') to[isource,l=$\IO$,*-o] ++(0,-2.5) node[below] {$-\VSS$} coordinate(VSS);
+
+\draw (Vi1) node[ocirc] {}
+    to[vsource,l_=$+\vid/2$,invert] ++(0,-2)
+    coordinate (Vi1')
+    to[vsource,l_=$\vic$,invert] (Vi1'|-VSS)
+    node[ground] {};
+
+\draw (Vi2) node[ocirc] {}
+    to[vsource,l=$-\vid/2$,invert] ++(0,-2)
+    coordinate (Vi2')
+    to[vsource,l=$\vic$,invert] (Vi2'|-VSS)
+    node[ground] {};
+
+\end{tikzpicture}
+\end{document}
