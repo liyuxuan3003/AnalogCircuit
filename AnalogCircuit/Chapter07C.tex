@@ -1,0 +1,108 @@
+\section{负反馈放大电路增益的一般表达式}
+本节我们要基于\xref{fig:反馈放大电路的组成框图}，推导闭环增益的一般表达式，在此之前，明确一些定义。
+\begin{BoxDefinition}[净输入信号]
+    基本放大电路的净输入信号为
+    \begin{Equation}
+        \xid=\xxi-\xf
+    \end{Equation}
+\end{BoxDefinition}
+\begin{BoxDefinition}[开环增益]
+    基本放大电路的增益，即\uwave{开环增益}为
+    \begin{Equation}
+        A=\frac{\xxo}{\xid}
+    \end{Equation}
+\end{BoxDefinition}
+\begin{BoxDefinition}[闭环增益]
+    反馈放大电路的增益，即\uwave{闭环增益}为
+    \begin{Equation}
+        \Af=\frac{\xxo}{\xxi}
+    \end{Equation}
+\end{BoxDefinition}
+\begin{BoxDefinition}[反馈系数]
+    \uwave{反馈系数}定义为
+    \begin{Equation}
+        F=\frac{\xf}{\xxo}
+    \end{Equation}
+\end{BoxDefinition}
+闭环增益$\Af$可以用开环增益$A$和反馈系数$F$表示
+\begin{BoxFormula}[闭环增益公式]
+    闭环增益可以表示为
+    \begin{Equation}
+        \Af=\frac{A}{1+AF}
+    \end{Equation}
+    闭环增益在$(1+AF)\gg 1$时，可以近似认为仅取决于$F$
+    \begin{Equation}
+        \Af=\frac{1}{F}
+    \end{Equation}
+    其中，通常将$AF$称为\uwave{环路增益}，而将$1+AF$称为\uwave{反馈深度}。
+\end{BoxFormula}
+
+\begin{Proof}
+    根据\fancyref{def:闭环增益}和\fancyref{def:净输入信号}
+    \begin{Equation}&[1]
+        \Af=\frac{\xxo}{\xxi}=\frac{\xxo}{\xid+\xf}
+    \end{Equation}
+    根据\fancyref{def:开环增益}
+    \begin{Equation}&[2]
+        \Af=\frac{\xxo}{\xxo/A+F\xxo}
+    \end{Equation}
+    将\xrefpeq{2}上下同乘$A$，并同除$\xxo$
+    \begin{Equation}&[3]
+        \Af=\frac{A}{1+AF}
+    \end{Equation}
+    而当$1+AF\gg 1$时，可以近似认为$1+AF=AF$，故此时$\Af=1/F$。
+\end{Proof}
+
+现在我们分几种情况对$\Af$的表达式进行讨论
+\begin{enumerate}
+    \item $1+AF>1$，则$\Af<A$，即引入反馈后，增益下降，这是负反馈的结果。
+    \item $1+AF\gg 1$，则闭环增益$\Af$仅取决于反馈系数了，而与开环增益的具体数值无关，我们称之为\uwave{深度负反馈}，实际上，运算放大器的反馈就是典型的深度负反馈，我们知道，运算放大器自身的开环增益总是无穷大，但接入反馈后增益就完全取决于$R_1,R_2$的关系了。
+    \item $1+AF<1$，则$\Af>A$，即引入反馈后，增益增大，这是正反馈的结果。
+    \item $1+AF=0$，则$\Af\to\infty$，即，放大电路在没有输入信号时，也有输出信号，产生自激振荡，这就使得放大电路无法正常工作，但也可以利用这种自激振荡构成一个振荡器。
+\end{enumerate}
+
+\subsection{深度负反馈下的近似}
+我们特别感兴趣的是深度负反馈的情形，如果作出恰当的近似，这将显著简化电路分析。
+
+我们知道，运算放大器具有“虚短”和“虚端”性质，但实际上，这并不是运算放大器独有的特性，而是深度负反馈的普遍结果，下面我们将从深度负反馈的定义出发推演出这个结构。
+
+根据\fancyref{def:闭环增益}和\fancyref{def:反馈系数}
+\begin{Equation}
+    \Af=\frac{\xxo}{\xxi}\qquad
+    \frac{1}{F}=\frac{\xxo}{\xf}
+\end{Equation}
+根据\fancyref{fml:闭环增益公式}，在深度负反馈调节下
+\begin{Equation}
+    \Af=\frac{1}{F}
+\end{Equation}
+这就表明
+\begin{Equation}
+    \xxi=\xf
+\end{Equation}
+或者
+\begin{Equation}
+    \xid=\xxi-\xf=0
+\end{Equation}
+这就是深度负反馈的两虚条件，取决于输入端是串联反馈还是并联反馈，它有不同表现。
+
+\begin{BoxProperty}[串联深度负反馈的两虚条件]
+    串联负反馈中，输入端电压求和，在深度负反馈下，有虚短
+    \begin{Equation}
+        \vid=\vvi-\vf=0
+    \end{Equation}
+    进而，由$\iid=\vid\ri^{-1}$，有虚断
+    \begin{Equation}
+        \iid=0
+    \end{Equation}
+\end{BoxProperty}
+\begin{BoxProperty}[并联深度负反馈的两虚条件]
+    并联负反馈中，输入端电流求和，在深度负反馈下，有虚断
+    \begin{Equation}
+        \iid=\iii-\iif=0
+    \end{Equation}
+    进而，由$\iid=\vid\ri$，有虚断
+    \begin{Equation}
+        \vid=0
+    \end{Equation}
+\end{BoxProperty}
+过去运放中我们熟悉的“虚短”和“虚断”是这里的串联深度负反馈的情形。

@@ -1,0 +1,35 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw[gray,ultra thin] (-0.75,-5.75) rectangle (8.5,0.5);
+    
+\draw (0,0) coordinate (O) node[left] {$\vI$}
+    to[short,o-] ++(2,0)
+    to[short]++(1,0)
+    node[op amp,anchor=+,noinv input up,name=A] {A};
+
+\draw (A.out) 
+    to[short] ++(1,0) coordinate (A1)
+    to[short,f=$\iO$] ++(1,0) coordinate (A2);
+
+\draw (A.-) 
+    to[short] ++(-1,0) coordinate (B1)
+    to[short] ++(0,-2) coordinate (B2)
+    node[left] {$\vF$}
+    to[short] (B2-|A2)
+    coordinate (B3)
+    to[R=$\RL$,*-] (A2);
+
+% \draw (B3) to[short,-o] ++(1,0) coordinate (B4);
+
+
+\draw (B3) 
+    to[R,l_=$\Rf$,*-] ++(0,-2) node[ground] {};
+
+\path ($(A.+)!0.5!(A.-)$) node{$\vID$};
+
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw[gray,ultra thin] (-0.75,-5.75) rectangle (8.5,2.5);
+    
+\draw (0,0) coordinate (O)
+    to[short,o-,f=$\iI$] ++(2,0)
+    coordinate (O')
+    to[short,f=$\iID$] ++(1,0)
+    node[op amp,anchor=-,name=A] {A};
+
+\draw (A.out) 
+    to[short,f=$\iO$] ++(1,0) coordinate (A1);
+
+\draw (A.+) 
+    to[short] ++(-1,0) coordinate (B1)
+    to[short] ++(0,-2) coordinate (B2)
+    to[short] ++(0,-2) node[ground] {};
+
+\draw (A1) to[R=$\RL$] (A1|-B2)
+    coordinate (C1)
+    to[R=$\Rf$] ++(0,-2)
+    node[ground]{};
+
+\draw (C1) 
+    to[short,*-] ++(1,0)
+    coordinate (C2)
+    to[short] ++(0,4.5)
+    coordinate (C3)
+    to[R,l_=$R_2$,f<_=$\iF$] (C3-|O')
+    to[short,-*] (O'); 
+
+\end{tikzpicture}
+\end{document}

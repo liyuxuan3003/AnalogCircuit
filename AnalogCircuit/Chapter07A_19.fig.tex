@@ -1,0 +1,27 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\path (0,0) node[npn,name=BJT] {};
+
+\draw (BJT.B) node[above] {b}
+    node[below,red] {$(+)$}
+    to[short,-o] ++(-1,0);
+    
+\draw (BJT.C) node[left] {c}
+    node[right,red] {$(-)$}
+    to[short,-o] ++(0,1.5);
+
+\draw (BJT.E) node[left] {e}
+    node[right,red] {$(+)$}
+    to[short,-o] ++(0,-1.5);
+
+% \draw (A.+) node[above,red] {$(+)$} to[short,-o] ++(-1,0);
+
+% \draw (A.-) node[above,red] {$(-)$} to[short,-o] ++(-1,0);
+
+% \draw (A.out) node[above,red] {$(+)$} to[short,-o] ++(+1,0);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,44 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw (0,0) coordinate (O)
+    node[left] {$\vI$}
+    to[R=$R_1$,o-] ++(2,0)
+    coordinate (O')
+    to[short] ++(0.5,0)
+    node[op amp,anchor=+,name=A1] {$\text{A}_1$};
+
+\draw (A1.out)
+    to[R=$R_3$] ++(3,0)
+    node[op amp,anchor=-,name=A2] {$\text{A}_2$};
+
+\draw (A2.out)
+    to[short] ++(1,0)
+    coordinate (A2')
+    to[short,-o] ++(1,0)
+    node[right] {$\vO$};
+
+\draw (A2')
+    to[short,*-] ++(0,2) coordinate (P1)
+    to[R,l_=$R_5$] (P1-|A2.-)
+    to[short,-*] (A2.-);
+
+\draw (A2')
+    to[short] ++(0,-3.5) coordinate (Q1)
+    to[short] ++(-0.5,0)
+    to[R,l_=$R_2$] (Q1-|O')
+    to[short,-*] (O');
+
+\draw (A2.+) to[short] ++(-0.5,0)
+    to[R=$R_4$] ++(0,-1.75)
+    node[ground] {};
+
+\draw (A1.-) to[short] (A1.--|O')
+    coordinate (A1')
+    to[short] (A1'|-P1)
+    -| (A1.out) node[circ] {};
+
+\end{tikzpicture}
+\end{document}

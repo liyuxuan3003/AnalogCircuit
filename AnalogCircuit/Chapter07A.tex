@@ -1,0 +1,127 @@
+\section{反馈的基本概念}
+
+\subsection{反馈的定义}
+在电子电路中，所谓\uwave{反馈}（Feedback），是指将电路输出电量的一部分通过反馈网络，用一定的方式送回到输入回路，以影响输入电量的过程。反馈体现了输出信号对输入信号的反作用
+
+在前面各章中，虽然没有具体介绍反馈，但在许多电路中我们其实已经有意无意的引入过反馈，例如在\xref{sec:基本线性运放电路}中的同相放大电路和反相放大电路就是典型的反馈，而\xref{subsec:带源极电阻的共源极放大电路}中引入的源极电阻的目的就是为了稳定静态工作点，这也是反馈。这类通过外接电路元件产生的反馈称为\uwave{外部反馈}。有些元件内部也存在反馈，例如在\xref{sec:BJT的小信号模型}中我们曾介绍了BJT的H参数模型，尽管很快被简化，但最初的完整模型中，在输入回路中确实存在一个受到输出$\vce$控制的受控电压源$\hre\vce$，这类存在器件内部的反馈称为\uwave{内部反馈}或\uwave{寄生反馈}，其作用很弱，通常是可以忽略的，但总的说是有害的，应尽量避免。本章讨论的都是放大电路中的外部反馈。
+
+\begin{Figure}[反馈放大电路的组成框图]
+    \includegraphics[scale=0.9]{build/Chapter07A_01.fig.pdf}
+\end{Figure}
+
+如\xref{fig:反馈放大电路的组成框图}所示，引入反馈的放大电路称为\uwave{反馈放大电路}，它由放大电路A和反馈电路F两个部分组成。其中，$\xI$为输入信号，$\xO$为输出信号，$\xF$是反馈信号，$\xID$则是代表基本放大电路A的净输入信号，它实际上是输入信号$\xI$和反馈信号$\xF$叠加的结果。\xref{fig:反馈放大电路的组成框图}并不是通常的电路图，它的连线和箭头只是代表了信息流向，这些信号$x$，可以是电压，可以是电流，取决于信号量的具体类型，输出端的采样方式将不同，输入端的叠加方式也将不同，\xref{fig:反馈放大电路的组成框图}中的叠加元件只是代表了一种抽象的叠加意义，实际上反馈信号和输入信号未必是这样简单的连接到一个节点上，同样输出部分的采样也未必是从一个节点引出这么简单，都需要具体讨论。
+
+通常我们可以简化认为，电量的传输是单向的
+\begin{itemize}
+    \item 正向传输（放大）仅通过放大电路A进行。
+    \item 反向传输（反馈）仅通过反馈电路F进行。
+\end{itemize}
+这样我们可以分别定义
+\begin{Equation}
+    A=\frac{\xO}{\xID}\qquad
+    F=\frac{\xF}{\xO}
+\end{Equation}
+其中，$A$为基本放大电路A的增益，$F$为反馈电路F传输系数，也称为反馈系数。
+
+由此可见，判断一个放大电路中是否存在反馈，只要看该电路的输出与输入之间是否存在反馈通路，如果存在反馈通路，则构成反馈，称为\uwave{闭环}，如果不存在反馈通路，称为\uwave{开环}。
+
+\begin{Figure}[反馈电路的判断示例]
+    \hspace{0.25cm}
+    \begin{FigureSub}[闭环电路]
+        \includegraphics[scale=0.8]{build/Chapter07A_02.fig.pdf}
+    \end{FigureSub}
+    \hspace{0.5cm}
+    \begin{FigureSub}[开环电路]
+        \includegraphics[scale=0.8]{build/Chapter07A_03.fig.pdf}
+    \end{FigureSub}\\
+    \vspace{0.25cm}
+    \begin{FigureSub}[多级放大电路]
+        \includegraphics[scale=0.8]{build/Chapter07A_04.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+
+但需要注意的是，反馈通路是否存在需要仔细甄别的，例如\xref{fig:闭环电路}中就存在$R_2,R_1$反馈通路，而\xref{fig:开环电路}中虽然好像也有一条线从输出连回到输入，但仔细观察就可以发现，反馈被接地了，无论输出如何变化，反馈$\vF$均为地，更普遍的说，\empx{地线和电源线不能构成反馈通路}。
+
+\xref{fig:多级放大电路}所示的是一个由两个运放构成的多级放大电路
+\begin{itemize}
+    \item 第一级为同相放大电路（电压跟随器），它的反馈通路是输出和输入间的导线。
+    \item 第二级为反向放大电路，它的反馈通路是$R_5$电阻。
+    \item 在整个放大电路的输出和输入间，也存在一条$R_2$的反馈通路。
+\end{itemize}
+通常，称每级放大电路各自存在的反馈为\uwave{局部反馈}，称跨级的反馈为\uwave{级间反馈}。
+
+\subsection{直流反馈与交流反馈}
+放大电路中，既有直流分量，也有交流分量，因此必然由直流反馈和交流反馈之分
+\begin{itemize}
+    \item 存在于直流通路中的反馈称为\uwave{直流反馈}，直流反馈影响静态工作点。
+    \item 存在于交流通路中的反馈称为\uwave{交流反馈}，交流反馈影响增益、带宽、输入输出电阻。
+\end{itemize}
+
+例如，\xref{fig:交流反馈}中反馈通路上的电容只允许交流信号通过，这就是交流反馈，\xref{fig:直流反馈}中反馈通路通过电容交流接地，反馈的交流信号在中途被引至接地无法回到输入，这就是直流反馈。
+\begin{Figure}[直流反馈与交流反馈]
+    \begin{FigureSub}[交流反馈]
+        \includegraphics[scale=0.8]{build/Chapter07A_05.fig.pdf}
+    \end{FigureSub}
+    \hspace{0.25cm}
+    \begin{FigureSub}[直流反馈]
+        \includegraphics[scale=0.8]{build/Chapter07A_06.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+
+在本章，我们主要讨论的都是交流反馈（因为放大电路最关心的还是增益）。
+
+\subsection{正反馈与负反馈}
+反馈信号$\xF$与输入信号$\xI$共同作用后，对净输入信号$\xID$的影响有两种效果
+\begin{itemize}
+    \item 第一种是使得净输入信号相较没有反馈时减小了，称为\uwave{负反馈}（Negative Feedback）。
+    \item 第二种是使得净输入信号相较没有反馈时增大了，称为\uwave{正反馈}（Positive Feedback）。
+\end{itemize}\nopagebreak
+正反馈的效果是自激励，负反馈的效果是稳定，故放大电路常引入负反馈。\goodbreak
+
+判断反馈极性的基本方法是瞬时极性法，简单的说，假设输入信号是增加的，沿电路深入，逐个标出各个节点上的信号是增加还是减少，增加用$(+)$标识，减少用$(-)$标识，最后再回到输入信号处，若最终使得净输入增大，则为正反馈，若最终使得净输入减小，则为负反馈。
+
+那么，电路器件将如何影响极性的正负呢？这就要引用刘成老师提出的准则了
+\begin{enumerate}
+    \item \textbf{场效应三极管（FET）}：栅极G与源极S的极性相同，栅极G与漏极D的极性相反。
+    \item \textbf{双极性三极管（BJT）}：基极B与射极E的极性相同，基极B与集极C的极性相反。
+    \item \textbf{运算放大器}：输出与同相输入端极性相同，输出与反向输入端极性相反。
+    \item \textbf{电阻、二极管}：不改变极性。
+\end{enumerate}
+\begin{Figure}[器件对极性的影响]
+    \begin{FigureSub}[场效应三极管的极性]
+        \hspace{0.35cm}
+        \includegraphics[scale=0.9]{build/Chapter07A_18.fig.pdf}
+        \hspace{0.35cm}
+    \end{FigureSub}
+    \hspace{0.75cm}
+    \begin{FigureSub}[双极性三极管的极性]
+        \hspace{0.35cm}
+        \includegraphics[scale=0.9]{build/Chapter07A_19.fig.pdf}
+        \hspace{0.35cm}
+    \end{FigureSub}
+    \hspace{0.75cm}
+    \begin{FigureSub}[运算放大器的极性]
+        \hspace{0.35cm}
+        \includegraphics[scale=0.9]{build/Chapter07A_17.fig.pdf}
+        \hspace{0.35cm}
+    \end{FigureSub}
+\end{Figure}
+\xref{fig:运算放大器的极性}指出，对于运算放大器，\empx{反馈接同相输入即正反馈，反馈接反相输入即负反馈}。这也就是为何\xref{sec:基本线性运放电路}中，同相放大电路和反相放大电路的输入信号分别接到了同相端和反相端，但是反馈信号都接在反向端的原因，因为放大电路都需要负反馈。不过需要指出的是，这种判断方法仅适用于局部反馈，运算放大器的级间反馈并不适用，例如\xref{fig:多级放大电路}中，级间反馈的$R_2$电阻接到了$\text{A}_1$的同相输入端，但如果用瞬时极性法分析一下，会发现其实际上仍然是负反馈。
+\begin{Figure}[瞬时极性法的应用]
+    \begin{FigureSub}[共源放大的示例]
+        \includegraphics[scale=0.7]{build/Chapter07A_11.fig.pdf}
+    \end{FigureSub}
+    \hspace{0.5cm}
+    \begin{FigureSub}[差分--共集放大的示例]
+        \includegraphics[scale=0.7]{build/Chapter07A_12.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+
+
+这里我们来看两个比较具体的例子
+\begin{enumerate}
+    \item \xref{fig:共源放大的示例}是一个共源放大电路，假设栅极输入端g的信号增大$(+)$，根据前述理论，此时源极s为$(+)$，而MOSFET的输入端口是栅源电压，栅极电压的增大会引发源极电压的增大，因此为负反馈。但如果移除$\Rs$，反馈就不存在了，因为此时源极恒为地电位。
+    \item \xref{fig:差分--共集放大的示例}是一个多级放大电路，看起来有三个晶体管，但其实并没有那么复杂，放大电路有两级，第一级是差分放大电路，第二级是共集放大电路 ，特别注意第二级的BJT的朝向和通常是上下颠倒的。假定$\text{g}_1$的输入增大$(+)$，这将会使得漏极$\text{d}_1$减小$(-)$，而漏极$\text{d}_1$和第二级的基极b是相连的，即基极b减小$(-)$，故射极e增大$(+)$，其通过电阻$R_2$的反馈接回差分放大的另外一个输入端$\text{g}_2$使其增大$(+)$，这就表明，这个电路中差分放大器一个输入端的增大会导致另外一个输入端的增大，相互抵消，构成负反馈。
+\end{enumerate}
+这里的差分电路以单端输入单端输出的方式工作，且输入$\text{g}_1$和输出$\text{d}_1$在同侧，因此我们可以直接用FET的极性特性进行判断，但如果输入和输出在异侧，那该怎么办？不用慌张，我们只需要在原有知识的基础上再增加一条规则即可，\empx{差分放大器的两个输出端总是反相的}。
+

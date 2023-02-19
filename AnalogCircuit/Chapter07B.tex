@@ -1,0 +1,85 @@
+\section{负反馈电路的四种组态}
+前面在\xref{fig:反馈放大电路的组成框图}处我们提到，反馈电路在输入端和输出端的连接方式需要具体讨论，这就是本节将要研究的问题，输入端有两种情形，输出端有两种情形，因此负反馈电路共有四种组态。
+\begin{Table}[负反馈电路的四种组态的电路图]{|c|c|c|}
+<位置&\mc{2}(c|){电路图}\\>
+\mr{2}{输入}&
+\xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.5]{build/Chapter07A_07.fig.pdf}}
+&
+\xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.5]{build/Chapter07A_08.fig.pdf}}\\ 
+&\textbf{串联反馈}（电压、串联）
+&\textbf{并联反馈}（电流、并联）\\
+\hlinelig
+\mr{2}{输出}&
+\xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.5]{build/Chapter07A_09.fig.pdf}}
+&
+\xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.5]{build/Chapter07A_10.fig.pdf}}\\ 
+&\textbf{电压反馈}（电压、并联）
+&\textbf{电流反馈}（电流、串联）\\
+\end{Table}
+这里需要说明的是，事实上，输入端和输出端的组态，都可以从两个相互关联（非独立）的维度去衡量：电量是电压还是电流？连接是串联还是并联？但在命名上，输入端以连接命名，输出端以电量命名。尤为容易造成错误的是，输入和输出中电量与连接的关联是恰好相反的。
+
+在这里，串联和并联的提法可能会让我们感到有些困惑，让我们再明确一下
+\begin{itemize}
+    \item 串联，即将一个电路的正极与另外一个电路的负极首尾相接。
+    \item 并联，即将两个电路，正极接正极，负极接负极。
+\end{itemize}
+在\xref{tab:负反馈电路的四种组态的特性}中我们进一步梳理了输入组态和输出组态的特性
+\begin{Table}[负反馈电路的四种组态的特性]{l|lllll}
+<位置&组态名称&电量类型&连接类型&表达式&特性\\>
+\mr{2}{输入}
+&串联反馈&电压&串联&$\vid=\vvi-\vf$&适合电压输入、信号源内阻应尽可能小\\
+&并联反馈&电流&并联&$\iid=\iii-\iif$&适合电流输入，信号源内阻应尽可能大\\
+\hlinemid
+\mr{2}{输出}
+&电压反馈&电压&并联&$\xf=F\vvo$&针对电压进行取样、稳定输出电压\\
+&电流反馈&电流&串联&$\xf=F\iio$&针对电流进行取样、稳定输出电流\\
+\end{Table}
+输入和输出各两种组态，组合起来就构成了负反馈的四种组态，以运放和场效应管为例
+\begin{Table}[运算放大器的组态判断]{|c|c|c|}
+    <组态&电压&电流\\>
+    \mr{2}{串联}&
+    \xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.5]{build/Chapter07A_13.fig.pdf}}
+    &
+    \xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.5]{build/Chapter07A_14.fig.pdf}}\\ 
+    &\textbf{串联电压反馈}（电压--电压放大）
+    &\textbf{串联电流反馈}（电压--电流放大）\\
+    \hlinelig
+    \mr{2}{并联}&
+    \xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.5]{build/Chapter07A_15.fig.pdf}}
+    &
+    \xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.5]{build/Chapter07A_16.fig.pdf}}\\ 
+    &\textbf{并联电压反馈}（电流--电压放大）
+    &\textbf{并联电流反馈}（电流--电流放大）\\
+\end{Table}
+由\xref{tab:运算放大器的组态判断}可见，关于运算放大器
+\begin{itemize}
+    \item 同相放大电路为串联--电压反馈，输出端采样为电压，输入端以电压串入反馈。
+    \item 反相放大电路为并联--电压反馈，输出端采样为电压，输入端以电流传入反馈。
+\end{itemize}
+这里反相放大之所以没有输入端的$R_1$，是因为这里直接用电流输入，不需要$R_1$的转换了。\goodbreak
+
+由\xref{tab:场效应管的组态判断}可见，关于场效应管
+\begin{itemize}
+    \item 共漏放大和共源放大均为串联反馈，它们反馈的结果都是影响栅源电压。
+    \item 共漏放大电路在输出端是电压反馈，因为反馈电阻$\Rs$与$\RL$并联，取样电压。
+    \item 共源放大电路在输出端是电流反馈，因为反馈电阻$\Rs$与$\RL$串联，取样电流。
+\end{itemize}
+
+\begin{Table}[场效应管的组态判断]{|c|c|c|}
+    <组态&电压&电流\\>
+    \mr{3}{串联}&
+    \xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.5]{build/Chapter04E_09.fig.pdf}}
+    &
+    \xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.5]{build/Chapter04E_04.fig.pdf}}\\ 
+    &\xgp[0.5ex]{\texttt{共漏放大电路}}
+    &\xgp[0.5ex]{\texttt{共源放大电路}}\\
+    &\textbf{串联电压反馈}（电压--电压放大）
+    &\textbf{串联电流反馈}（电压--电流放大）\\
+\end{Table}
+
+这里还有一个简单的判断输出组态的方法，称为输出短路法
+\begin{enumerate}
+    \item 将输出短路，如果此时反馈上没有信号，则为电压反馈。
+    \item 将输出短路，如果此时反馈上还有信号，则为电流反馈。
+\end{enumerate}
+通过\xref{tab:场效应管的组态判断}可以很容易的验证这种说法的正确性。

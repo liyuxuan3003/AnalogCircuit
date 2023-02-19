@@ -1,0 +1,96 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw (0,0) coordinate (VDD)
+    coordinate (VDD');
+
+\draw (VDD') -- ++(-1.2,0) coordinate (A1)
+    to[R=$R_\text{d1}$] ++(0,-2.75)
+    coordinate (A2')
+    to[short] ++(0,-0.75)
+    coordinate (A2)
+    node[nfet,anchor=D,name=Afet] {};
+
+\draw (Afet.B) -- ++(+0.5,0) |- (Afet.S) node[circ] {} node[below left] {$\text{s}_1$};
+
+\draw (VDD') -- ++(+1.2,0) coordinate (B1)
+    to[R=$R_\text{d2}$] (B1|-A2')
+    coordinate (B2')
+    to[short] ++(0,-0.75)
+    coordinate (B2)
+    node[nfet,anchor=D,xscale=-1,name=Bfet] {};
+
+\draw (Bfet.B) -- ++(-0.5,0) |- (Bfet.S) node[circ] {} node[below right] {$\text{s}_2$};
+
+\path (Bfet.D) ++(0,0.5) node[below right] {$\text{d}_2$} coordinate (BD');
+\path (Afet.D) ++(0,0.5) node[below left ] {$\text{d}_1$} node[above right,red] {$(-)$} coordinate (AD') node[circ] {};
+
+\draw (AD') to[short] ++(5.5,0)
+node[pnp,anchor=B,name=bjt] {};
+
+\draw (Bfet.G) node[above] {$\text{g}_2$}
+    node[below right,red] {$(+)$}
+    to[R=$R_1$,*-] ++(0,-2.5) node[ground] {};
+
+\draw 
+    (bjt.C)
+    node[right] {c}
+    to[short,-*] (bjt.C|-Bfet.G)
+    to[R,l_=$R_2$] (Bfet.G);
+
+\draw (B1) node[circ] {} -| (bjt.E) node[right] {e};
+
+\draw (B1-|bjt.E) to[short,*-o] ++(1,0) node[right] {$\VDD$};
+
+\draw (bjt.C|-Bfet.G)
+    node[below right,red] {$(+)$}
+    to[short,-o] ++(1,0)
+    coordinate(VO1) node[below] {$+$};
+
+\path (bjt.B) node[above] {b};
+
+% \draw 
+%     (AD') 
+%     to[short,*-o]
+%     ($(AD')!0.3!(BD')$) coordinate (Da)
+%     node[above] {$+$}
+%     node[below] {\scriptsize $+$}
+%     to[open]
+%     ($(AD')!0.7!(BD')$) coordinate (Db)
+%     node[above] {$-$}
+%     node[below] {\scriptsize $+$}
+%     to[short,o-*] 
+%     (BD');
+
+% \path ($(Da)!0.5!(Db)$) node {$\vvo$};
+
+% \path (Da) -- ++(0,-1.5) node[above] {\scriptsize $-$} coordinate (Da') node[ground] {} node[ocirc] {};
+
+% \path (Db) -- ++(0,-1.5) node[above] {\scriptsize $-$} coordinate (Db') node[ground] {} node[ocirc] {};
+
+% \path ($(Da)!0.5!(Da')$) node {$v_\text{o1}$};
+
+% \path ($(Db)!0.5!(Db')$) node {$v_\text{o2}$};
+
+\draw (Afet.G) node[above] {$\text{g}_1$} node[below,red] {$(+)$} to[short,-o,R=$\Rs$] ++(-2,0) node[left]  {$\vvi$} coordinate (Vi1);
+% \draw (Bfet.G) node[above] {$\text{g}_2$} to[short,-o] ++(+0.5,0) node[right] {$v_\text{i2}$} coordinate (Vi2);
+
+\draw (Bfet.S) -- ++(0,-1) coordinate (VSS1) -| (Afet.S);
+
+\path (VSS1-|Afet.S) coordinate (VSS2);
+
+\draw ($(VSS1)!0.5!(VSS2)$) coordinate (VSS') to[isource,l=$\IO$] ++(0,-2) node[ground] {} coordinate(VSS);
+
+\draw (VSS) node[circ] {} to[short] (VSS-|bjt.C)
+    to[R=$R_\text{c}$] (bjt.C);
+
+\draw (VSS-|bjt.C) node[circ] {} to[short,-o] ++(1,0) node[above] {$-$} coordinate (VO2);
+
+\path ($(VO1)!0.5!(VO2)$) node {$\vvo$};
+
+
+
+\end{tikzpicture}
+\end{document}

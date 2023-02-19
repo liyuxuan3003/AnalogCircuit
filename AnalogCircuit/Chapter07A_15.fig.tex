@@ -1,0 +1,31 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw[gray,ultra thin] (-0.75,-5.75) rectangle (8.5,2.5);
+    
+\draw (0,0) coordinate (O)
+    to[short,o-,f=$\iI$] ++(2,0)
+    coordinate (O')
+    to[short,f=$\iID$] ++(1,0)
+    node[op amp,anchor=-,name=A] {A};
+
+\draw (A.out) 
+    to[short,-*] ++(1,0) coordinate (A1)
+    to[short,-o] ++(1,0) coordinate (A2)
+    node[right] {$\vO$};
+
+\draw (A.+) 
+    to[short] ++(-1,0) coordinate (B1)
+    to[short] ++(0,-2) coordinate (B2)
+    to[short] ++(0,-2) node[ground] {};
+
+\draw (A1) 
+    to[short] ++(0,2)
+    coordinate (A1')
+    to[R,l_=$R_2$,f<_=$\iF$] (A1'-|O')
+    to[short,-*] (O'); 
+
+\end{tikzpicture}
+\end{document}

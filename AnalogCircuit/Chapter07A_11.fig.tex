@@ -1,0 +1,68 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\path (0,0) coordinate (O)
+    node[nfet,name=n] {};
+
+\draw (n.B) 
+    to[short] ++(0.5,0) 
+    coordinate (TEMP)
+    node[right] {B}
+    to[short] (TEMP|-n.S)
+    to[short,-*] (n.S);
+
+\path (n.G) node[above] {g} node[below,red] {$(+)$};
+\path (n.D) node[left]  {d} node[right,red] {$(-)$};
+\path (n.S) node[left]  {s} node[below right,red] {$(+)$};
+
+\path (n.D) ++(0,1.5) coordinate (Atemp);
+
+\draw (n.S)
+    to[R=$\Rs$] ++(0,-2.5)
+    coordinate (A1)
+    node[ground] {}
+    to[short] ++(2,0)
+    coordinate (A2)
+    node[above] {$-$}
+    to[open,o-o] (Atemp-|A2)
+    node[below] {$+$}
+    coordinate (A3)
+    to[C,l_=$C_\text{b2}$,-*] (Atemp)
+    coordinate (A4)
+    to[short,f=$\iD$] (n.D);
+
+\path ($(A2)!0.5!(A3)$) node {$\vvo$};
+
+\draw (A4)
+    to[R=$\Rd$,-*] ++(0,2.5)
+    coordinate (B1)
+    to[short] ++(-2,0)
+    coordinate (B2)
+    to[R=$R_\text{g1}$] (B2|-n.G)
+    coordinate (B3)
+    to[short] (n.G);
+
+\draw (B1) to[short,-o] ++(1,0) node[right] {$\VDD$};
+
+\draw (B3)
+    to[R=$R_\text{g2}$,*-*] (B3|-A1)
+    coordinate (C1)
+    to[short] (A1);
+
+\draw (C1)
+    to[short] ++(-2,0)
+    coordinate (D1)
+    node[above] {$-$}
+    to[open,o-] ($(D1)!0.5!(D1|-B3)$)
+    coordinate (D2)
+    to[open,-o] (D1|-B3)
+    coordinate (D3)
+    node[below] {$+$}
+    to[C=$C_\text{b1}$] (B3);
+
+\path ($(D1)!0.5!(D3)$) node {$\vvi$};
+
+\end{tikzpicture}
+\end{document}

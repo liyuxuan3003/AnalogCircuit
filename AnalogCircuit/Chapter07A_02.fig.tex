@@ -1,0 +1,27 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+    
+\draw (0,0) coordinate (O) node[left] {$\vI$}
+    to[short,o-] ++(2,0)
+    node[op amp,anchor=+,noinv input up,name=A] {A};
+
+\draw (A.out) 
+    to[short,-*] ++(1,0) coordinate (A1)
+    to[short,-o] ++(1,0) coordinate (A2)
+    node[right] {$\vO$};
+
+\draw (A.-) 
+    to[short] ++(-1,0) coordinate (B1)
+    to[short] ++(0,-1.25) coordinate (B2)
+    to[R=$R_2$] (B2-|A1)
+    to[short] (A1);
+
+\draw (B2) node[left] {$\vF$}
+    to[R=$R_1$,*-] ++(0,-2) node[ground] {};
+
+
+
+\end{tikzpicture}
+\end{document}

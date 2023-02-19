@@ -1,0 +1,64 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\ctikzset{resistors/scale=0.75}
+\ctikzset{blocks/scale=1.4}
+
+\draw[ultra thin] (-6,-3) rectangle (6,3);
+
+\draw 
+    (0,0) coordinate (O)
+    (0,+1.5)
+    node[fourport,name=A] {}
+    node[align=center] {放大电路\\ A}
+    (0,-1.5)
+    node[fourport,name=F] {}
+    node[align=center] {反馈电路\\ F};
+
+\draw 
+    (A.port1) 
+    to[short] ++ (-2.0,0)
+    coordinate (A1)
+    to[short] ++ (-1.5,0)
+    coordinate (A1')
+    to[isource,l=$\iis$] (A1'|-A.port4)
+    coordinate (A4')
+    to[short] (A4'-|A1)
+    coordinate (A4)
+    to[short] (A.port4);
+
+\draw (A1) to[R=$\Rsi$,*-*] (A4);
+
+\draw ($(A1)!0.33!(A.port1)$)
+    node[circ] {}
+    |- (F.port1);
+
+\draw ($(A4)!0.5!(A.port4)$)
+    coordinate (A4x)
+    node[circ] {}
+    |- (F.port4);
+
+\draw (A4) to[short,f=$\iii$] (A4x);
+\draw (A4x) to[short,f=$\iid$] (A.port4);
+\draw (A4x) to[short,f=$\iif$] (A4x|-A.port1);
+
+\draw (A1') to[short,*-] (A1'|-F.port1) node[ground] {};
+
+\draw
+    ($(A.port2)!0.5!(A.port3)$) 
+    coordinate (Ao)
+    to[short,i={~}] ++(3,0)
+    coordinate (Ao')
+    to[short,-o] ++(1,0) node[right] {$\xxo$};
+
+\draw
+    ($(F.port2)!0.5!(F.port3)$)
+    coordinate (Fo)
+    to[short,i<={~},invert] (Fo-|Ao')
+    to[short,-*] (Ao');
+
+
+\end{tikzpicture}
+\end{document}

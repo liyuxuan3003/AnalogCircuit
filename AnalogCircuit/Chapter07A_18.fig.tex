@@ -1,0 +1,29 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\path (0,0) node[nfet,name=FET] {};
+
+\draw (FET.G) node[above] {g}
+    node[below,red] {$(+)$}
+    to[short,-o] ++(-1,0);
+    
+\draw (FET.D) node[left] {d}
+    node[right,red] {$(-)$}
+    to[short,-o] ++(0,1.5);
+
+\draw (FET.S) node[left] {s}
+    node[right,red] {$(+)$}
+    to[short,-o] ++(0,-1.5);
+
+\draw (FET.B) to[short] (FET.S);
+
+% \draw (A.+) node[above,red] {$(+)$} to[short,-o] ++(-1,0);
+
+% \draw (A.-) node[above,red] {$(-)$} to[short,-o] ++(-1,0);
+
+% \draw (A.out) node[above,red] {$(+)$} to[short,-o] ++(+1,0);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw (0,0) coordinate (O)
+    node[left] {$\vI$}
+    to[R=$R_1$,o-] ++(2,0)
+    coordinate (O')
+    to[short] ++(1,0)
+    node[op amp,anchor=-,name=A] {A};
+
+\draw (A.+) to[short] ++(-0.5,0)
+    to[short] ++(0,-1.5) node[ground] {};
+
+\draw (A.out) to[short] ++(1,0) coordinate (A')
+    to[short,-o] ++(1,0) node[right] {$\vO$};
+
+\draw (A') to[short] ++(0,2.5) coordinate (X)
+    to[C,l_=$C$] ($(X)!0.4!(O'|-X)$)
+    to[R,l_=$R_2$] (O'|-X)
+    to[short] (O');
+
+\end{tikzpicture}
+\end{document}

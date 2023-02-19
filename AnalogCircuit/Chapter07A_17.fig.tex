@@ -1,0 +1,15 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\path (0,0) node[op amp,name=A,noinv input up] {A};
+
+\draw (A.+) node[above,red] {$(+)$} to[short,-o] ++(-1,0);
+
+\draw (A.-) node[above,red] {$(-)$} to[short,-o] ++(-1,0);
+
+\draw (A.out) node[above,red] {$(+)$} to[short,-o] ++(+1,0);
+
+\end{tikzpicture}
+\end{document}

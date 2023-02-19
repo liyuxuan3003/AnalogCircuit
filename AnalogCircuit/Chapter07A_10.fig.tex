@@ -1,0 +1,54 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\ctikzset{resistors/scale=0.75}
+\ctikzset{blocks/scale=1.4}
+
+\draw[ultra thin] (-6,-3) rectangle (6,3);
+
+\draw 
+    (0,0) coordinate (O)
+    (0,+1.5)
+    node[fourport,name=A] {}
+    node[align=center] {放大电路\\ A}
+    (0,-1.5)
+    node[fourport,name=F] {}
+    node[align=center] {反馈电路\\ F};
+
+\ctikzset{blocks/scale=1.0}
+
+\path 
+    ($(A.port1)!0.5!(A.port4)$)
+    coordinate (Ai)
+    ++(-2.5,0)
+    node[adder,name=adder] {};
+
+\draw
+    (adder.east) to[short,i=$\xid$] (Ai);
+
+\draw
+    ($(F.port1)!0.5!(F.port4)$)
+    coordinate (Fi)
+    to[short] (Fi-|adder)
+    to[short,i=$\xf$] (adder.south);
+
+\draw
+    (adder.west) 
+    to[short,i<={~},-o] ++(-1,0) node[left] {$\xxi$};
+
+\draw 
+    (A.port3) 
+    to[short,f=$\iio$] ++(3.5,0)
+    coordinate (A3)
+    to[R=$\RL$] (A3|-F.port2)
+    to[short] (F.port2);
+
+\draw
+    (A.port2)
+    to[short] ++(1,0)
+    |- (F.port3);
+
+\end{tikzpicture}
+\end{document}

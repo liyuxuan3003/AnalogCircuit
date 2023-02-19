@@ -1,0 +1,28 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+    
+\draw (0,0) coordinate (A1)
+    to[short,o-,i=$\xI$] ++(2,0)
+    node[adder,anchor=west,name=adder] {};
+
+\draw (adder.east) to[short,i=$\xID$] ++(1.5,0)
+    node[rectangle,draw,anchor=west,align=center,inner sep=0.25cm,name=A] 
+    {放大电路\\ A};
+
+\draw (A.east) to[short,-*,i={~}] ++(1.75,0)
+    coordinate (A')
+    to[short,-o,i=$\xO$] ++(2,0);
+
+\draw (A') to[short] ++(0,-3)
+    coordinate (B1)
+    to[short,i={~}] (B1-|A.east)
+    node[rectangle,draw,anchor=east,align=center,inner sep=0.25cm,name=F] {反馈电路\\ F};
+
+\draw (F.west) 
+    to[short] (F.west-|adder.south)
+    to[short,i=$\xF$] (adder.south);
+
+\end{tikzpicture}
+\end{document}
