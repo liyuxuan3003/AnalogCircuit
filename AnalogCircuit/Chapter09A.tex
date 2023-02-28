@@ -1,0 +1,67 @@
+\section{滤波电路}
+
+\subsection{滤波电路的基本概念}
+\uwave{滤波电路}（Electronic Filter）是一种具有“频率选择”功能的电子装置，它允许一定频率范围内的信号通过，而同时抑制或急剧衰减此频率范围外的信号，工程上其常用于信号处理。
+
+以往这种滤波电路主要采用无源元件$R,L,C$组成，称为\uwave{无源滤波器}（Passive Filter），这类简单的无源滤波器我们已经在电路基础中学过了\footnote{当时课上学过的是一阶无源滤波器，仅由$R,C$构成，而未涉及的高阶无源滤波器，则需要$R,L,C$共同构成。}，而自20世纪60年代，集成运算放大器获得了迅速发展，由运放和$R,C$组成的滤波电路，称为\uwave{有源滤波器}（Active Filter），有源滤波器具有体积较小、重量较轻等优点，而更重要的是，有源滤波器可以避免电感元件的使用\footnote{电感无法用集集成电路工艺制作，因此在集成电路设计中应当尽可能避免使用。}。
+
+滤波电路的框图如\xref{fig:滤波电路的框图}所示
+\begin{Figure}[滤波电路的框图]
+    \includegraphics[scale=0.9]{build/Chapter09A_01.fig.pdf}
+\end{Figure}
+
+滤波电路的输入输出通常都要用相量形式$\dot{\VI}(\j\omega),\dot{\VO}(\j\omega)$表示，而两者之比为传递函数。
+\begin{BoxDefinition}[传递函数]*
+    定义滤波电路的\uwave{传递函数}（Transfer Function）
+    \begin{Equation}
+        \dot{A}(\j\omega)=\frac{\dot{\VO}(\j\omega)}{\dot{\VI}(\j\omega)}
+    \end{Equation}
+    其中$\dot{\VO}(\j\omega),\dot{\VI}(\j\omega)$分别为滤波电路的输出相量和输入相量。
+
+    如果记
+    \begin{Equation}
+        \dot{A}(\j\omega)=|\dot{A}(\j\omega)|\e^{\j\phi(\omega)}
+    \end{Equation}
+    则$|\dot{A}(\j\omega)|$称为\uwave{幅频响应}，而$\phi(\omega)$称为\uwave{相频响应}。
+\end{BoxDefinition}
+
+假如是一个理想的滤波电路
+\begin{itemize}
+    \item 在我们期望通过的频率范围内，幅频响应$|\dot{A}(\j\omega)|=1$
+    \item 在我们期望抑制的频率范围内，幅频响应$|\dot{A}(\j\omega)|=0$
+\end{itemize}
+但现实情况是，两者之间总会有一个过渡，越好的滤波器过渡区域就越窄。
+
+\begin{BoxDefinition}[群时延]
+    \uwave{群时延}（Group Delay）被定义为
+    \begin{Equation}
+        \tau(\omega)=\dd{\phi(\omega)}{\omega}
+    \end{Equation}
+    群时延的单位是秒（$\si{s}$），它表征了不同频率的输入信号通过滤波电路的延迟\footnote[2]{这里不清楚群时延的定义和意义之间的关系。}。
+\end{BoxDefinition}
+
+假如是一个理想的滤波电路，那么群时延应当为一个常数，代表所有频率的延时是一致的，这样输出信号才可以避免相位失真。由此可见，当我们设计一个滤波电路时，幅频响应和相频响应需要同时被考虑，但两者是相互制约的，幅频响应改善了，相频相应却恶化了，或相反，因此总要有所取舍。我们后面讨论的一阶滤波电路和高阶滤波电路，主要都是在关注幅频响应。
+
+\subsection{滤波电路的分类}
+\begin{BoxDefinition}[通带]
+    通常将可以通过滤波电路的信号频率范围，定义为\uwave{通带}（Pass Band）。
+\end{BoxDefinition}
+\begin{BoxDefinition}[阻带]
+    通常将无法通过滤波电路的信号频率范围，定义为\uwave{阻带}（Stop Band）。
+\end{BoxDefinition}
+\begin{BoxDefinition}[截止频率]
+    通带和阻带的分界频率称为\uwave{截止频率}（Cutoff Frequency）。
+\end{BoxDefinition}
+
+实际滤波器的通带和阻带没有那么理想，如果用\xref{subsec:增益}所述的电压增益的分贝表示，那么我们通常规定衰减在$-3\si{dB}$以内的部分均为通带，而衰减超过$-3\si{dB}$以外的部分为阻带。
+
+取决于通带和阻带的相互位置不同，滤波电路通常可以分为以下几类
+\begin{Table}[滤波电路的分类]{llcl}
+<名称&英语全称&英语简写&通带\\>
+低通滤波电路&Low Pass Filter&LPF&$\omega<\omegaH$\\
+高通滤波电路&High Pass Filter&HPF&$\omega>\omegaL$\\
+带通滤波电路&Band Pass Filter&BPF&$\omegaL<\omega<\omegaH$\\
+带阻滤波电路&Band Reject Filter&BRF&$\omega<\omegaH, \omega>\omega_L$\\
+全通滤波电路&All Pass Filter&APF&$\omega\in\R$\\
+\end{Table}
+其中，低通和高通滤波电路是比较重要的，带通和带阻可以由两者组合得到。

@@ -1,0 +1,21 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw (0,0) coordinate (vI) node[left] {$\vI$}
+    to[short,o-] ++(2.5,0) node[op amp,anchor=-,name=A] {C};
+
+\draw (A.out) to[short] ++(1,0) coordinate(O') to[short,-o] ++(1,0) node[right] {$\vO$} ;
+
+\draw (A.+) to[R,l_=$R_2$,-o] (A.+-|vI) node[left] {$\VREF$};
+    
+\draw (A.+) ++(-0.25,0) node[above] {$\vP$} 
+    to[short,*-] ++(0,-1) 
+    coordinate (P) 
+    to[R=$R_1$] (P-|O') 
+    to[short,-*] (O');
+    
+\draw (A.-) ++(-0.25,0) node[above] {$\vN$};
+\end{tikzpicture}
+\end{document}

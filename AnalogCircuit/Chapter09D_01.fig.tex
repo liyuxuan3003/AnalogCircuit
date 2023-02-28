@@ -1,0 +1,16 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw (0,0) coordinate (vI) node[left] {$\vI$}
+    to[short,o-] ++(2.5,0) node[op amp,anchor=+,noinv input up,name=A] {C};
+
+\draw (A.out) to[short,-o] ++(2,0) node[right] {$\vO$};
+
+\draw (A.-) to[short,-o] (A.--|vI) node[left] {$\VREF$};
+    
+
+
+\end{tikzpicture}
+\end{document}

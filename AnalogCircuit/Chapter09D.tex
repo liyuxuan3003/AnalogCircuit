@@ -1,0 +1,54 @@
+\section{电压比较器}
+
+\subsection{电压比较器}
+\uwave{电压比较器}（Voltage Comparator）是一种用来比较两个输入电压大小的电路，如\xref{fig:电压比较器}所示。
+\begin{Figure}[电压比较器]
+    \includegraphics[scale=0.9]{build/Chapter09D_01.fig.pdf}
+\end{Figure}
+
+我们知道，如果没有使用反馈，运算放大器本身可以认为是一个增益为无穷大的放大器，但同时，运算放大器的最大输出电压是有限的，下限记为$\VOL$，上限记为$\VOH$，换言之，此时运放的的输出只可能有两种状态，取决于差模输入的正负，要么是$\VOH$，要么是$\VOL$，这就是运放构成比较器的原理，设想同相输入端接入信号$\vI$，而反相输入端接入参考电压$\VREF$，则
+\begin{itemize}
+    \item 若$\vI>\VREF$，则输出是运放的正饱和电压$\VOH$。
+    \item 若$\vI<\VREF$，则输出是运放的负饱和电压$\VOL$。
+\end{itemize}
+
+假如交换$\vI,\VREF$的位置，则上述关系将反过来。
+
+还需要指出的是，运放在没有接入反馈的情况下，虚短性质不再成立，同相输入和反相输入的电压可以不同\footnote{废话！不然怎么比较电压！}，不过，虚断性质仍然成立，同相输入和反相输入上的电流均为零，因为这是由运算放大器的输入电阻为无穷大所决定的，与运放是否进入深度负反馈无关。
+
+\subsection{迟滞比较器}
+\uwave{迟滞比较器}，也称为\uwave{施密特触发器}（Schmitt Trigger），它是为了解决什么问题？简单的说，设想我们需要控制一个烤箱的温度在$200\si{\degreeCelsius}$左右，那么合理的方法就是使用电压比较器，将烤箱当前温度对应的电压与$200\si{\degreeCelsius}$对应的参考电压比较，高了就停止加热，低了就恢复加热，但这样的问题是会导致加热器频繁启停，造成设备的损坏，因为温度总是在$200\si{\degreeCelsius}$上下波动。\goodbreak
+
+迟滞比较器就是为此而生的，它通过一定方式，实现了两个门槛电压
+\begin{itemize}
+    \item 当电压上升时，需要高于较大的上门限电压$\VTp$，才能实现输出极性翻转（由负变正）。
+    \item 当电压下降时，需要低于较小的下门限电压$\VTn$，才能实现输出极性翻转（由正变负）。
+\end{itemize}
+
+相比之下，前面的电压比较器是单门限电压$\VT=\VREF$的，故也称为\uwave{单门限电压比较器}。
+
+% 迟滞比较器是这样解决烤箱问题的，当超过$205\si{\degreeCelsius}$才停止加热，当低于$195\si{\degreeCelsius}$才恢复加热。
+
+迟滞比较器的电路如\xref{fig:迟滞比较器}所示，需要注意输入接在反相端
+\begin{Figure}[迟滞比较器]
+    \includegraphics[scale=0.9]{build/Chapter09D_02.fig.pdf}
+\end{Figure}
+
+我们知道，当$\vI=\vP$时的电压就是门限电压$\VT$，但是这里的$\vP$并简单的常数，是要仔细分析的。根据运放的虚断特性，如果我们需要讨论$\vP$节点，这里$\vI$那一支不需要考虑，此时的输入包含$\VREF$和$\vO$两部分\footnote{这里反馈$\vO$也可以视为一种反馈输入。}，我们可以运用叠加原理，让$\VREF,\vO$单独作用后叠加结果
+\begin{Equation}
+    \vP=\VT=\frac{R_1\VREF}{R_1+R_2}+\frac{R_2\vO}{R_1+R_2}
+\end{Equation}
+若输出为正饱和$\VOH$，此时将得到上门限电压
+\begin{Equation}
+    \VTp=\frac{R_1\VREF}{R_1+R_2}+\frac{R_2\VOH}{R_1+R_2}
+\end{Equation}
+若输出为负饱和$\VOL$，此时将得到下门限电压
+\begin{Equation}
+    \VTn=\frac{R_1\VREF}{R_1+R_2}+\frac{R_2\VOL}{R_1+R_2}
+\end{Equation}
+换言之，我们有两个门限电压，实际的门限电压将由当前的输出决定
+\begin{itemize}
+    \item 假定现在输出为正饱和$\VOH$，此时为上门限电压$\VTp$，且输入$\vO$必然低于$\VTp$，而随着输入电压$\vO$的增加，高于$\VTP$后，输出变为负饱和$\VOL$，同时门限电压降低为$\VTn$
+    \item 假定现在输出为负饱和$\VOL$，此时为下门限电压$\VTn$，且输入$\vO$必然高于$\VTn$，而随着输入电压$\vO$的减小，低于$\VTN$后，输出变为正饱和$\VOH$，同时门限电压降低为$\VTp$
+\end{itemize}
+如果从烤箱的观点看，即超过$205\si{\degreeCelsius}$才停止加热，而低于$195\si{\degreeCelsius}$才恢复加热。

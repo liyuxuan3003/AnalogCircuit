@@ -1,0 +1,23 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+    
+\draw (0,2.5) node[npn,name=T1] {} node[right] {$\text{T}_1$};
+\draw (0,0)   node[pnp,name=T2] {} node[right]{$\text{T}_2$};
+
+\draw (T1.E) node[right] {$\text{e}_1$} -- (T2.E) node[right] {$\text{e}_2$};
+
+\draw (T1.C) node[right] {$\text{c}_1$} to[short,f<=$i_\text{C1}$,-o]  ++(0,+1) node[above] {$+\VCC$};
+\draw (T2.C) node[right] {$\text{c}_2$} to[short,f_=$i_\text{C2}$,-o]  ++(0,-1) node[below] {$-\VCC$} coordinate (VCC-);
+
+\draw ($(T1.C)!0.5!(T2.C)$) to[short,*-] ++(2,0) coordinate (RL) node[right=0.3cm] {$+$} to[R,l_=$R_L$,f_=$i_\text{L}$] (RL|-VCC-) coordinate(RL') node[right=0.3cm] {$-$} node[ground] {};
+
+\draw ($(RL)!0.5!(RL')$) node[right=0.3cm] {$\vO$};
+
+\draw (T1.B) node[above] {$\text{b}_1$} -- ++(-0.5,0) coordinate (T1B) |- (T2.B) node[below] {$\text{b}_2$};
+\draw ($(T1B)!0.5!(T1B|-T2.B)$) to[short,*-o] ++(-1.5,0) node[left] {$\vI$};
+
+
+\end{tikzpicture}
+\end{document}

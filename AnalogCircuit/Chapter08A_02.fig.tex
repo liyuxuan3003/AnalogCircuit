@@ -1,0 +1,14 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\draw[->] (0,0) coordinate (O) node[below] {$O$} -- ++(6.5,0) coordinate (X) node[below] {$\omega t$};
+\draw[->] (O) -- ++(0,3) coordinate (Y) node[right] {$\iC$};
+
+\draw[dashed,gray] (0,1)--(6,1);
+
+\draw[thick] plot[domain=0:2,samples=1000] (\x,{2*sin(deg(\x*(2*pi)/4))}) -- ++(2,0) plot[domain=4:6,samples=1000] (\x,{2*sin(deg(\x*(2*pi)/4))});
+
+\end{tikzpicture}
+\end{document}

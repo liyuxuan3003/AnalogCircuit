@@ -1,0 +1,129 @@
+\section{高阶有源滤波电路}
+本节将介绍高阶有源滤波电路，更确切的说，是二阶有源滤波电路，但这一次，有所不同的是，如\xref{fig:二阶有源滤波电路}所示，运算放大器和滤波电路之间存在一个级间反馈通路，运算放大器将参与滤波电路的工作，而不是简单的作为一个二阶无源滤波电路输出端上的电压跟随器，即二阶有源滤波电路并不基于二阶无源滤波电路（后者由$R,L,C$构成）。\xref{fig:二阶有源滤波电路}亦称为Sallen-Key电路。
+\begin{Figure}[二阶有源滤波电路]
+    \begin{FigureSub}[二阶有源低通滤波电路]
+        \includegraphics[scale=0.8]{build/Chapter09C_01.fig.pdf}
+    \end{FigureSub}\\ \vspace{0.75cm}
+    \begin{FigureSub}[二阶有源高通滤波电路]
+        \includegraphics[scale=0.8]{build/Chapter09C_02.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+因此可以预期的是，二阶有源滤波电路的分析将会比一阶复杂很多。
+
+\subsection{二阶有源低通滤波电路}
+\begin{BoxFormula}[二阶有源低通滤波电路]
+    二阶有源低通滤波电路的传递函数为
+    \begin{Equation}&[A]
+        \dot{A}(\j\omega)=\frac{A_0}{1+(\j\omega/\omegac)/Q+(\j\omega/\omegac)^2}
+    \end{Equation}
+    幅频响应则相应为（滤除运放增益）
+    \begin{Equation}&[B]
+        |\dot{A}(\j\omega)/A_0|=\frac{A_0}{\sqrt{[1-(\omega/\omegac)^2]^2+(\omega/\omegac Q)^2}}
+    \end{Equation}
+    其中$\omega_c$仍然为特征角频率
+    \begin{Equation}
+        \omegac=\frac{1}{RC}
+    \end{Equation}
+    其中$Q$称为\uwave{品质因数}（Quality Factor）
+    \begin{Equation}
+        Q=\frac{1}{3-A_0}
+    \end{Equation}
+\end{BoxFormula}
+
+\begin{Proof}
+    首先在一阶部分，我们就已经指出右端同相放大电路的增益为
+    \begin{Equation}&[1]
+        A_0=\frac{\dot{\VO}(\j\omega)}{\dot{\VP}(\j\omega)}=1+\frac{\Rf}{R_1}
+    \end{Equation}
+    这也可以改写为
+    \begin{Equation}&[2]
+        \dot{\VP}=\frac{\dot{\VO}}{A_0}
+    \end{Equation}
+    而另外一方面，$\dot\VP$也同时是$\dot{\VA}$在$C$上的分压
+    \begin{Equation}&[3]
+        \dot{\VP}=\frac{(\j\omega C)^{-1}}{R+(\j\omega C)^{-1}}\dot{\VA}=\frac{1}{1+\j\omega RC}\dot{\VA}
+    \end{Equation}
+    这样一来
+    \begin{Equation}&[4]
+        \dot{\VA}=(1+\j\omega RC)\dot{\VP}=(1+\j\omega RC)\frac{\VO}{A_0}
+    \end{Equation}
+    至此，$\dot{\VA}$和$\dot{\VP}$就都可以用$\dot{\VO}$表示了。
+
+    现在我们对$\dot{\VA}$节点应用基尔霍夫电流定律，其上连接了三条支路
+    \begin{Equation}&[5]
+        \frac{\dot{\VI}-\dot{\VA}}{R}-\frac{\dot{\VA}-\dot{\VP}}{R}-(\j\omega C)(\dot{\VA}-\dot{\VO})=0
+    \end{Equation}
+    做一些整理
+    \begin{Equation}&[6]
+        \frac{\dot\VI-2\dot\VA+\dot\VP}{R}-(\j\omega C)(\dot\VA-\dot\VO)=0
+    \end{Equation}
+    两端同乘$R$（这一部分的化简借鉴了\cite{W7}的思路）
+    \begin{Equation}&[7]
+        \dot{\VI}-2\dot{\VA}+\dot{\VP}-(\j\omega RC)(\dot{\VA}-\dot{\VO})=0
+    \end{Equation}
+    按电压相量进行整理
+    \begin{Equation}&[8]
+        -(2+\j\omega RC)\dot{\VA}+\dot{\VP}+\dot{\VI}+(\j\omega RC)\dot{\VO}=0
+    \end{Equation}
+    在\xrefpeq{8}就$\dot{\VA},\dot{\VP}$代入\xrefpeq{4}和\xrefpeq{3}
+    \begin{Equation}&[9]
+        -(2+\j\omega RC)(1+\j\omega RC)\frac{\dot{\VO}}{A_0}+\frac{\dot{\VO}}{A_0}+\dot{\VI}+(\j\omega RC)\dot{\VO}=0
+    \end{Equation}
+    整理一下
+    \begin{Equation}&[10]
+        -(2+3\j\omega RC-\omega^2R^2C^2)\frac{\dot{\VO}}{A_0}+\frac{\dot{\VO}}{A_0}+\dot{\VI}+(\j\omega RC)\dot{\VO}=0
+    \end{Equation}
+    两端同乘$A_0$
+    \begin{Equation}&[11]
+        -[1+(3-A_0)\j\omega RC-(\omega RC)^2]\dot{\VO}=A_0\dot{\VI}
+    \end{Equation}
+    由此得到传递函数为
+    \begin{Equation}&[12]
+        \dot{A}(\j\omega)=\frac{\dot{\VO}}{\dot{\VI}}=\frac{A_0}{1+(3-A_0)\j\omega RC-(\omega RC)^2}
+    \end{Equation}
+    如果引入代换变量
+    \begin{Equation}&[13]
+        \omega_0=\frac{1}{RC}\qquad Q=\frac{1}{3-A_0}
+    \end{Equation}
+    我们就可以得到
+    \begin{Equation}&[14]
+        \dot{A}(\j\omega)=\frac{A_0}{1+(\j\omega/\omegac)/Q+(\j\omega/\omegac)^2}
+    \end{Equation}
+    由此就得到了\xrefpeq{A}，取模后即得\xrefpeq{B}。
+\end{Proof}
+
+二阶有源低通滤波电路的幅频响应如\xref{fig:二阶低通}所示，注意到当$\omega=\omega_c$时
+\begin{Equation}
+    \dot{A}(\j\omega)=-\j QA_0
+\end{Equation}
+如果对上式取模
+\begin{Equation}
+    |\dot{A}(\j\omega)/A_0|=Q
+\end{Equation}
+这就表明，品质因数$Q$即为$\omega=\omega_c$时的幅频响应，即$20\lg Q$分贝，这可以在图中验证。\goodbreak
+
+二阶有源高通滤波电路在$\omega\gg\omegac$时，将以$-40\si{dB}$每十倍频的斜率下降，由此可见二阶滤波的效果要比一阶滤波好，但正如前面所指出的，二阶滤波的特别之处在于运放电路与滤波电路并不是独立的，品质因数$Q$作为于运放增益$Q=1/(3-A_0)$相关的量，对$\omega=\omegac$附近的幅频响应很大，更明确的说，品质因数$Q$较大时，通带和阻带之间的$\omega=\omegac$会反常的出现的一个增益为$20\lg Q$的尖峰，这事实上不是我们所期望的，只有当$Q=0.707$或更小时（这时候$20\lg Q=-3\si{dB}$不再存在尖峰），通带内幅频特性曲线才能保持平坦，没有上翘，我们将具有这种特性的低通滤波电路称为\uwave{巴特沃斯夫低通滤波器}（Butterworth Low Pass Filter）。
+
+\begin{Figure}[二阶有源滤波电路的幅频响应]
+    \begin{FigureSub}[二阶低通]
+        \includegraphics[scale=0.85]{build/Chapter09C_03.fig.pdf}
+    \end{FigureSub}
+    \begin{FigureSub}[二阶高通]
+        \includegraphics[scale=0.85]{build/Chapter09C_04.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+品质因数$Q=1/(3-A_0)$，应当保证同相运放电路的增益$A_0<3$，若$A_0=3$则$Q\to\infty$使得滤波电路产生自激振荡，若$A_0>3$有文献之处此时滤波电路将无法稳定工作。介于这种电路中$A_0$只能取有限值，故称为\uwave{有限增益多路反馈滤波器}（Finite Gain Multiple Feedback）。
+
+\subsection{二阶有源高通滤波电路}
+二阶高通与二阶低通的情形几乎完全一致，两者是对偶的，故这里不再赘述。
+\begin{BoxFormula}[二阶有源高通滤波电路]*
+    二阶有源高通滤波电路的传递函数为
+    \begin{Equation}&[A]
+        \dot{A}(\j\omega)=\frac{A_0}{1-(\j\omegac/\omega)/Q+(\j\omegac/\omega)^2}
+    \end{Equation}
+    幅频响应则相应为（滤除运放增益）
+    \begin{Equation}&[B]
+        |\dot{A}(\j\omega)/A_0|=\frac{A_0}{\sqrt{[1-(\omegac/\omega)^2]^2+(\omegac/\omega Q)^2}}
+    \end{Equation}
+    其中$\omega_c,Q$的定义与低通时一致。
+\end{BoxFormula}

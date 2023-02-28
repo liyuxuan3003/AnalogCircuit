@@ -1,0 +1,91 @@
+\section{一阶有源滤波电路}
+本节将介绍一阶有源滤波电路，实际上，一阶有源滤波电路和过去我们比较熟悉的一阶无源滤波电路没有太多的差异，只不过在其输出端上再接了一个运算放大器，起到电压跟随，将滤波器与负载隔离的作用，如\xref{fig:一阶有源滤波电路}所示。因此，在一阶滤波中，运算放大器并未干预滤波过程。
+\begin{Figure}[一阶有源滤波电路]
+    \begin{FigureSub}[一阶有源低通滤波电路]
+        \includegraphics[scale=0.8]{build/Chapter09B_01.fig.pdf}
+    \end{FigureSub}\\ \vspace{0.5cm}
+    \begin{FigureSub}[一阶有源高通滤波电路]
+        \includegraphics[scale=0.8]{build/Chapter09B_02.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+所以，只要效仿电路基础中的分析思路，就可以得到想要的幅频响应特性。
+
+以下所有公式中，$A_0$均表示右端的同相放大电路的增益$A_0=1+\Rf/R_1$。
+
+\subsection{一阶有源低通滤波电路}
+
+\begin{BoxFormula}[一阶有源低通滤波电路]
+    一阶有源低通滤波电路的传递函数为
+    \begin{Equation}&[A]
+        \dot{A}(\j\omega)=\frac{A_0}{1+(\j\omega/\omegac)}
+    \end{Equation}
+    幅频响应则相应为（滤除运放增益）
+    \begin{Equation}&[B]
+        |\dot{A}(\j\omega)/A_0|=\frac{1}{\sqrt{1+(\omega/\omegac)^2}}
+    \end{Equation}
+    其中$\omegac$称为\uwave{特征角频率}（Characteristic Angular Frequency）
+    \begin{Equation}
+        \omega_C=\frac{1}{RC}
+    \end{Equation}
+\end{BoxFormula}
+\begin{Proof}
+    首先我们写出右端同相运放的增益为，根据\fancyref{ppt:同相放大电路}
+    \begin{Equation}&[1]
+        A_0=\frac{\dot{\VO}(\j\omega)}{\dot{\VP}(\j\omega)}=1+\frac{\Rf}{R_1}
+    \end{Equation}
+    接下来，建立运放同相输入端$\dot\VP$与滤波输入$\dot\VI$间的关系，后者是前者在$C$上的分压
+    \begin{Equation}&[2]
+        \dot\VP=
+        \frac{(\j\omega C)^{-1}}{R+(\j\omega C)^{-1}}\dot\VI=\frac{1}{1+\j\omega RC}\dot\VI
+    \end{Equation}
+    这样，根据\fancyref{def:传递函数}
+    \begin{Equation}&[3]
+        \dot{A}(\j\omega)=\frac{\dot{\VO}}{\dot{\VI}}=\frac{\dot{\VO}}{\dot{\VP}}\frac{\dot{\VP}}{\dot{VI}}=\frac{A_0}{1+\j\omega RC}
+    \end{Equation}
+    如果引入$\omegac=1/RC$的代换变量
+    \begin{Equation}&[4]
+        \dot{A}(\j\omega)=\frac{\dot{\VO}}{\dot{\VI}}=\frac{A_0}{1+\j(\omega/\omegac)}
+    \end{Equation}
+    由此就得到了\xrefpeq{A}，取模后即得\xrefpeq{B}。
+\end{Proof}
+
+一阶有源低通滤波电路的幅频响应如\xref{fig:一阶低通}所示，由此可以看到，特征角频率$\omegac$的意义就代表了$-3\si{dB}$的半功率点，是区分通带和阻带的分界线，因为当$\omega=\omegac$时$|\dot{A}(\j\omega)/A_0|$恰好就是$1/\sqrt{2}$，而转换为分贝$20\lg|\dot{A}(\j\omega)/A_0|$的话就是$-3\si{dB}$（电压分贝是
+$20\lg$而非$10\lg$）。
+
+一阶有源低通滤波电路在$\omega\gg\omegac$时，将以$-20\si{\dB}$每十倍频的斜率下降，即\xref{fig:一阶低通}中的蓝色虚线所描绘的，这个下降速率其实并不快，或者说，一阶滤波器的滤波效果并不理想。
+
+\begin{Figure}[一阶有源滤波电路的幅频响应]
+    \begin{FigureSub}[一阶低通]
+        \includegraphics[scale=0.85]{build/Chapter09B_03.fig.pdf}
+    \end{FigureSub}
+    \begin{FigureSub}[一阶高通]
+        \includegraphics[scale=0.85]{build/Chapter09B_04.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+
+\subsection{一阶有源高通滤波电路}
+\begin{BoxFormula}[一阶有源高通滤波电路]
+    一阶有源高通滤波电路的传递函数为
+    \begin{Equation}&[A]
+        \dot{A}(\j\omega)=\frac{A_0}{1-(\j\omegac/\omega)}
+    \end{Equation}
+    幅频响应则相应为（滤除运放增益）
+    \begin{Equation}&[B]
+        |\dot{A}(\j\omega)/A_0|=\frac{1}{\sqrt{1+(\omegac/\omega)^2}}
+    \end{Equation}
+    其中$\omegac$的定义与低通时一致。
+\end{BoxFormula}
+
+\begin{Proof}
+    这里唯一不同的是关于$\dot{\VP}$和$\VI$，后者变为前者在$R$上的分压
+    \begin{Equation}&[2]
+        \dot\VP=
+        \frac{R}{R+(\j\omega C)^{-1}}\dot\VI=\frac{1}{1+(\j\omega RC)^{-1}}\dot\VI
+    \end{Equation}
+    这样，根据\fancyref{def:传递函数}
+    \begin{Equation}&[3]
+        \dot{A}(\j\omega)=\frac{\dot{\VO}}{\dot{\VI}}=\frac{\dot{\VO}}{\dot{\VP}}\frac{\dot{\VP}}{\dot{\VI}}=\frac{A_0}{1+(\j\omega RC)^{-1}}=\frac{A_0}{1-\j(\omegac/\omega)}
+    \end{Equation}
+    由此就得到了\xrefpeq{A}，取模后即得\xrefpeq{B}。
+\end{Proof}
+由此我们可以总结出一个重要的规律，对比\xref{fig:一阶有源低通滤波电路}和\xref{fig:一阶有源高通滤波电路}，以及\xref{fig:一阶低通}和\xref{fig:一阶高通}，我们看到，高通电路实际就是将低通中电阻和电容的位置对调，使得滤波的输出，由电容上的分压变为电阻上的分压，就幅频响应看，高通电路其实就是将低通中的$(\omega/\omegac)$调换为$(\omegac/\omega)$。

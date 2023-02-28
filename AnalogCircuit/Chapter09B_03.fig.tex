@@ -1,0 +1,37 @@
+\documentclass{xStandalone}
+
+\pgfplotsset{minor grid style={ultra thin,black!10!white}}
+\pgfplotsset{major grid style={very thin,black!25!white}} 
+
+\begin{document}
+\begin{tikzpicture}
+    \begin{semilogxaxis}[
+    % xmin=-0.05,
+    % xmax=20,
+    title style={at={(25,1)}},
+    legend style={font=\tiny},
+    legend entries={一阶低通近似,一阶低通,半功率点},
+    legend cell align=left,
+    anchor=origin,
+    grid=both,
+    tick label style={font=\tiny},
+    width=9cm,
+    height=6cm,
+    extra x ticks={20},
+    extra x tick labels={$\omega/\omegac$},
+    extra y ticks={-3},
+    clip=false,
+    mark size=1.25
+    ]
+        \addplot[domain=0.1:10,dashed,blue!50!white] coordinates {(0.1,0) (1,0) (10,-20)};
+
+        \addplot[domain=0.1:10] {20*log10(1/sqrt(1+(x/1)^2))};
+
+        \addplot[mark=*,fill=white,] coordinates {(1,-3)};
+
+        \node[below] at (xticklabel* cs:1){\scriptsize $\omega/\omegac$};
+
+        \node[above right] at (yticklabel* cs:1){\scriptsize $20\lg\abs{\dot{A}/A_0}/\si{dB}$};
+    \end{semilogxaxis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,64 @@
+\documentclass{xStandalone}
+
+\pgfplotsset{minor grid style={ultra thin,black!10!white}}
+\pgfplotsset{major grid style={very thin,black!25!white}} 
+
+\pgfplotscreateplotcyclelist{mycolor}
+{
+    red!100!blue\\
+    red!80!blue\\
+    red!60!blue\\
+    red!45!blue\\
+    red!20!blue\\
+    red!0!blue\\
+}
+
+\begin{document}
+\begin{tikzpicture}
+    \begin{semilogxaxis}[
+    % xmin=-0.05,
+    % xmax=20,
+    title style={at={(25,1)}},
+    legend style={font=\tiny},
+    legend pos=north west,
+    legend entries={二阶高通$\text{Q}=0.5$,二阶高通$\text{Q}=0.707$,二阶高通$\text{Q}=1$,二阶高通$\text{Q}=2$,二阶高通$\text{Q}=5$,二阶高通$\text{Q}=10$,半功率点},
+    legend cell align=left,
+    anchor=origin,
+    grid=both,
+    tick label style={font=\tiny},
+    width=9cm,
+    height=12cm,
+    extra x ticks={20},
+    extra x tick labels={$\omega/\omegac$},
+    extra y ticks={-3},
+    clip=false,
+    cycle list name=mycolor,
+    mark size=1.25,
+    domain=0.1:10,
+    samples=800
+    ]
+        \addplot {20*log10(1/sqrt((1-(1/(x*1))^2)^2+(1/(x*0.5))^2))} coordinate[pos=0.5] (P);
+        \addplot {20*log10(1/sqrt((1-(1/(x*1))^2)^2+(1/(x*0.707))^2))} coordinate[pos=0.5] (P);
+        \addplot {20*log10(1/sqrt((1-(1/(x*1))^2)^2+(1/(x*1))^2))} coordinate[pos=0.5] (P);
+        \addplot {20*log10(1/sqrt((1-(1/(x*1))^2)^2+(1/(x*2))^2))} coordinate[pos=0.5] (P);
+        \addplot {20*log10(1/sqrt((1-(1/(x*1))^2)^2+(1/(x*5))^2))} coordinate[pos=0.5] (P);
+        \addplot {20*log10(1/sqrt((1-(1/(x*1))^2)^2+(1/(x*10))^2))} coordinate[pos=0.5] (P);
+        % \foreach \Q in {0.5,0.707,1,2,5,10}
+        % {
+        %     \ifthenelse{\equal{\Q}{0.707}}
+        %     {
+        %         \addplot[domain=0.1:10,thick,samples=200] {20*log10(1/sqrt((1-(x/1)^2)^2+(x/\Q)^2))};
+        %     }
+        %     {
+        %         \addplot[domain=0.1:10,samples=200] {20*log10(1/sqrt((1-(x/1)^2)^2+(x/\Q)^2))} coordinate[pos=0.5] (P);
+        %     }
+        % }
+
+        \addplot[mark=*,fill=white] coordinates {(1,-3)};
+
+        \node[below] at (xticklabel* cs:1){\scriptsize $\omega/\omegac$};
+
+        \node[above right] at (yticklabel* cs:1){\scriptsize $20\lg\abs{\dot{A}/A_0}/\si{dB}$};
+    \end{semilogxaxis}
+\end{tikzpicture}
+\end{document}

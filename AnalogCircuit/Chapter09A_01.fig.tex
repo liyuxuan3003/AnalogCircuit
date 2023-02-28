@@ -1,0 +1,13 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\path node[rectangle,draw,inner sep=0.8em,name=A] {滤波电路};
+
+\draw (A.west) to[short,i<={~},-o] ++(-2,0) node[left] {$\dot{\VI}(\j\omega)$};
+
+\draw (A.east) to[short,i={~},-o] ++(+2,0) node[right] {$\dot{\VO}(\j\omega)$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,40 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+    
+\draw (0,4) node[npn,name=T1] {} node[right] {$\text{T}_1$};
+\draw (0,0) node[pnp,name=T2] {} node[right] {$\text{T}_2$};
+
+\draw 
+(T1.E) node[right] {$\text{e}_1$} -- (T2.E) node[right] {$\text{e}_2$};
+
+\draw
+(T1.C) node[right] {$\text{c}_1$} to[short,f=$i_\text{C1}$,-*] ++(0,3) coordinate (VCC2) to[short,-o] ++(2,0) coordinate(VCC1) node[right] {$+\VCC$};
+
+\draw (VCC2) to[short] ++(-3,0) to[R=$R_\text{e3}$,*-,f_=$i_\text{C3}$] ++(0,-2) node[right] {$\text{c}_3$} node[pnp,anchor=E,name=T3] {} (T3) node[right] {$\text{T}_3$};
+\draw (T3.C) node[right] {$\text{e}_3$} -- (T3.C|-T1.B) coordinate (T1B) -- (T1.B) node[above] {$\text{b}_1$};
+
+\draw (T1B|-T2.B) coordinate (T2B) -- (T2.B) node[above] {$\text{b}_2$};
+
+\draw (T1B) to[R,l_=$R_\text{e1}$,*-] ($(T1B)!0.5!(T2B)$) coordinate (TC) to[R,l_=$R_\text{e2}$,-*] (T2B);
+
+\draw (TC) -- ++(0.75,0) node[above] {$\text{b}_4$} node[npn,anchor=B,name=T4] {} (T4) node[right] {$\text{T}_4$};
+
+\draw (T4.C) node[right] {$\text{c}_4$} to[short,-*] (T4|-T1.B);
+\draw (T4.E) node[right] {$\text{e}_4$} to[short,-*] (T4|-T2.B);
+
+\draw (T2B) to[R=$R_\text{c3}$] ++(0,-2.5) coordinate (RC3) to[short,*-*] (RC3-|T2.C) coordinate (VCC-) -- (T2.C) node[right] {$\text{c}_2$};
+
+\draw (VCC-) to[short,-o] (VCC--|VCC1) node[right] {$-\VCC$};
+
+\draw (T3.B) to[short,-o] ++(-1,0) node[left] {$V_\text{B}+\vvi$};
+
+\draw ($(T1.E)!0.5!(T2.E)$) to[short,*-] ++(2,0) node[right=0.3cm] {$+$} coordinate (RL1) to[R,l_=$\RL$,f_=$i_\text{L}$] ++(0,-3) node[right=0.3cm] {$-$} coordinate (RL2) node[ground] {};
+
+\path ($(RL1)!0.5!(RL2)$) node[right=0.3cm] {$\vO$};
+
+\path (T3.B) node[above] {$\text{b}_3$};
+
+\end{tikzpicture}
+\end{document}
