@@ -21,13 +21,13 @@ default: ${BUILD_DIR} ${OUTPUT}
 ${OUTPUT}: ${TEXS} ${FIGS_PDF} ${OCTS_PDF} ${WLSS_PDF}
 	latexmk ${FLAGS} ${PROJECT}.tex
 
-${BUILD_DIR}/%.fig.pdf:%.fig.tex 
+${BUILD_DIR}/%.fig.pdf: %.fig.tex 
 	latexmk ${FLAGS} $<
 
-${BUILD_DIR}/%.fig.pdf:%.fig.m
+${BUILD_DIR}/%.fig.pdf: %.fig.m
 	octave-cli $<
 
-${BUILD_DIR}/%.fig.pdf:%.fig.wls
+${BUILD_DIR}/%.fig.pdf: %.fig.wls
 	wolframscript.exe -script $<
 
 ${BUILD_DIR}:

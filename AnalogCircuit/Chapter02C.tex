@@ -24,19 +24,19 @@
 
     我们对$\vN$节点使用KCL，并注意到理想运放的虚断性质给出的$\iN=0$
     \begin{Equation}
-        i_1+i_2+i_3
+        i_1+i_2=i_3
     \end{Equation}
     我们将电流用节点电压表示出来
     \begin{Equation}
         \frac{v_{\text{i}1}-\vN}{R_1}+
         \frac{v_{\text{i}2}-\vN}{R_2}=
-        \frac{\vN-v_{\text{i}3}}{R_3}
+        \frac{\vN-v_{\text{o}}}{R_3}
     \end{Equation}
     我们再运用反向放大电路的虚地特性$\vN=0$
     \begin{Equation}
         \frac{v_{\text{i}1}}{R_1}+
         \frac{v_{\text{i}2}}{R_2}=
-        -\frac{v_{\text{i}3}}{R_3}
+        -\frac{v_{o}}{R_3}
     \end{Equation}
     两边同乘$R_3$，稍做一些整理
     \begin{Equation}*
@@ -57,7 +57,7 @@
 \begin{BoxProperty}[求差电路]
     \uwave{求差电路}（Subtractor Circuit）\footnote[2]{该翻译存疑，搜索Subtractor Circuit得到的网页大部分是数字电路中的减法器。}中，输出和输入的关系是
     \begin{Equation}&[c1]
-        \vvo=\qty(\frac{R_3}{R_1}+1)\qty(\frac{R_4}{R_2}+1)\frac{R_4}{R_2}v_{\text{i}2}-\frac{R_4}{R_1}v_{\text{i}1}
+        \vvo=\qty(\frac{R_3}{R_1}+1)\qty(\frac{R_4}{R_2}+1)^{-1}\frac{R_4}{R_2}v_{\text{i}2}-\frac{R_4}{R_1}v_{\text{i}1}
     \end{Equation}
     如果满足$R_3/R_1=R_4/R_2$，那么关系简化为
     \begin{Equation}&[c2]
